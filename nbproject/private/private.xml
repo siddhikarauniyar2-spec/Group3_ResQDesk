@@ -9,7 +9,13 @@
             <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/manifest.mf</file>
             <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/view/Test.java</file>
             <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/group_test_main/MainMethod.java</file>
-            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/Test/java.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/dao/Test.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/images/Test.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/model/Test.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/database/Test.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/database/DatabaseConnection.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/database/MySqlConnection.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/controller/DatabaseConnection.java</file>
         </group>
     </open-files>
 </project-private>
