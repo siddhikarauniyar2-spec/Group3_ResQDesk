@@ -36,6 +36,9 @@ public class SignIn extends javax.swing.JFrame {
         jPanel4 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
+        jLabel13 = new javax.swing.JLabel();
+        jLabel14 = new javax.swing.JLabel();
+        jLabel15 = new javax.swing.JLabel();
         jPanel6 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
         jPanel8 = new javax.swing.JPanel();
@@ -89,7 +92,16 @@ public class SignIn extends javax.swing.JFrame {
 
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("ResQDesk - Disaster Relief Resource Management");
-        jPanel3.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 12, -1, -1));
+        jPanel3.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, -1, -1));
+
+        jLabel13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector(1).png"))); // NOI18N
+        jPanel3.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(1160, 0, 20, 30));
+
+        jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/material-symbols_check-box-outline-blank-sharp.png"))); // NOI18N
+        jPanel3.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(1200, 0, -1, 30));
+
+        jLabel15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/akar-icons_cross.png"))); // NOI18N
+        jPanel3.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(1240, 4, -1, 20));
 
         jPanel4.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1274, -1));
 
@@ -106,13 +118,15 @@ public class SignIn extends javax.swing.JFrame {
         jPanel6.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(539, 3514, -1, -1));
 
         jLabel3.setFont(new java.awt.Font("Helvetica Neue", 1, 28)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(24, 94, 60));
         jLabel3.setText("Sign In");
         jPanel6.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(626, 106, -1, -1));
 
         jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/WhatsApp Image 2026-12-01 at 4.07.31 PM.jpeg"))); // NOI18N
-        jPanel6.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 23, 533, -1));
+        jPanel6.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 533, -1));
 
         jLabel2.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(102, 102, 102));
         jLabel2.setText("Login to your account");
         jPanel6.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(626, 153, -1, -1));
 
@@ -126,22 +140,22 @@ public class SignIn extends javax.swing.JFrame {
 
         jLabel7.setForeground(new java.awt.Color(24, 94, 60));
         jLabel7.setText("Forget password?");
-        jPanel6.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(910, 456, -1, -1));
+        jPanel6.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(910, 410, -1, -1));
 
         jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector.png"))); // NOI18N
         jPanel6.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 370, -1, -1));
 
         jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/garden_email-stroke-20.png"))); // NOI18N
-        jPanel6.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 270, 20, -1));
+        jPanel6.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 270, 20, 20));
 
         jTextField1.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(212, 214, 210));
-        jTextField1.setText("     Enter your email");
+        jTextField1.setText("        Enter your email");
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
         jPanel6.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 260, 380, 38));
 
         jLabel8.setText("Don't have an account?");
-        jPanel6.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(718, 545, -1, -1));
+        jPanel6.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 500, -1, -1));
 
         jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/basil_eye-outline(1).png"))); // NOI18N
         jPanel6.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(980, 370, -1, -1));
@@ -149,10 +163,10 @@ public class SignIn extends javax.swing.JFrame {
         jLabel9.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(24, 94, 60));
         jLabel9.setText("Sign up");
-        jPanel6.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(862, 545, -1, -1));
+        jPanel6.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(840, 500, -1, -1));
 
         jTextField2.setForeground(new java.awt.Color(212, 214, 210));
-        jTextField2.setText("      Enter your password");
+        jTextField2.setText("        Enter your password");
         jTextField2.addActionListener(this::jTextField2ActionPerformed);
         jPanel6.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 360, 380, 38));
 
@@ -161,9 +175,9 @@ public class SignIn extends javax.swing.JFrame {
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Sign In ");
         jButton1.addActionListener(this::jButton1ActionPerformed);
-        jPanel6.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(626, 499, 389, 40));
+        jPanel6.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 450, 380, 40));
 
-        jPanel4.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 80, 1040, 640));
+        jPanel4.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 80, 1040, 640));
 
         getContentPane().add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 6, -1, 794));
 
@@ -216,6 +230,9 @@ public class SignIn extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
