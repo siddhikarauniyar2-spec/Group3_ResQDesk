@@ -15,7 +15,7 @@ public class LandingPage extends javax.swing.JFrame {
     /**
      * Creates new form LandingPage
      */
-    public LandingPage() {
+    public LandingPage() {   
         initComponents();
     }
 
@@ -30,243 +30,299 @@ public class LandingPage extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
+        jLabel33 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jLabel15 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
+        jLabel26 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jLabel9 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
+        jLabel27 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jLabel11 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
+        jLabel28 = new javax.swing.JLabel();
         jPanel5 = new javax.swing.JPanel();
         jLabel13 = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
+        jLabel25 = new javax.swing.JLabel();
         jPanel6 = new javax.swing.JPanel();
         jLabel16 = new javax.swing.JLabel();
         jLabel17 = new javax.swing.JLabel();
+        jLabel29 = new javax.swing.JLabel();
         jPanel7 = new javax.swing.JPanel();
         jLabel18 = new javax.swing.JLabel();
         jLabel19 = new javax.swing.JLabel();
+        jLabel32 = new javax.swing.JLabel();
         jPanel8 = new javax.swing.JPanel();
         jLabel20 = new javax.swing.JLabel();
         jLabel21 = new javax.swing.JLabel();
+        jLabel30 = new javax.swing.JLabel();
         jPanel9 = new javax.swing.JPanel();
         jLabel22 = new javax.swing.JLabel();
         jLabel23 = new javax.swing.JLabel();
+        jLabel31 = new javax.swing.JLabel();
+        jPanel10 = new javax.swing.JPanel();
+        jToggleButton1 = new javax.swing.JToggleButton();
+        jToggleButton2 = new javax.swing.JToggleButton();
+        jLabel24 = new javax.swing.JLabel();
+        jToggleButton3 = new javax.swing.JToggleButton();
+        jToggleButton4 = new javax.swing.JToggleButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("ResQDesk - Disaster Relief Resource Management");
+        setPreferredSize(new java.awt.Dimension(1280, 800));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(253, 240, 205));
-        jPanel1.setPreferredSize(new java.awt.Dimension(800, 500));
+        jPanel1.setPreferredSize(new java.awt.Dimension(1280, 800));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/illustrator new.jpg"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Image.jpg"))); // NOI18N
         jLabel1.setText("jLabel1");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 20, 280, 215));
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(768, 112, 456, 312));
+
+        jLabel33.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/entypo_leaf.png"))); // NOI18N
+        jPanel1.add(jLabel33, new org.netbeans.lib.awtextra.AbsoluteConstraints(62, 118, 14, 14));
 
         jLabel2.setBackground(new java.awt.Color(185, 230, 205));
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 9)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(17, 94, 59));
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("Disaster Relief Resource Management");
         jLabel2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(145, 205, 172), 1, true));
         jLabel2.setOpaque(true);
-        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 25, 215, 22));
+        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(56, 110, 230, 28));
 
-        jLabel3.setFont(new java.awt.Font("Georgia", 0, 26)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Georgia", 0, 42)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(17, 94, 59));
         jLabel3.setText("<html>Help reaches faster<br>when we work together.</html>");
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 76, 310, 65));
+        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(56, 160, 540, 104));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(102, 105, 96));
         jLabel4.setText("<html>Report an emergency, find a safe shelter, volunteer your time or<br>manage relief resources, all in one simple place built for Nepal</html>");
-        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 144, 340, 40));
+        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(56, 276, 540, 48));
 
-        jButton1.setBackground(new java.awt.Color(17, 94, 59));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 11)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Get Help");
-        jButton1.setBorderPainted(false);
-        jButton1.setFocusPainted(false);
-        jButton1.setOpaque(true);
-        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 196, 105, 32));
-
-        jButton2.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(17, 94, 59));
-        jButton2.setText("Volunteer with us");
-        jButton2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(17, 94, 59)));
-        jButton2.setFocusPainted(false);
-        jButton2.setOpaque(true);
-        jPanel1.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(152, 196, 135, 32));
-
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(17, 94, 59));
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("What ResQDesk Does");
-        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(275, 245, 250, 25));
+        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 434, 400, 34));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(105, 102, 96));
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel6.setText("Everything a relief team needs, arranged simply");
-        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(225, 270, 350, 18));
+        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 468, 400, 24));
 
-        jLabel15.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        jLabel15.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         jLabel15.setForeground(new java.awt.Color(17, 94, 59));
         jLabel15.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel15.setText("Built For Everyone");
-        jPanel1.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(275, 382, 250, 24));
+        jPanel1.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 630, 400, 32));
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(228, 224, 214)));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 11)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(17, 94, 59));
         jLabel7.setText("Request Aid");
-        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 30, 144, 16));
+        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 52, 235, 22));
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 8)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(105, 102, 96));
         jLabel8.setText("<html>See which shelters have space<br>available right now.</html>");
         jLabel8.setToolTipText("");
         jLabel8.setVerticalAlignment(javax.swing.SwingConstants.TOP);
-        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 45, 148, 24));
-        jLabel8.getAccessibleContext().setAccessibleDescription("");
+        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 76, 235, 32));
 
-        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(222, 296, 168, 72));
+        jLabel26.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Request Aid.png"))); // NOI18N
+        jLabel26.setText("jLabel26");
+        jPanel2.add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 20, 24, 24));
+
+        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(355, 502, 271, 112));
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(228, 224, 214)));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 11)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(17, 94, 59));
         jLabel9.setText("Manage Resources");
-        jPanel3.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 30, 144, 16));
+        jPanel3.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 52, 235, 22));
 
-        jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 8)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(105, 102, 96));
         jLabel10.setText("<html>Track stock allocation and<br>distribution.</html>");
         jLabel10.setToolTipText("");
         jLabel10.setVerticalAlignment(javax.swing.SwingConstants.TOP);
-        jPanel3.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 45, 148, 24));
+        jPanel3.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 76, 235, 32));
 
-        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(409, 296, 168, 72));
+        jLabel27.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Manage Resources.png"))); // NOI18N
+        jPanel3.add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 20, 24, 24));
+
+        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(654, 502, 271, 112));
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(228, 224, 214)));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 11)); // NOI18N
+        jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(17, 94, 59));
         jLabel11.setText("Coordinate Volunteers");
-        jPanel4.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 30, 144, 16));
+        jPanel4.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 52, 235, 22));
 
-        jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 8)); // NOI18N
         jLabel12.setForeground(new java.awt.Color(105, 102, 96));
         jLabel12.setText("<html>Match skills and availability to<br>field tasks.</html>");
         jLabel12.setToolTipText("");
         jLabel12.setVerticalAlignment(javax.swing.SwingConstants.TOP);
-        jPanel4.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 45, 148, 24));
+        jPanel4.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 76, 235, 32));
 
-        jPanel1.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(596, 296, 168, 72));
+        jLabel28.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Coordinate Volunteer.png"))); // NOI18N
+        jPanel4.add(jLabel28, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 20, 24, 24));
+
+        jPanel1.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(953, 502, 271, 112));
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
         jPanel5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(228, 224, 214)));
         jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 11)); // NOI18N
+        jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         jLabel13.setForeground(new java.awt.Color(17, 94, 59));
         jLabel13.setText("Find Shelters");
-        jPanel5.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 30, 144, 16));
+        jPanel5.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 52, 235, 22));
 
-        jLabel14.setFont(new java.awt.Font("Segoe UI", 0, 8)); // NOI18N
         jLabel14.setForeground(new java.awt.Color(105, 102, 96));
         jLabel14.setText("<html>Ask for food, water, medicine or<br>shelter in a few taps.</html>");
         jLabel14.setToolTipText("");
         jLabel14.setVerticalAlignment(javax.swing.SwingConstants.TOP);
-        jPanel5.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 45, 148, 24));
+        jPanel5.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 76, 235, 32));
 
-        jPanel1.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 296, 168, 72));
+        jLabel25.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Shelters.png"))); // NOI18N
+        jPanel5.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 20, 24, 24));
+
+        jPanel1.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(56, 502, 271, 112));
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
         jPanel6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(228, 224, 214)));
         jPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel16.setFont(new java.awt.Font("Segoe UI", 1, 11)); // NOI18N
+        jLabel16.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         jLabel16.setForeground(new java.awt.Color(17, 94, 59));
         jLabel16.setText("Citizens");
-        jPanel6.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(46, 12, 112, 16));
+        jPanel6.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(68, 13, 185, 22));
 
-        jLabel17.setFont(new java.awt.Font("Segoe UI", 0, 9)); // NOI18N
         jLabel17.setForeground(new java.awt.Color(105, 102, 96));
         jLabel17.setText("Request aid and track it");
-        jPanel6.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(46, 28, 112, 16));
+        jPanel6.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(68, 37, 185, 18));
 
-        jPanel1.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 416, 168, 56));
+        jLabel29.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Citizens.png"))); // NOI18N
+        jPanel6.add(jLabel29, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 24, 24));
+
+        jPanel1.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(56, 672, 271, 66));
 
         jPanel7.setBackground(new java.awt.Color(255, 255, 255));
         jPanel7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(228, 224, 214)));
         jPanel7.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel18.setFont(new java.awt.Font("Segoe UI", 1, 11)); // NOI18N
+        jLabel18.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         jLabel18.setForeground(new java.awt.Color(17, 94, 59));
         jLabel18.setText("Admins");
-        jPanel7.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(46, 12, 112, 16));
+        jPanel7.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(68, 13, 185, 22));
 
-        jLabel19.setFont(new java.awt.Font("Segoe UI", 0, 9)); // NOI18N
         jLabel19.setForeground(new java.awt.Color(105, 102, 96));
         jLabel19.setText("Manage users and roles");
-        jPanel7.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(46, 28, 112, 16));
+        jPanel7.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(68, 37, 185, 18));
 
-        jPanel1.add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(596, 416, 168, 56));
+        jLabel32.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Admins.png"))); // NOI18N
+        jPanel7.add(jLabel32, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 24, 24));
+
+        jPanel1.add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(953, 672, 271, 66));
 
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
         jPanel8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(228, 224, 214)));
         jPanel8.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel20.setFont(new java.awt.Font("Segoe UI", 1, 11)); // NOI18N
+        jLabel20.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         jLabel20.setForeground(new java.awt.Color(17, 94, 59));
         jLabel20.setText("Volunteers");
-        jPanel8.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(46, 12, 112, 16));
+        jPanel8.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(68, 13, 185, 22));
 
-        jLabel21.setFont(new java.awt.Font("Segoe UI", 0, 9)); // NOI18N
         jLabel21.setForeground(new java.awt.Color(105, 102, 96));
         jLabel21.setText("Join task near you");
-        jPanel8.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(46, 28, 112, 16));
+        jPanel8.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(68, 37, 185, 18));
 
-        jPanel1.add(jPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(222, 416, 168, 56));
+        jLabel30.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Volunteers.png"))); // NOI18N
+        jPanel8.add(jLabel30, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 24, 24));
+
+        jPanel1.add(jPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(355, 672, 271, 66));
 
         jPanel9.setBackground(new java.awt.Color(255, 255, 255));
         jPanel9.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(228, 224, 214)));
         jPanel9.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel22.setFont(new java.awt.Font("Segoe UI", 1, 11)); // NOI18N
+        jLabel22.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         jLabel22.setForeground(new java.awt.Color(17, 94, 59));
         jLabel22.setText("Coordinators");
-        jPanel9.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(46, 12, 112, 16));
+        jPanel9.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(68, 13, 185, 22));
 
-        jLabel23.setFont(new java.awt.Font("Segoe UI", 0, 9)); // NOI18N
         jLabel23.setForeground(new java.awt.Color(105, 102, 96));
         jLabel23.setText("Run the relief operation");
-        jPanel9.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(46, 28, 112, 16));
+        jPanel9.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(68, 37, 185, 18));
 
-        jPanel1.add(jPanel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(409, 416, 168, 56));
+        jLabel31.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Coordinators.png"))); // NOI18N
+        jPanel9.add(jLabel31, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 24, 24));
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, 500));
+        jPanel1.add(jPanel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(654, 672, 271, 66));
 
-        pack();
+        jPanel10.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel10.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jToggleButton1.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        jToggleButton1.setForeground(new java.awt.Color(17, 94, 59));
+        jToggleButton1.setText("Login");
+        jToggleButton1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(17, 94, 59)));
+        jToggleButton1.setFocusPainted(false);
+        jPanel10.add(jToggleButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(1044, 21, 96, 34));
+
+        jToggleButton2.setBackground(new java.awt.Color(17, 94, 59));
+        jToggleButton2.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        jToggleButton2.setForeground(new java.awt.Color(255, 255, 255));
+        jToggleButton2.setText("Register");
+        jToggleButton2.setFocusPainted(false);
+        jPanel10.add(jToggleButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(1152, 21, 104, 34));
+
+        jLabel24.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Logo.png"))); // NOI18N
+        jPanel10.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 5, 80, 65));
+
+        jPanel1.add(jPanel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1280, 76));
+
+        jToggleButton3.setBackground(new java.awt.Color(17, 94, 59));
+        jToggleButton3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jToggleButton3.setForeground(new java.awt.Color(255, 255, 255));
+        jToggleButton3.setText("Get Help");
+        jToggleButton3.setFocusPainted(false);
+        jToggleButton3.setOpaque(true);
+        jPanel1.add(jToggleButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(56, 344, 156, 46));
+
+        jToggleButton4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jToggleButton4.setForeground(new java.awt.Color(17, 94, 59));
+        jToggleButton4.setText("Volunteer with us");
+        jToggleButton4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(17, 94, 59)));
+        jToggleButton4.setFocusPainted(false);
+        jToggleButton4.setOpaque(true);
+        jPanel1.add(jToggleButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(232, 344, 176, 46));
+
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1280, 800));
+
+        setBounds(0, 0, 1280, 800);
     }// </editor-fold>//GEN-END:initComponents
 
     /**
@@ -295,8 +351,6 @@ public class LandingPage extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -313,7 +367,17 @@ public class LandingPage extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel23;
+    private javax.swing.JLabel jLabel24;
+    private javax.swing.JLabel jLabel25;
+    private javax.swing.JLabel jLabel26;
+    private javax.swing.JLabel jLabel27;
+    private javax.swing.JLabel jLabel28;
+    private javax.swing.JLabel jLabel29;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel30;
+    private javax.swing.JLabel jLabel31;
+    private javax.swing.JLabel jLabel32;
+    private javax.swing.JLabel jLabel33;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
@@ -321,6 +385,7 @@ public class LandingPage extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
@@ -329,5 +394,9 @@ public class LandingPage extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
+    private javax.swing.JToggleButton jToggleButton1;
+    private javax.swing.JToggleButton jToggleButton2;
+    private javax.swing.JToggleButton jToggleButton3;
+    private javax.swing.JToggleButton jToggleButton4;
     // End of variables declaration//GEN-END:variables
 }
