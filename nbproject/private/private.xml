@@ -15,7 +15,15 @@
             <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/database/Test.java</file>
             <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/database/DatabaseConnection.java</file>
             <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/database/MySqlConnection.java</file>
-            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/controller/DatabaseConnection.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/controller/Test.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/model/UserData.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/view/Register.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/view/RoundedPanel.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/images/Alert_icon.png</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/images/Lock_icon.png</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/view/ForgotPassword.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/dao/UserDAO.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/controller/RegisterController.java</file>
         </group>
     </open-files>
 </project-private>
