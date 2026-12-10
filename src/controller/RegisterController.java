@@ -38,24 +38,47 @@ public class RegisterController {
         selectedRole = "Volunteer";
     }
 
-    public void togglePassword() {
+    
 
-        passwordVisible = !passwordVisible;
+public void togglePassword() {
 
-        view.getTxtPassword().setEchoChar(
-                passwordVisible ? (char) 0 : passwordEchoChar
-        );
-    }
+    passwordVisible = !passwordVisible;
 
-    public void toggleConfirmPassword() {
+    view.getTxtPassword().setEchoChar(
+            passwordVisible ? (char) 0 : passwordEchoChar
+    );
 
-        confirmPasswordVisible = !confirmPasswordVisible;
+    view.getBtnShowPassword().setIcon(
+            new javax.swing.ImageIcon(
+                    getClass().getResource(
+                            passwordVisible
+                            ? "/images/eye-off_icon.png"
+                            : "/images/eye_icon.png"
+                    )
+            )
+    );
+}
 
-        view.getTxtConfirmPassword().setEchoChar(
-                confirmPasswordVisible ? (char) 0
-                        : confirmPasswordEchoChar
-        );
-    }
+public void toggleConfirmPassword() {
+
+    confirmPasswordVisible = !confirmPasswordVisible;
+
+    view.getTxtConfirmPassword().setEchoChar(
+            confirmPasswordVisible ? (char) 0 : confirmPasswordEchoChar
+    );
+
+    view.getBtnShowConfirmPassword().setIcon(
+            new javax.swing.ImageIcon(
+                    getClass().getResource(
+                            confirmPasswordVisible
+                            ? "/images/eye-off_icon.png"
+                            : "/images/eye_icon.png"
+                    )
+            )
+    );
+}
+
+
 
     public void register() {
 
@@ -93,20 +116,25 @@ public class RegisterController {
         user.setPassword(password);
         user.setRole(selectedRole);
 
-        boolean success = userDAO.registerUser(user);
+        
+UserDAO.RegistrationResult result = userDAO.registerUser(user);
 
-        if (success) {
+if (result == UserDAO.RegistrationResult.SUCCESS) {
 
-            JOptionPane.showMessageDialog(view,
-                    "Registration successful!");
+    JOptionPane.showMessageDialog(view, "Registration successful!");
+    view.dispose();
 
-            view.dispose();
+} else if (result == UserDAO.RegistrationResult.DUPLICATE_EMAIL) {
 
-        } else {
+    JOptionPane.showMessageDialog(view,
+            "This email is already registered!");
 
-            JOptionPane.showMessageDialog(view,
-                    "Registration failed. Please check your details.");
+} else {
+
+    JOptionPane.showMessageDialog(view,
+            "Registration failed. Please try again.");
         }
+
     }
 }
 

@@ -14,7 +14,55 @@ public class ForgotPassword extends javax.swing.JFrame {
      * Creates new form ForgotPassword
      */
     public ForgotPassword() {
-        initComponents();
+    initComponents();
+    setLocationRelativeTo(null);
+    pnlMessage.setVisible(false);   // hidden until Send is clicked
+
+    // make Back to Sign In look like plain text (as in the design)
+    btnBackToSignIn.setBorderPainted(false);
+    btnBackToSignIn.setContentAreaFilled(false);
+    btnBackToSignIn.setFocusPainted(false);
+    btnBackToSignIn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+}
+    
+        // ----- Getter used by controller -----
+    public String getEmail() {
+        return txtEmail.getText().trim();
+    }
+
+    // ----- Listener registration -----
+    public void addSendLinkListener(java.awt.event.ActionListener listener) {
+        btnSendLink.addActionListener(listener);
+    }
+
+    public void addBackToSignInListener(java.awt.event.ActionListener listener) {
+        btnBackToSignIn.addActionListener(listener);
+    }
+
+    // ----- Feedback methods -----
+    public void showSuccess(String title, String body) {
+        pnlMessage.setBackground(new java.awt.Color(0xE8F4DE));       // Leaf Tint
+        lblMessageTitle.setForeground(new java.awt.Color(0x185E3C));  // Forest Green
+        lblMessageTitle.setText(title);
+        lblMessageBody.setText(body);
+        pnlMessage.setVisible(true);
+    }
+
+    public void showError(String title, String body) {
+        pnlMessage.setBackground(new java.awt.Color(0xFBE9E7));
+        lblMessageTitle.setForeground(new java.awt.Color(0xC83C2D));  // Alert Red
+        lblMessageTitle.setText(title);
+        lblMessageBody.setText(body);
+        pnlMessage.setVisible(true);
+    }
+
+    public void setLoading(boolean loading) {
+        btnSendLink.setEnabled(!loading);
+        btnSendLink.setText(loading ? "Sending..." : "Send Verification Link");
+    }
+
+    public void clearFields() {
+        txtEmail.setText("");
     }
 
     /**
@@ -32,25 +80,16 @@ public class ForgotPassword extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         email = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jPanel3 = new javax.swing.JPanel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
+        btnSendLink = new javax.swing.JButton();
+        pnlMessage = new javax.swing.JPanel();
+        lblMessageTitle = new javax.swing.JLabel();
+        lblMessageBody = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
         jLabel18 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        txtEmail = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
-        jPanel4 = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
-        jLabel11 = new javax.swing.JLabel();
-        jLabel12 = new javax.swing.JLabel();
-        jLabel14 = new javax.swing.JLabel();
-        jLabel15 = new javax.swing.JLabel();
-        jLabel16 = new javax.swing.JLabel();
-        jLabel17 = new javax.swing.JLabel();
+        btnBackToSignIn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setSize(new java.awt.Dimension(1280, 800));
@@ -81,68 +120,39 @@ public class ForgotPassword extends javax.swing.JFrame {
         email.setText("Email");
         jPanel2.add(email, new org.netbeans.lib.awtextra.AbsoluteConstraints(605, 310, 52, -1));
 
-        jButton1.setBackground(new java.awt.Color(24, 94, 60));
-        jButton1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Send Verification Link");
-        jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(605, 420, 360, 50));
+        btnSendLink.setBackground(new java.awt.Color(24, 94, 60));
+        btnSendLink.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        btnSendLink.setForeground(new java.awt.Color(255, 255, 255));
+        btnSendLink.setText("Send Verification Link");
+        jPanel2.add(btnSendLink, new org.netbeans.lib.awtextra.AbsoluteConstraints(605, 420, 360, 50));
 
-        jPanel3.setBackground(new java.awt.Color(232, 244, 222));
+        pnlMessage.setBackground(new java.awt.Color(232, 244, 222));
+        pnlMessage.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel4.setBackground(new java.awt.Color(232, 244, 222));
-        jLabel4.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(24, 94, 60));
-        jLabel4.setText("Link sent. Check your email");
+        lblMessageTitle.setBackground(new java.awt.Color(232, 244, 222));
+        lblMessageTitle.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblMessageTitle.setForeground(new java.awt.Color(24, 94, 60));
+        lblMessageTitle.setText("Link sent. Check your email");
+        pnlMessage.add(lblMessageTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(41, 14, -1, -1));
 
-        jLabel6.setForeground(new java.awt.Color(100, 112, 105));
-        jLabel6.setText("Open the link to set a new password.");
+        lblMessageBody.setForeground(new java.awt.Color(100, 112, 105));
+        lblMessageBody.setText("Open the link to set a new password.");
+        pnlMessage.add(lblMessageBody, new org.netbeans.lib.awtextra.AbsoluteConstraints(41, 34, -1, -1));
 
         jLabel13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/check_icon.png"))); // NOI18N
+        pnlMessage.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 22, -1, -1));
 
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(17, 17, 17)
-                .addComponent(jLabel13)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel6)
-                    .addComponent(jLabel4))
-                .addContainerGap(125, Short.MAX_VALUE))
-        );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addContainerGap(14, Short.MAX_VALUE)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                        .addComponent(jLabel4)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel6)
-                        .addContainerGap())
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                        .addComponent(jLabel13)
-                        .addGap(16, 16, 16))))
-        );
-
-        jPanel2.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(605, 504, -1, -1));
-
-        jLabel7.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(24, 94, 60));
-        jLabel7.setText("Back to Sign In ");
-        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(605, 589, -1, -1));
+        jPanel2.add(pnlMessage, new org.netbeans.lib.awtextra.AbsoluteConstraints(605, 504, 300, -1));
 
         jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Email_icon.png"))); // NOI18N
         jPanel2.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 370, -1, -1));
 
-        jTextField1.addActionListener(new java.awt.event.ActionListener() {
+        txtEmail.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField1ActionPerformed(evt);
+                txtEmailActionPerformed(evt);
             }
         });
-        jPanel2.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(605, 360, 360, 30));
+        jPanel2.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(605, 360, 360, 30));
 
         jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/green_lock_icon.png"))); // NOI18N
         jLabel8.setPreferredSize(new java.awt.Dimension(24, 24));
@@ -151,48 +161,23 @@ public class ForgotPassword extends javax.swing.JFrame {
         jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/circle_icon.png"))); // NOI18N
         jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 150, -1, -1));
 
-        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 50, -1, -1));
+        btnBackToSignIn.setBackground(new java.awt.Color(253, 240, 205));
+        btnBackToSignIn.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        btnBackToSignIn.setForeground(new java.awt.Color(24, 94, 60));
+        btnBackToSignIn.setText("Back to Sign In");
+        btnBackToSignIn.setBorder(null);
+        jPanel2.add(btnBackToSignIn, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 580, -1, -1));
 
-        jPanel4.setBackground(new java.awt.Color(0, 0, 0));
-        jPanel4.setPreferredSize(new java.awt.Dimension(1280, 24));
-        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel5.setText("ResQDesk - Disaster ");
-        jPanel4.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 0, 0));
-
-        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/minimize_icon.png"))); // NOI18N
-        jPanel4.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 0, 0));
-
-        jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/maximize_icon.png"))); // NOI18N
-        jPanel4.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 0, 0));
-
-        jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/close_icon.png"))); // NOI18N
-        jPanel4.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 0, 0));
-
-        jLabel14.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel14.setText("ResQDesk - Disaster Relief Resource Management");
-        jPanel4.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
-
-        jLabel15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/minimize_icon.png"))); // NOI18N
-        jPanel4.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(1190, 10, -1, 10));
-
-        jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/maximize_icon.png"))); // NOI18N
-        jPanel4.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(1210, 0, -1, -1));
-
-        jLabel17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/close_icon.png"))); // NOI18N
-        jPanel4.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(1240, 0, -1, -1));
-
-        jPanel1.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1280, 30));
+        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 80, -1, -1));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1280, 840));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void txtEmailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEmailActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_txtEmailActionPerformed
 
     /**
      * @param args the command line arguments
@@ -233,30 +218,21 @@ public class ForgotPassword extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBackToSignIn;
+    private javax.swing.JButton btnSendLink;
     private javax.swing.JLabel email;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
-    private javax.swing.JLabel jLabel16;
-    private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JLabel lblMessageBody;
+    private javax.swing.JLabel lblMessageTitle;
+    private javax.swing.JPanel pnlMessage;
+    private javax.swing.JTextField txtEmail;
     // End of variables declaration//GEN-END:variables
 }
