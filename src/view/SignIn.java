@@ -245,8 +245,9 @@ public class SignIn extends javax.swing.JFrame {
     } catch (IllegalArgumentException ex) {
         JOptionPane.showMessageDialog(this, ex.getMessage(), "Sign in failed", JOptionPane.WARNING_MESSAGE);
     } catch (RuntimeException ex) {
-        JOptionPane.showMessageDialog(this, "Could not connect to the database.", "Error", JOptionPane.ERROR_MESSAGE);
-    }
+    ex.printStackTrace();   // full details go to the Output window
+    JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+}
     }//GEN-LAST:event_btnSignInActionPerformed
 
     private void IbIEyeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_IbIEyeActionPerformed
