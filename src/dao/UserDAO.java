@@ -4,16 +4,24 @@
  */
 package dao;
 
-import database.DataBaseConnection;
+import database.DatabaseConnection;
+import database.MySqlConnection;
 import java.sql.*;
 import model.Role;
 import model.User;
 
 public class UserDAO {
+    private final DatabaseConnection db = new MySqlConnection();
+
+    private Connection connect() {
+        Connection c = db.openConnection();
+        if (c == null) throw new RuntimeException("Could not connect to the database.");
+        return c;
+    }
 
     public User findByEmail(String email) {
         String sql = "SELECT id, full_name, email, password_hash, role FROM users WHERE email = ?";
-        try (Connection c = DataBaseConnection.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+        try (Connection c = connect(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, email.trim().toLowerCase());
             try (ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) return null;
@@ -27,7 +35,7 @@ public class UserDAO {
 
     public User add(User u) {
         String sql = "INSERT INTO users (full_name, email, password_hash, role) VALUES (?,?,?,?)";
-        try (Connection c = DataBaseConnection.getConnection();
+        try (Connection c = connect();
              PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, u.getFullName());
             ps.setString(2, u.getEmail());
