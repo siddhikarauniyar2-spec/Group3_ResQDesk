@@ -3,6 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import controller.AuthController;
+import javax.swing.JOptionPane;
+import model.User;
 
 /**
  *
@@ -16,8 +19,10 @@ public class SignIn extends javax.swing.JFrame {
      * Creates new form SignIn
      */
     public SignIn() {
-        initComponents();
-    }
+    initComponents();
+    setLocationRelativeTo(null);          // centre the window
+    txtPassword.setEchoChar('\u2022');    // hide the password by default
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -36,27 +41,28 @@ public class SignIn extends javax.swing.JFrame {
         jPanel4 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
-        jLabel14 = new javax.swing.JLabel();
-        jLabel15 = new javax.swing.JLabel();
+        jButton3 = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
         jPanel6 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
         jPanel8 = new javax.swing.JPanel();
         jPanel5 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
+        IbIForgot = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        txtEmail = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
-        jLabel12 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
+        btnSignIn = new javax.swing.JButton();
+        jLabel16 = new javax.swing.JLabel();
+        IbIEye = new javax.swing.JButton();
+        jLabel10 = new javax.swing.JLabel();
+        txtPassword = new javax.swing.JPasswordField();
+        jSlider1 = new javax.swing.JSlider();
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -85,6 +91,7 @@ public class SignIn extends javax.swing.JFrame {
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel4.setBackground(new java.awt.Color(24, 94, 60));
+        jPanel4.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel3.setBackground(new java.awt.Color(0, 0, 0));
@@ -94,14 +101,23 @@ public class SignIn extends javax.swing.JFrame {
         jLabel1.setText("ResQDesk - Disaster Relief Resource Management");
         jPanel3.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, -1, -1));
 
-        jLabel13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector(1).png"))); // NOI18N
-        jPanel3.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(1160, 0, 20, 30));
+        jButton3.setBackground(new java.awt.Color(0, 0, 0));
+        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/material-symbols_check-box-outline-blank-sharp.png"))); // NOI18N
+        jButton3.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+        jPanel3.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(1210, 0, -1, -1));
 
-        jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/material-symbols_check-box-outline-blank-sharp.png"))); // NOI18N
-        jPanel3.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(1200, 0, -1, 30));
+        jButton4.setBackground(new java.awt.Color(0, 0, 0));
+        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/akar-icons_cross.png"))); // NOI18N
+        jButton4.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jButton4.addActionListener(this::jButton4ActionPerformed);
+        jPanel3.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(1240, 0, -1, -1));
 
-        jLabel15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/akar-icons_cross.png"))); // NOI18N
-        jPanel3.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(1240, 4, -1, 20));
+        jButton5.setBackground(new java.awt.Color(0, 0, 0));
+        jButton5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector(1).png"))); // NOI18N
+        jButton5.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jButton5.addActionListener(this::jButton5ActionPerformed);
+        jPanel3.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(1180, 10, -1, -1));
 
         jPanel4.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1274, -1));
 
@@ -120,10 +136,15 @@ public class SignIn extends javax.swing.JFrame {
         jLabel3.setFont(new java.awt.Font("Helvetica Neue", 1, 28)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(24, 94, 60));
         jLabel3.setText("Sign In");
+        jLabel3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel3MouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jLabel3MouseEntered(evt);
+            }
+        });
         jPanel6.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(626, 106, -1, -1));
-
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/WhatsApp Image 2026-12-01 at 4.07.31 PM.jpeg"))); // NOI18N
-        jPanel6.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 533, -1));
 
         jLabel2.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(102, 102, 102));
@@ -138,44 +159,62 @@ public class SignIn extends javax.swing.JFrame {
         jLabel6.setText("Password");
         jPanel6.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(626, 329, -1, -1));
 
-        jLabel7.setForeground(new java.awt.Color(24, 94, 60));
-        jLabel7.setText("Forget password?");
-        jPanel6.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(910, 410, -1, -1));
-
-        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector.png"))); // NOI18N
-        jPanel6.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 370, -1, -1));
+        IbIForgot.setForeground(new java.awt.Color(24, 94, 60));
+        IbIForgot.setText("Forget password?");
+        IbIForgot.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                IbIForgotMouseClicked(evt);
+            }
+        });
+        jPanel6.add(IbIForgot, new org.netbeans.lib.awtextra.AbsoluteConstraints(910, 410, -1, -1));
 
         jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/garden_email-stroke-20.png"))); // NOI18N
         jPanel6.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 270, 20, 20));
 
-        jTextField1.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
-        jTextField1.setForeground(new java.awt.Color(212, 214, 210));
-        jTextField1.setText("        Enter your email");
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
-        jPanel6.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 260, 380, 38));
+        txtEmail.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        txtEmail.setForeground(new java.awt.Color(212, 214, 210));
+        txtEmail.setText("        ");
+        txtEmail.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        txtEmail.addActionListener(this::txtEmailActionPerformed);
+        jPanel6.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 260, 380, 38));
 
         jLabel8.setText("Don't have an account?");
         jPanel6.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 500, -1, -1));
 
-        jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/basil_eye-outline(1).png"))); // NOI18N
-        jPanel6.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(980, 370, -1, -1));
-
         jLabel9.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(24, 94, 60));
         jLabel9.setText("Sign up");
+        jLabel9.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel9MouseClicked(evt);
+            }
+        });
         jPanel6.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(840, 500, -1, -1));
 
-        jTextField2.setForeground(new java.awt.Color(212, 214, 210));
-        jTextField2.setText("        Enter your password");
-        jTextField2.addActionListener(this::jTextField2ActionPerformed);
-        jPanel6.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 360, 380, 38));
+        btnSignIn.setBackground(new java.awt.Color(24, 94, 60));
+        btnSignIn.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
+        btnSignIn.setForeground(new java.awt.Color(255, 255, 255));
+        btnSignIn.setText("Sign In ");
+        btnSignIn.addActionListener(this::btnSignInActionPerformed);
+        jPanel6.add(btnSignIn, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 450, 380, 40));
 
-        jButton1.setBackground(new java.awt.Color(24, 94, 60));
-        jButton1.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Sign In ");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-        jPanel6.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 450, 380, 40));
+        jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Frame 3.png"))); // NOI18N
+        jPanel6.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+
+        IbIEye.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/basil_eye-outline(1).png"))); // NOI18N
+        IbIEye.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        IbIEye.addActionListener(this::IbIEyeActionPerformed);
+        jPanel6.add(IbIEye, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 370, -1, -1));
+
+        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector.png"))); // NOI18N
+        jPanel6.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 360, -1, 40));
+
+        txtPassword.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 35, 1, 1));
+        txtPassword.setCaretColor(new java.awt.Color(153, 153, 153));
+        txtPassword.setSelectionEnd(8);
+        txtPassword.setSelectionStart(8);
+        jPanel6.add(txtPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 360, 380, 40));
+        jPanel6.add(jSlider1, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 280, -1, -1));
 
         jPanel4.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 80, 1040, 640));
 
@@ -184,17 +223,139 @@ public class SignIn extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void txtEmailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEmailActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_txtEmailActionPerformed
 
-    private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField2ActionPerformed
+    private void btnSignInActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSignInActionPerformed
+    
+    String email = txtEmail.getText().trim();
+    char[] password = txtPassword.getPassword();
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    if (email.isEmpty() || password.length == 0) {
+        JOptionPane.showMessageDialog(this, "Please enter your email and password.",
+                "Missing details", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    try {
+        User user = new AuthController().login(email, password);
+        JOptionPane.showMessageDialog(this, "Welcome, " + user.getFullName() + "!");
+        this.dispose();
+    } catch (IllegalArgumentException ex) {
+        JOptionPane.showMessageDialog(this, ex.getMessage(), "Sign in failed", JOptionPane.WARNING_MESSAGE);
+    } catch (RuntimeException ex) {
+        JOptionPane.showMessageDialog(this, "Could not connect to the database.", "Error", JOptionPane.ERROR_MESSAGE);
+    }
+    }//GEN-LAST:event_btnSignInActionPerformed
+
+    private void IbIEyeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_IbIEyeActionPerformed
+
+    String email = txtEmail.getText().trim();
+    char[] password = txtPassword.getPassword();
+
+    if (email.isEmpty() || password.length == 0) {
+        JOptionPane.showMessageDialog(this, "Please enter your email and password.",
+                "Missing details", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    try {
+        User user = new AuthController().login(email, password);
+        JOptionPane.showMessageDialog(this, "Welcome, " + user.getFullName() + "!");
+        this.dispose();
+    } catch (IllegalArgumentException ex) {
+        JOptionPane.showMessageDialog(this, ex.getMessage(), "Sign in failed", JOptionPane.WARNING_MESSAGE);
+    } catch (RuntimeException ex) {
+        JOptionPane.showMessageDialog(this, "Could not connect to the database.", "Error", JOptionPane.ERROR_MESSAGE);
+    }
+       // TODO add your handling code here:
+    }//GEN-LAST:event_IbIEyeActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton4ActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jLabel3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel3MouseClicked
+        
+    String email = txtEmail.getText().trim();
+    char[] password = txtPassword.getPassword();
+
+    if (email.isEmpty() || password.length == 0) {
+        JOptionPane.showMessageDialog(this, "Please enter your email and password.",
+                "Missing details", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    try {
+        User user = new AuthController().login(email, password);
+        JOptionPane.showMessageDialog(this, "Welcome, " + user.getFullName() + "!");
+        this.dispose();
+    } catch (IllegalArgumentException ex) {
+        JOptionPane.showMessageDialog(this, ex.getMessage(), "Sign in failed", JOptionPane.WARNING_MESSAGE);
+    } catch (RuntimeException ex) {
+        JOptionPane.showMessageDialog(this, "Could not connect to the database.", "Error", JOptionPane.ERROR_MESSAGE);
+    }
+
+    }//GEN-LAST:event_jLabel3MouseClicked
+
+    private void jLabel3MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel3MouseEntered
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jLabel3MouseEntered
+
+    private void IbIForgotMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_IbIForgotMouseClicked
+        
+    String email = txtEmail.getText().trim();
+    char[] password = txtPassword.getPassword();
+
+    if (email.isEmpty() || password.length == 0) {
+        JOptionPane.showMessageDialog(this, "Please enter your email and password.",
+                "Missing details", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    try {
+        User user = new AuthController().login(email, password);
+        JOptionPane.showMessageDialog(this, "Welcome, " + user.getFullName() + "!");
+        this.dispose();
+    } catch (IllegalArgumentException ex) {
+        JOptionPane.showMessageDialog(this, ex.getMessage(), "Sign in failed", JOptionPane.WARNING_MESSAGE);
+    } catch (RuntimeException ex) {
+        JOptionPane.showMessageDialog(this, "Could not connect to the database.", "Error", JOptionPane.ERROR_MESSAGE);
+    }
+
+    }//GEN-LAST:event_IbIForgotMouseClicked
+
+    private void jLabel9MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel9MouseClicked
+        
+    String email = txtEmail.getText().trim();
+    char[] password = txtPassword.getPassword();
+
+    if (email.isEmpty() || password.length == 0) {
+        JOptionPane.showMessageDialog(this, "Please enter your email and password.",
+                "Missing details", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    try {
+        User user = new AuthController().login(email, password);
+        JOptionPane.showMessageDialog(this, "Welcome, " + user.getFullName() + "!");
+        this.dispose();
+    } catch (IllegalArgumentException ex) {
+        JOptionPane.showMessageDialog(this, ex.getMessage(), "Sign in failed", JOptionPane.WARNING_MESSAGE);
+    } catch (RuntimeException ex) {
+        JOptionPane.showMessageDialog(this, "Could not connect to the database.", "Error", JOptionPane.ERROR_MESSAGE);
+    }
+
+    }//GEN-LAST:event_jLabel9MouseClicked
 
     /**
      * @param args the command line arguments
@@ -222,23 +383,23 @@ public class SignIn extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton IbIEye;
+    private javax.swing.JLabel IbIForgot;
+    private javax.swing.JButton btnSignIn;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
     private javax.swing.JColorChooser jColorChooser1;
     private javax.swing.JColorChooser jColorChooser2;
     private javax.swing.JColorChooser jColorChooser3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
@@ -249,7 +410,8 @@ public class SignIn extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
+    private javax.swing.JSlider jSlider1;
+    private javax.swing.JTextField txtEmail;
+    private javax.swing.JPasswordField txtPassword;
     // End of variables declaration//GEN-END:variables
 }

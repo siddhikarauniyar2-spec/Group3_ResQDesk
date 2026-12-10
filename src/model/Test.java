@@ -6,7 +6,7 @@ package model;
 
 /**
  *
- * @author siddh
+ * @author rinzinwangmo
  */
 public class Test {
     

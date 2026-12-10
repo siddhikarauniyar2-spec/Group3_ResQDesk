@@ -6,7 +6,7 @@ package dao;
 
 /**
  *
- * @author siddh
+ * @author rinzinwangmo
  */
 public class Test {
     
