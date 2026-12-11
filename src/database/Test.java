@@ -1,13 +1,25 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package database;
 
-/**
- *
- * @author siddh
- */
+import java.sql.Connection;
+
 public class Test {
-    
+
+    public static void main(String[] args) {
+
+        MySqlConnection db = new MySqlConnection();
+
+        Connection con = db.openConnection();
+
+        if (con != null) {
+            System.out.println("CONNECTED TO MYSQL SUCCESSFULLY!");
+
+            try {
+                con.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        } else {
+            System.out.println("CONNECTION FAILED!");
+        }
+    }
 }

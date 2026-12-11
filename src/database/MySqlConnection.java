@@ -10,11 +10,11 @@ public class MySqlConnection implements DatabaseConnection {
     @Override
     public Connection openConnection() {
 
-        String database = "resqdesk_db";
-        String username = "root";
-        String password = System.getenv("DB_PASSWORD");
+       String database = "resqdesk_db";
+String username = "root";
+String password = System.getenv("DB_PASSWORD");
 
-        String url = "jdbc:mysql://localhost:3306/" + database;
+String url = "jdbc:mysql://localhost:3306/" + database;
 
         try {
             Connection connection = DriverManager.getConnection(
