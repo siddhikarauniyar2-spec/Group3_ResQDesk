@@ -15,8 +15,23 @@ public class LandingPage extends javax.swing.JFrame {
     /**
      * Creates new form LandingPage
      */
-    public LandingPage() {   
+ public LandingPage() {
         initComponents();
+        initNavigation();
+    }
+
+    private void initNavigation() {
+        btnSignIn.addActionListener(e -> {
+            btnSignIn.setSelected(false);
+            new SignIn().setVisible(true);
+            this.dispose();
+        });
+
+        btnRegister.addActionListener(e -> {
+            btnRegister.setSelected(false);
+            new Register().setVisible(true);
+            this.dispose();
+        });
     }
 
     /**
