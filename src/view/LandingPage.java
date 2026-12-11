@@ -70,7 +70,7 @@ public class LandingPage extends javax.swing.JFrame {
         lblCoordinatorsDesc = new javax.swing.JLabel();
         lblCoordinatorsIcon = new javax.swing.JLabel();
         pnlHeader = new javax.swing.JPanel();
-        btnLogin = new javax.swing.JToggleButton();
+        btnSignIn = new javax.swing.JToggleButton();
         btnRegister = new javax.swing.JToggleButton();
         lblLogo = new javax.swing.JLabel();
         btnGetHelp = new javax.swing.JToggleButton();
@@ -284,12 +284,12 @@ public class LandingPage extends javax.swing.JFrame {
         pnlHeader.setBackground(new java.awt.Color(255, 255, 255));
         pnlHeader.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        btnLogin.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        btnLogin.setForeground(new java.awt.Color(17, 94, 59));
-        btnLogin.setText("Login");
-        btnLogin.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(17, 94, 59)));
-        btnLogin.setFocusPainted(false);
-        pnlHeader.add(btnLogin, new org.netbeans.lib.awtextra.AbsoluteConstraints(1044, 21, 96, 34));
+        btnSignIn.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnSignIn.setForeground(new java.awt.Color(17, 94, 59));
+        btnSignIn.setText("Sign In");
+        btnSignIn.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(17, 94, 59)));
+        btnSignIn.setFocusPainted(false);
+        pnlHeader.add(btnSignIn, new org.netbeans.lib.awtextra.AbsoluteConstraints(1044, 21, 96, 34));
 
         btnRegister.setBackground(new java.awt.Color(17, 94, 59));
         btnRegister.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
@@ -351,8 +351,8 @@ public class LandingPage extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JToggleButton btnGetHelp;
-    private javax.swing.JToggleButton btnLogin;
     private javax.swing.JToggleButton btnRegister;
+    private javax.swing.JToggleButton btnSignIn;
     private javax.swing.JToggleButton btnVolunteerWithUs;
     private javax.swing.JLabel lblAdminsDesc;
     private javax.swing.JLabel lblAdminsIcon;
