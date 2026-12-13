@@ -24,6 +24,11 @@
             <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/view/ForgotPassword.java</file>
             <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/dao/UserDAO.java</file>
             <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/controller/RegisterController.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/model/PasswordResetData.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/dao/PasswordResetDAO.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/database/EmailSender.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/controller/ForgotPasswordController.java</file>
+            <file>file:/C:/Users/siddh/OneDrive/Documents/NetBeansProjects/ResQDesk/src/view/AidRequestManagement.java</file>
         </group>
     </open-files>
 </project-private>
