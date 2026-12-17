@@ -54,12 +54,12 @@ public class Volunteer extends javax.swing.JFrame {
         lblUserRole = new javax.swing.JLabel();
         lblPageTitle = new javax.swing.JLabel();
         lblPageSubtitle = new javax.swing.JLabel();
-        pnlVolunteersCard = new view.RoundedPanel(20, true, true);
+        pnlVolunteersCard = new javax.swing.JPanel();
         lblVolunteersListTitle = new javax.swing.JLabel();
         lblVolunteerCount = new javax.swing.JLabel();
         spVolunteersTable = new javax.swing.JScrollPane();
         tblVolunteers = new javax.swing.JTable();
-        pnlRegisterCard = new view.RoundedPanel(20, true, true);
+        pnlRegisterCard = new javax.swing.JPanel();
         lblRegisterTitle = new javax.swing.JLabel();
         lblFullName = new javax.swing.JLabel();
         txtFullName = new javax.swing.JTextField();
