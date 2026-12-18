@@ -126,6 +126,12 @@ public class AidRequestManagement extends javax.swing.JFrame {
         btnSubmitRequest.setForeground(new java.awt.Color(255, 255, 255));
         btnSubmitRequest.setText("Submit Request");
         jPanel2.add(btnSubmitRequest, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 470, 320, 40));
+
+        txtRequesterName.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtRequesterNameActionPerformed(evt);
+            }
+        });
         jPanel2.add(txtRequesterName, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 320, 40));
         jPanel2.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 320, 40));
 
@@ -360,6 +366,10 @@ public class AidRequestManagement extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnIncidentActionPerformed
 
+    private void txtRequesterNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtRequesterNameActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtRequesterNameActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -406,13 +416,13 @@ public class AidRequestManagement extends javax.swing.JFrame {
     private javax.swing.JButton btnProfileSettings;
     private javax.swing.JButton btnReports;
     private javax.swing.JButton btnShelters;
-    private javax.swing.JButton btnSubmitRequest;
+    public javax.swing.JButton btnSubmitRequest;
     private javax.swing.JButton btnVolunteers;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JComboBox<String> jComboBox2;
+    public javax.swing.JButton jButton2;
+    public javax.swing.JButton jButton3;
+    public javax.swing.JComboBox<String> jComboBox1;
+    public javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -435,15 +445,15 @@ public class AidRequestManagement extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel6;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane3;
-    private javax.swing.JTextArea jTextArea1;
-    private javax.swing.JTextField jTextField1;
+    public javax.swing.JTextArea jTextArea1;
+    public javax.swing.JTextField jTextField1;
     private javax.swing.JLabel lblAidType;
     private javax.swing.JLabel lblDescription;
     private javax.swing.JLabel lblEmail;
     private javax.swing.JLabel lblPriority;
     private javax.swing.JLabel lblRequesterName;
     public javax.swing.JTable tblAidRequests;
-    private javax.swing.JTextField txtEmail;
-    private javax.swing.JTextField txtRequesterName;
+    public javax.swing.JTextField txtEmail;
+    public javax.swing.JTextField txtRequesterName;
     // End of variables declaration//GEN-END:variables
 }
