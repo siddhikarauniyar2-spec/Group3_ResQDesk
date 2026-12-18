@@ -3,12 +3,18 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import controller.ReportController;
+import model.ReportResult;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
  * @author Hp
  */
 public class Report_Nawaraj extends javax.swing.JFrame {
+    private final ReportController reportController = new ReportController();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Report_Nawaraj.class.getName());
 
@@ -17,6 +23,7 @@ public class Report_Nawaraj extends javax.swing.JFrame {
      */
     public Report_Nawaraj() {
         initComponents();
+        btnGenerateReport.addActionListener(e -> generateReport());
     }
 
     /**
@@ -30,7 +37,6 @@ public class Report_Nawaraj extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         pnl_Sidebar = new javax.swing.JPanel();
-        lblLogo = new javax.swing.JLabel();
         btnReport = new javax.swing.JButton();
         btnDashboard = new javax.swing.JButton();
         btnDashboard2 = new javax.swing.JButton();
@@ -42,6 +48,7 @@ public class Report_Nawaraj extends javax.swing.JFrame {
         tnProfile = new javax.swing.JButton();
         btnDonation1 = new javax.swing.JButton();
         tnProfile1 = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
         pnltopbar = new javax.swing.JPanel();
         txtSerch = new javax.swing.JTextField();
         lblSearchicon = new javax.swing.JLabel();
@@ -50,7 +57,27 @@ public class Report_Nawaraj extends javax.swing.JFrame {
         btnbadge = new javax.swing.JButton();
         lblBell = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
-        jPanel2 = new javax.swing.JPanel();
+        btnAvator = new javax.swing.JButton();
+        lblUsername = new javax.swing.JLabel();
+        lblRool = new javax.swing.JLabel();
+        pnlcreatrReport = new javax.swing.JPanel();
+        lblReportType = new javax.swing.JLabel();
+        lblCreateTitle1 = new javax.swing.JLabel();
+        jComboBox1 = new javax.swing.JComboBox<>();
+        lblArea = new javax.swing.JLabel();
+        txtTodate = new javax.swing.JTextField();
+        lblFromDate1 = new javax.swing.JLabel();
+        txtFromdate1 = new javax.swing.JTextField();
+        lblToDate1 = new javax.swing.JLabel();
+        jComboBox2 = new javax.swing.JComboBox<>();
+        btnGenerateReport = new javax.swing.JButton();
+        onlReportPreview = new javax.swing.JPanel();
+        lblPreviewReport = new javax.swing.JLabel();
+        lblPreviewRange = new javax.swing.JLabel();
+        jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jScrollPane9 = new javax.swing.JScrollPane();
+        yblReport = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Disatster Relif Resource Management ");
@@ -64,10 +91,6 @@ public class Report_Nawaraj extends javax.swing.JFrame {
         pnl_Sidebar.setBackground(new java.awt.Color(255, 255, 255));
         pnl_Sidebar.setPreferredSize(new java.awt.Dimension(210, 770));
         pnl_Sidebar.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
-        lblLogo.setPreferredSize(new java.awt.Dimension(90, 96));
-        pnl_Sidebar.add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, -1, -1));
 
         btnReport.setBackground(new java.awt.Color(23, 94, 60));
         btnReport.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -136,6 +159,10 @@ public class Report_Nawaraj extends javax.swing.JFrame {
         tnProfile1.setPreferredSize(new java.awt.Dimension(186, 38));
         pnl_Sidebar.add(tnProfile1, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 548, -1, -1));
 
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
+        jLabel1.setPreferredSize(new java.awt.Dimension(90, 96));
+        pnl_Sidebar.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, -1, -1));
+
         jPanel1.add(pnl_Sidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         pnltopbar.setBackground(new java.awt.Color(255, 255, 255));
@@ -151,6 +178,7 @@ public class Report_Nawaraj extends javax.swing.JFrame {
         pnltopbar.add(lblSearchicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 30, -1));
 
         btnFilter.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnFilter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/bell icon .png"))); // NOI18N
         btnFilter.setText("Filters");
         btnFilter.setPreferredSize(new java.awt.Dimension(92, 36));
         pnltopbar.add(btnFilter, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 12, -1, -1));
@@ -162,34 +190,163 @@ public class Report_Nawaraj extends javax.swing.JFrame {
         btnbadge.setFont(new java.awt.Font("Segoe UI", 1, 10)); // NOI18N
         btnbadge.setText("2");
         btnbadge.setPreferredSize(new java.awt.Dimension(16, 16));
-        pnltopbar.add(btnbadge, new org.netbeans.lib.awtextra.AbsoluteConstraints(859, 18, -1, -1));
+        pnltopbar.add(btnbadge, new org.netbeans.lib.awtextra.AbsoluteConstraints(900, 10, -1, -1));
 
         lblBell.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Group (1).png"))); // NOI18N
         lblBell.setPreferredSize(new java.awt.Dimension(28, 28));
         pnltopbar.add(lblBell, new org.netbeans.lib.awtextra.AbsoluteConstraints(842, 18, -1, -1));
 
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/bell icon.png"))); // NOI18N
         jButton1.setText("KA");
         jButton1.setPreferredSize(new java.awt.Dimension(32, 32));
-        pnltopbar.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(878, 14, -1, -1));
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+        pnltopbar.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(850, 10, 50, 40));
+
+        btnAvator.setBackground(new java.awt.Color(225, 250, 221));
+        btnAvator.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnAvator.setForeground(new java.awt.Color(19, 82, 55));
+        btnAvator.setText("KA");
+        btnAvator.setPreferredSize(new java.awt.Dimension(32, 32));
+        btnAvator.addActionListener(this::btnAvatorActionPerformed);
+        pnltopbar.add(btnAvator, new org.netbeans.lib.awtextra.AbsoluteConstraints(920, 20, -1, -1));
+
+        lblUsername.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblUsername.setForeground(new java.awt.Color(29, 33, 32));
+        lblUsername.setText("Kiran Adhikari");
+        pnltopbar.add(lblUsername, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 0, -1, -1));
+
+        lblRool.setForeground(new java.awt.Color(98, 104, 98));
+        lblRool.setText("  Coordinator");
+        pnltopbar.add(lblRool, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 30, 80, -1));
 
         jPanel1.add(pnltopbar, new org.netbeans.lib.awtextra.AbsoluteConstraints(211, 0, -1, -1));
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setPreferredSize(new java.awt.Dimension(347, 458));
+        pnlcreatrReport.setBackground(new java.awt.Color(255, 255, 255));
+        pnlcreatrReport.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(223, 226, 222), 1, true));
+        pnlcreatrReport.setPreferredSize(new java.awt.Dimension(347, 458));
+        pnlcreatrReport.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 347, Short.MAX_VALUE)
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 458, Short.MAX_VALUE)
-        );
+        lblReportType.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblReportType.setForeground(new java.awt.Color(19, 82, 55));
+        lblReportType.setText("Report Type *");
+        lblReportType.setPreferredSize(new java.awt.Dimension(200, 20));
+        pnlcreatrReport.add(lblReportType, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 56, -1, -1));
 
-        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 169, -1, -1));
+        lblCreateTitle1.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        lblCreateTitle1.setForeground(new java.awt.Color(19, 82, 55));
+        lblCreateTitle1.setText("Create report");
+        lblCreateTitle1.setPreferredSize(new java.awt.Dimension(200, 24));
+        pnlcreatrReport.add(lblCreateTitle1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 18, -1, -1));
+
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All area (Districts)", "- Achham", "- Arghakhanchi", "- Baglung", "- Baitadi", "- Bajhang", "- Bajura", "- Banke", "- Bara", "- Bardiya", "- Bhaktapur", "- Bhojpur", "- Chitwan", "- Dadeldhura", "- Dailekh", "- Dang", "- Darchula", "- Dhading", "- Dhankuta", "- Dhanusha", "- Dolakha", "- Dolpa", "- Doti", "- Gorkha", "- Gulmi", "- Humla", "- Ilam", "- Jajarkot", "- Jhapa", "- Jumla", "- Kailali", "- Kalikot", "- Kanchanpur", "- Kapilvastu", "- Kaski", "- Kathmandu", "- Kavrepalanchok", "- Khotang", "- Lalitpur", "- Lamjung", "- Mahottari", "- Makwanpur", "- Manang", "- Morang", "- Mugu", "- Mustang", "- Myagdi", "- Nawalparasi (West)", "- Nawalpur", "- Nuwakot", "- Okhaldhunga", "- Palpa", "- Panchthar", "- Parbat", "- Parsa", "- Pyuthan", "- Ramechhap", "- Rasuwa", "- Rautahat", "- Rolpa", "- Rukum (East)", "- Rukum (West)", "- Rupandehi", "- Salyan", "- Sankhuwasabha", "- Saptari", "- Sarlahi", "- Sindhuli", "- Sindhupalchok", "- Siraha", "- Solukhumbu", "- Sunsari", "- Surkhet", "- Syangja", "- Tanahun", "- Taplejung", "- Terhathum", "- Udayapur", " ", " ", " ", "- Achham", "- Arghakhanchi", "- Baglung", "- Baitadi", "- Bajhang", "- Bajura", "- Banke", "- Bara", "- Bardiya", "- Bhaktapur", "- Bhojpur", "- Chitwan", "- Dadeldhura", "- Dailekh", "- Dang", "- Darchula", "- Dhading", "- Dhankuta", "- Dhanusha", "- Dolakha", "- Dolpa", "- Doti", "- Gorkha", "- Gulmi", "- Humla", "- Ilam", "- Jajarkot", "- Jhapa", "- Jumla", "- Kailali", "- Kalikot", "- Kanchanpur", "- Kapilvastu", "- Kaski", "- Kathmandu", "- Kavrepalanchok", "- Khotang", "- Lalitpur", "- Lamjung", "- Mahottari", "- Makwanpur", "- Manang", "- Morang", "- Mugu", "- Mustang", "- Myagdi", "- Nawalparasi (West)", "- Nawalpur", "- Nuwakot", "- Okhaldhunga", "- Palpa", "- Panchthar", "- Parbat", "- Parsa", "- Pyuthan", "- Ramechhap", "- Rasuwa", "- Rautahat", "- Rolpa", "- Rukum (East)", "- Rukum (West)", "- Rupandehi", "- Salyan", "- Sankhuwasabha", "- Saptari", "- Sarlahi", "- Sindhuli", "- Sindhupalchok", "- Siraha", "- Solukhumbu", "- Sunsari", "- Surkhet", "- Syangja", "- Tanahun", "- Taplejung", "- Terhathum", "- Udayapur" }));
+        jComboBox1.setPreferredSize(new java.awt.Dimension(307, 36));
+        pnlcreatrReport.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, -1, -1));
+
+        lblArea.setText("Area");
+        lblArea.setPreferredSize(new java.awt.Dimension(200, 20));
+        pnlcreatrReport.add(lblArea, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 245, -1, -1));
+
+        txtTodate.setText("DD/MM/YYYY");
+        txtTodate.setPreferredSize(new java.awt.Dimension(307, 36));
+        txtTodate.addActionListener(this::txtTodateActionPerformed);
+        pnlcreatrReport.add(txtTodate, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 206, -1, -1));
+
+        lblFromDate1.setText("From date *");
+        lblFromDate1.setPreferredSize(new java.awt.Dimension(200, 20));
+        pnlcreatrReport.add(lblFromDate1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, -1, -1));
+
+        txtFromdate1.setText("DD/MM/YYYY");
+        txtFromdate1.setPreferredSize(new java.awt.Dimension(307, 36));
+        txtFromdate1.addActionListener(this::txtFromdate1ActionPerformed);
+        pnlcreatrReport.add(txtFromdate1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 142, -1, -1));
+
+        lblToDate1.setText("To date *");
+        lblToDate1.setPreferredSize(new java.awt.Dimension(200, 20));
+        pnlcreatrReport.add(lblToDate1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 184, -1, -1));
+
+        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select report type ", "Aid Requests ", "Disaster Incidents", "Resource Inventory & Low Stock", "Resource Allocation & Distribution", "Shelter Occupancy", "Volunteer Assignments", "Donations Summary" }));
+        jComboBox2.setPreferredSize(new java.awt.Dimension(307, 36));
+        pnlcreatrReport.add(jComboBox2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 78, -1, -1));
+
+        btnGenerateReport.setBackground(new java.awt.Color(23, 94, 60));
+        btnGenerateReport.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnGenerateReport.setForeground(new java.awt.Color(255, 255, 255));
+        btnGenerateReport.setText("Generate Report ");
+        btnGenerateReport.setPreferredSize(new java.awt.Dimension(307, 40));
+        pnlcreatrReport.add(btnGenerateReport, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, -1, -1));
+
+        jPanel1.add(pnlcreatrReport, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 160, -1, -1));
+
+        onlReportPreview.setBackground(new java.awt.Color(255, 255, 255));
+        onlReportPreview.setPreferredSize(new java.awt.Dimension(627, 458));
+        onlReportPreview.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblPreviewReport.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        lblPreviewReport.setForeground(new java.awt.Color(19, 82, 55));
+        lblPreviewReport.setText("Report Preview");
+        lblPreviewReport.setPreferredSize(new java.awt.Dimension(250, 22));
+        onlReportPreview.add(lblPreviewReport, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 14, -1, -1));
+
+        lblPreviewRange.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
+        lblPreviewRange.setText("Aid Requests Summary ");
+        lblPreviewRange.setPreferredSize(new java.awt.Dimension(300, 16));
+        onlReportPreview.add(lblPreviewRange, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 36, -1, -1));
+
+        jButton2.setForeground(new java.awt.Color(29, 33, 32));
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/print icon.png"))); // NOI18N
+        jButton2.setText("Print");
+        jButton2.setPreferredSize(new java.awt.Dimension(72, 32));
+        jButton2.addActionListener(this::jButton2ActionPerformed);
+        onlReportPreview.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(412, 16, -1, -1));
+
+        jButton3.setBackground(new java.awt.Color(23, 94, 60));
+        jButton3.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        jButton3.setForeground(new java.awt.Color(255, 255, 255));
+        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/download png.png"))); // NOI18N
+        jButton3.setText("Download");
+        jButton3.setPreferredSize(new java.awt.Dimension(112, 32));
+        onlReportPreview.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(494, 12, 120, -1));
+
+        yblReport.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        yblReport.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Aid Type ", "Request", "Completed ", "pending "
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        yblReport.setFillsViewportHeight(true);
+        yblReport.setFocusable(false);
+        yblReport.setGridColor(new java.awt.Color(226, 229, 225));
+        yblReport.setIntercellSpacing(new java.awt.Dimension(0, 1));
+        yblReport.setRowHeight(50);
+        yblReport.setRowSelectionAllowed(false);
+        yblReport.setShowHorizontalLines(true);
+        jScrollPane9.setViewportView(yblReport);
+
+        onlReportPreview.add(jScrollPane9, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 70, -1, -1));
+
+        jPanel1.add(onlReportPreview, new org.netbeans.lib.awtextra.AbsoluteConstraints(632, 169, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -197,8 +354,8 @@ public class Report_Nawaraj extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 1261, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(14, 14, 14))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -210,11 +367,69 @@ public class Report_Nawaraj extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void txtTodateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTodateActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtTodateActionPerformed
+
+    private void txtFromdate1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFromdate1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtFromdate1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void btnAvatorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAvatorActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAvatorActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
+        private void generateReport() {
+    String reportType = (String) jComboBox2.getSelectedItem();
+    String fromDate = txtFromdate1.getText().trim();
+    String toDate = txtTodate.getText().trim();
+    String area = (String) jComboBox1.getSelectedItem();
+
+    try {
+        ReportResult result = reportController.generateReport(
+                reportType, fromDate, toDate, area);
+
+        String[] columns = result.getColumns().toArray(new String[0]);
+        DefaultTableModel tableModel = new DefaultTableModel(columns, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        for (Object[] row : result.getRows()) {
+            tableModel.addRow(row);
+        }
+
+        yblReport.setModel(tableModel);
+
+        if (result.getRows().isEmpty()) {
+            lblPreviewRange.setText("No records found for these filters.");
+        } else {
+            lblPreviewRange.setText(result.getTitle());
+        }
+
+    } catch (IllegalArgumentException ex) {
+        JOptionPane.showMessageDialog(this, ex.getMessage(),
+                "Check report details", JOptionPane.WARNING_MESSAGE);
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(this, ex.getMessage(),
+                "Report error", JOptionPane.ERROR_MESSAGE);
+    }
+}
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
@@ -238,26 +453,46 @@ public class Report_Nawaraj extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAidrequest1;
     private javax.swing.JButton btnAllocation;
+    private javax.swing.JButton btnAvator;
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnDashboard2;
     private javax.swing.JButton btnDonation1;
     private javax.swing.JButton btnFilter;
+    private javax.swing.JButton btnGenerateReport;
     private javax.swing.JButton btnInventory;
     private javax.swing.JButton btnReport;
     private javax.swing.JButton btnShelers;
     private javax.swing.JButton btnVolunteer1;
     private javax.swing.JButton btnbadge;
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JComboBox<String> jComboBox2;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
+    private javax.swing.JScrollPane jScrollPane9;
+    private javax.swing.JLabel lblArea;
     private javax.swing.JLabel lblBell;
+    private javax.swing.JLabel lblCreateTitle1;
     private javax.swing.JLabel lblFilter;
-    private javax.swing.JLabel lblLogo;
+    private javax.swing.JLabel lblFromDate1;
+    private javax.swing.JLabel lblPreviewRange;
+    private javax.swing.JLabel lblPreviewReport;
+    private javax.swing.JLabel lblReportType;
+    private javax.swing.JLabel lblRool;
     private javax.swing.JLabel lblSearchicon;
+    private javax.swing.JLabel lblToDate1;
+    private javax.swing.JLabel lblUsername;
+    private javax.swing.JPanel onlReportPreview;
     private javax.swing.JPanel pnl_Sidebar;
+    private javax.swing.JPanel pnlcreatrReport;
     private javax.swing.JPanel pnltopbar;
     private javax.swing.JButton tnProfile;
     private javax.swing.JButton tnProfile1;
+    private javax.swing.JTextField txtFromdate1;
     private javax.swing.JTextField txtSerch;
+    private javax.swing.JTextField txtTodate;
+    private javax.swing.JTable yblReport;
     // End of variables declaration//GEN-END:variables
 }
