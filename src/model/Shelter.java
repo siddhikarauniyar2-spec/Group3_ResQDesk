@@ -7,12 +7,13 @@ public class Shelter {
     private String area;
     private int capacity;
     private int occupancy;
-    private String status;   // Active or Inactive
+    private String status;
 
     public Shelter() {
     }
 
-    public Shelter(String name, String area, int capacity, int occupancy, String status) {
+    public Shelter(String name, String area, int capacity,
+                   int occupancy, String status) {
         this.name = name;
         this.area = area;
         this.capacity = capacity;
@@ -73,9 +74,19 @@ public class Shelter {
     }
 
     public String getDisplayStatus() {
-        if (status.equals("Inactive")) return "Inactive";
-        if (occupancy >= capacity) return "Full";
-        if (occupancy * 100 / capacity >= 90) return "Nearly Full";
+
+        if ("Inactive".equalsIgnoreCase(status)) {
+            return "Inactive";
+        }
+
+        if (capacity <= 0 || occupancy >= capacity) {
+            return "Full";
+        }
+
+        if ((occupancy * 100.0 / capacity) >= 90) {
+            return "Nearly Full";
+        }
+
         return "Available";
     }
 }
