@@ -382,7 +382,7 @@ public class ShelterManagement extends javax.swing.JFrame {
     private javax.swing.JButton btnAllocation;
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnDonations;
-    private javax.swing.JButton btnFilter;
+    public javax.swing.JButton btnFilter;
     private javax.swing.JButton btnIncident;
     private javax.swing.JButton btnInventory;
     private javax.swing.JButton btnLogOut;
@@ -427,7 +427,7 @@ public class ShelterManagement extends javax.swing.JFrame {
     public javax.swing.JTable tblShelterList;
     public javax.swing.JTextField txtCurrentOccupancy;
     public javax.swing.JTextField txtMaximumCapacity;
-    private javax.swing.JTextField txtSearch;
+    public javax.swing.JTextField txtSearch;
     public javax.swing.JTextField txtShelterName1;
     // End of variables declaration//GEN-END:variables
 }
