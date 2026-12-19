@@ -1,9 +1,11 @@
+
 package controller;
 
 import dao.AidRequestDAO;
 import model.AidRequest;
 import model.PillRenderer;
 import view.AidRequestManagement;
+import view.ShelterManagement;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -25,23 +27,31 @@ public class AidRequestsController {
     private boolean urgentFirst = false;
 
     public AidRequestsController(AidRequestManagement view) {
+    this.view = view;
+    this.dao = new AidRequestDAO();
 
-        this.view = view;
-        this.dao = new AidRequestDAO();
+    setupTable();
 
-        allRequests = new ArrayList<>();
+    // Highlight the active sidebar button
+    // Active Aid Requests button
+view.btnAidRequests.setBackground(
+        java.awt.Color.decode("#185E3C"));
+view.btnAidRequests.setForeground(java.awt.Color.WHITE);
+view.btnAidRequests.setOpaque(true);
+view.btnAidRequests.setContentAreaFilled(true);
 
-        setupTable();
-        loadRequests();
-        addListeners();
-    }
+    addListeners();
+    loadRequests();
+}
 
-    // Set up table columns and renderers
     private void setupTable() {
 
         DefaultTableModel model = new DefaultTableModel(
-                new String[]{"ID", "Requester", "Aid Type",
-                    "Priority", "Status"}, 0) {
+                new String[]{
+                    "ID", "Requester", "Aid Type",
+                    "Priority", "Status"
+                }, 0
+        ) {
 
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -50,7 +60,6 @@ public class AidRequestsController {
         };
 
         view.tblAidRequests.setModel(model);
-
         view.tblAidRequests.setRowHeight(61);
 
         view.tblAidRequests.getColumnModel()
@@ -60,7 +69,6 @@ public class AidRequestsController {
                 .getColumn(4).setCellRenderer(new PillRenderer());
     }
 
-    // Load actual records from database
     private void loadRequests() {
 
         allRequests = dao.getAllRequests();
@@ -68,7 +76,6 @@ public class AidRequestsController {
         displayRequests(allRequests);
     }
 
-    // Display records in JTable
     private void displayRequests(List<AidRequest> requests) {
 
         DefaultTableModel model =
@@ -88,19 +95,16 @@ public class AidRequestsController {
         }
     }
 
-    // Connect buttons and search field
     private void addListeners() {
 
-        // Submit request
         view.btnSubmitRequest.addActionListener(e -> submitRequest());
 
-        // Filter button
         view.jButton2.addActionListener(e -> filterRequests());
 
-        // Urgent First button
         view.jButton3.addActionListener(e -> sortUrgentFirst());
 
-        // Search while typing
+        view.btnShelters.addActionListener(e -> openShelters());
+
         view.jTextField1.getDocument().addDocumentListener(
                 new DocumentListener() {
 
@@ -121,7 +125,18 @@ public class AidRequestsController {
         });
     }
 
-    // Submit new request
+    private void openShelters() {
+
+        ShelterManagement nextView = new ShelterManagement();
+
+        new ShelterController(nextView);
+
+        nextView.setLocationRelativeTo(null);
+        nextView.setVisible(true);
+
+        view.dispose();
+    }
+
     private void submitRequest() {
 
         String name = view.txtRequesterName.getText().trim();
@@ -192,7 +207,6 @@ public class AidRequestsController {
         }
     }
 
-    // Filter requests by priority
     private void filterRequests() {
 
         String[] priorities = {
@@ -216,7 +230,6 @@ public class AidRequestsController {
         }
     }
 
-    // Search by requester name or request ID and filter together
     private void applyFilters() {
 
         String keyword = view.jTextField1.getText()
@@ -226,16 +239,13 @@ public class AidRequestsController {
 
         for (AidRequest request : allRequests) {
 
-            // Search by requester name
             boolean matchesName = request.getRequesterName()
                     .toLowerCase().contains(keyword);
 
-            // Search by formatted request ID (AR-001)
             String requestId = String.format(
                     "AR-%03d", request.getRequestId()
             ).toLowerCase();
 
-            // Search by numeric request ID (1)
             String numericId = String.valueOf(
                     request.getRequestId()
             );
@@ -243,7 +253,6 @@ public class AidRequestsController {
             boolean matchesId = requestId.contains(keyword)
                     || numericId.equals(keyword);
 
-            // Check priority filter
             boolean matchesPriority =
                     selectedPriority.equals("All")
                     || request.getPriority().equalsIgnoreCase(
@@ -261,7 +270,6 @@ public class AidRequestsController {
         displayRequests(filtered);
     }
 
-    // Urgent requests appear first
     private void sortUrgentFirst() {
 
         urgentFirst = !urgentFirst;
@@ -293,6 +301,7 @@ public class AidRequestsController {
 
             new AidRequestsController(view);
 
+            view.setLocationRelativeTo(null);
             view.setVisible(true);
         });
     }

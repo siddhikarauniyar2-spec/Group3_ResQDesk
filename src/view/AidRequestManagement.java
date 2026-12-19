@@ -406,7 +406,7 @@ public class AidRequestManagement extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAidRequests;
+    public javax.swing.JButton btnAidRequests;
     private javax.swing.JButton btnAllocation;
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnDonations;
@@ -415,7 +415,7 @@ public class AidRequestManagement extends javax.swing.JFrame {
     private javax.swing.JButton btnLogOut;
     private javax.swing.JButton btnProfileSettings;
     private javax.swing.JButton btnReports;
-    private javax.swing.JButton btnShelters;
+    public javax.swing.JButton btnShelters;
     public javax.swing.JButton btnSubmitRequest;
     private javax.swing.JButton btnVolunteers;
     private javax.swing.JButton jButton1;

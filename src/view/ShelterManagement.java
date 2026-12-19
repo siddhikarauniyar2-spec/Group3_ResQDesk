@@ -378,7 +378,7 @@ public class ShelterManagement extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAidRequest;
+    public javax.swing.JButton btnAidRequest;
     private javax.swing.JButton btnAllocation;
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnDonations;
@@ -390,7 +390,7 @@ public class ShelterManagement extends javax.swing.JFrame {
     private javax.swing.JButton btnProfileSettings;
     private javax.swing.JButton btnReports;
     public javax.swing.JButton btnSaveShelter;
-    private javax.swing.JButton btnShelters;
+    public javax.swing.JButton btnShelters;
     private javax.swing.JButton btnVolunteers;
     public javax.swing.JComboBox<String> cmbAreaWard;
     public javax.swing.JComboBox<String> cmbStatus;

@@ -1,9 +1,11 @@
+
 package controller;
 
 import dao.ShelterDAO;
 import model.Shelter;
 import model.PillRenderer;
 import view.ShelterManagement;
+import view.AidRequestManagement;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -21,14 +23,22 @@ public class ShelterController {
     private String selectedFilter = "All";
 
     public ShelterController(ShelterManagement view) {
+    this.view = view;
+    this.dao = new ShelterDAO();
 
-        this.view = view;
-        this.dao = new ShelterDAO();
+    setupTable();
 
-        setupTable();
-        addListeners();
-        loadShelters();
-    }
+    // Highlight the active sidebar button
+    // Active Shelters button
+view.btnShelters.setBackground(
+        java.awt.Color.decode("#185E3C"));
+view.btnShelters.setForeground(java.awt.Color.WHITE);
+view.btnShelters.setOpaque(true);
+view.btnShelters.setContentAreaFilled(true);
+
+    addListeners();
+    loadShelters();
+}
 
     private void setupTable() {
 
@@ -57,6 +67,8 @@ public class ShelterController {
 
         view.btnFilter.addActionListener(e -> filterShelters());
 
+        view.btnAidRequest.addActionListener(e -> openAidRequests());
+
         view.txtSearch.getDocument().addDocumentListener(
                 new DocumentListener() {
 
@@ -77,6 +89,18 @@ public class ShelterController {
         });
     }
 
+    private void openAidRequests() {
+
+        AidRequestManagement nextView = new AidRequestManagement();
+
+        new AidRequestsController(nextView);
+
+        nextView.setLocationRelativeTo(null);
+        nextView.setVisible(true);
+
+        view.dispose();
+    }
+
     private void loadShelters() {
 
         shelterList = dao.getAll();
@@ -86,16 +110,11 @@ public class ShelterController {
     private void saveShelter() {
 
         String name = view.txtShelterName1.getText().trim();
-
         String area = view.cmbAreaWard.getSelectedItem().toString();
-
         String capacityText = view.txtMaximumCapacity.getText().trim();
-
         String occupancyText = view.txtCurrentOccupancy.getText().trim();
-
         String status = view.cmbStatus.getSelectedItem().toString();
 
-        // Validation
         if (name.isEmpty() || capacityText.isEmpty()
                 || occupancyText.isEmpty()
                 || view.cmbAreaWard.getSelectedIndex() == 0) {
@@ -113,7 +132,6 @@ public class ShelterController {
         int occupancy;
 
         try {
-
             capacity = Integer.parseInt(capacityText);
             occupancy = Integer.parseInt(occupancyText);
 
@@ -151,11 +169,7 @@ public class ShelterController {
         }
 
         Shelter shelter = new Shelter(
-                name,
-                area,
-                capacity,
-                occupancy,
-                status
+                name, area, capacity, occupancy, status
         );
 
         boolean success = dao.insert(shelter);
@@ -238,11 +252,7 @@ public class ShelterController {
     private void filterShelters() {
 
         String[] options = {
-            "All",
-            "Available",
-            "Nearly Full",
-            "Full",
-            "Inactive"
+            "All", "Available", "Nearly Full", "Full", "Inactive"
         };
 
         String choice = (String) JOptionPane.showInputDialog(
