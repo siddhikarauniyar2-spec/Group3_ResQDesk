@@ -1,4 +1,3 @@
-
 package controller;
 
 import dao.AidRequestDAO;
@@ -217,7 +216,7 @@ public class AidRequestsController {
         }
     }
 
-    // Search and filter together
+    // Search by requester name or request ID and filter together
     private void applyFilters() {
 
         String keyword = view.jTextField1.getText()
@@ -227,15 +226,30 @@ public class AidRequestsController {
 
         for (AidRequest request : allRequests) {
 
+            // Search by requester name
             boolean matchesName = request.getRequesterName()
                     .toLowerCase().contains(keyword);
 
+            // Search by formatted request ID (AR-001)
+            String requestId = String.format(
+                    "AR-%03d", request.getRequestId()
+            ).toLowerCase();
+
+            // Search by numeric request ID (1)
+            String numericId = String.valueOf(
+                    request.getRequestId()
+            );
+
+            boolean matchesId = requestId.contains(keyword)
+                    || numericId.equals(keyword);
+
+            // Check priority filter
             boolean matchesPriority =
                     selectedPriority.equals("All")
                     || request.getPriority().equalsIgnoreCase(
                             selectedPriority);
 
-            if (matchesName && matchesPriority) {
+            if ((matchesName || matchesId) && matchesPriority) {
                 filtered.add(request);
             }
         }
