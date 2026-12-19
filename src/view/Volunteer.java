@@ -57,7 +57,9 @@ public class Volunteer extends javax.swing.JFrame {
         lblLogOut = new javax.swing.JLabel();
         tglLogOut = new javax.swing.JToggleButton();
         pnlTopBar = new javax.swing.JPanel();
+        lblSearchIcon = new javax.swing.JLabel();
         txtSearch = new javax.swing.JTextField();
+        lblFiltersIcon = new javax.swing.JLabel();
         btnFilters = new javax.swing.JButton();
         btnNotifications = new javax.swing.JButton();
         lblAvatar = new javax.swing.JLabel();
@@ -74,6 +76,8 @@ public class Volunteer extends javax.swing.JFrame {
         lblRegisterTitle = new javax.swing.JLabel();
         lblFullName = new javax.swing.JLabel();
         txtFullName = new javax.swing.JTextField();
+        lblPhone = new javax.swing.JLabel();
+        txtPhone = new javax.swing.JTextField();
         lblEmail = new javax.swing.JLabel();
         txtEmail = new javax.swing.JTextField();
         lblLocation = new javax.swing.JLabel();
@@ -82,7 +86,10 @@ public class Volunteer extends javax.swing.JFrame {
         cmbSkills = new javax.swing.JComboBox<>();
         lblAvailability = new javax.swing.JLabel();
         cmbAvailability = new javax.swing.JComboBox<>();
+        lblAvailableTime = new javax.swing.JLabel();
+        cmbAvailableTime = new javax.swing.JComboBox<>();
         btnRegisterVolunteer = new javax.swing.JButton();
+        lblStatus = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("ResQDesk - Disaster Relief Resource Management");
@@ -195,10 +202,18 @@ public class Volunteer extends javax.swing.JFrame {
         pnlTopBar.setBackground(new java.awt.Color(255, 255, 255));
         pnlTopBar.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        lblSearchIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/akar-icons_search.png"))); // NOI18N
+        pnlTopBar.add(lblSearchIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(5, 25, 18, 18));
+
         txtSearch.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtSearch.setForeground(new java.awt.Color(130, 140, 135));
+        txtSearch.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtSearch.setText("Search...");
+        txtSearch.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
         pnlTopBar.add(txtSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 14, 340, 36));
+
+        lblFiltersIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector.png"))); // NOI18N
+        pnlTopBar.add(lblFiltersIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 22, 17, 16));
 
         btnFilters.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         btnFilters.setForeground(new java.awt.Color(50, 60, 55));
@@ -206,7 +221,7 @@ public class Volunteer extends javax.swing.JFrame {
         btnFilters.setFocusPainted(false);
         pnlTopBar.add(btnFilters, new org.netbeans.lib.awtextra.AbsoluteConstraints(374, 14, 86, 36));
 
-        btnNotifications.setText("3");
+        btnNotifications.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/iconamoon_notification.png"))); // NOI18N
         btnNotifications.setBorderPainted(false);
         btnNotifications.setContentAreaFilled(false);
         btnNotifications.setFocusPainted(false);
@@ -296,77 +311,152 @@ public class Volunteer extends javax.swing.JFrame {
         lblRegisterTitle.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         lblRegisterTitle.setForeground(new java.awt.Color(27, 99, 56));
         lblRegisterTitle.setText("Register Volunteer");
-        pnlRegisterCard.add(lblRegisterTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 20, 220, 26));
+        pnlRegisterCard.add(lblRegisterTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 0, 220, 26));
 
         lblFullName.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblFullName.setForeground(new java.awt.Color(50, 60, 55));
         lblFullName.setText("Full Name*");
-        pnlRegisterCard.add(lblFullName, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 58, 140, 18));
+        pnlRegisterCard.add(lblFullName, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 32, 140, 18));
 
         txtFullName.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtFullName.setForeground(new java.awt.Color(130, 140, 135));
         txtFullName.setText("Enter full name");
-        pnlRegisterCard.add(txtFullName, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 78, 292, 36));
+        pnlRegisterCard.add(txtFullName, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 52, 292, 36));
+
+        lblPhone.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblPhone.setForeground(new java.awt.Color(50, 60, 55));
+        lblPhone.setText("Phone Number*");
+        pnlRegisterCard.add(lblPhone, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 98, 140, 18));
+
+        txtPhone.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtPhone.setForeground(new java.awt.Color(130, 140, 135));
+        txtPhone.setText("Enter phone number (e.g., 98XXXXXXXX)");
+        pnlRegisterCard.add(txtPhone, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 118, 292, 36));
 
         lblEmail.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblEmail.setForeground(new java.awt.Color(50, 60, 55));
         lblEmail.setText("Email Address*");
-        pnlRegisterCard.add(lblEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 126, 140, 18));
+        pnlRegisterCard.add(lblEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 164, 140, 18));
 
         txtEmail.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtEmail.setForeground(new java.awt.Color(130, 140, 135));
         txtEmail.setText("name@gmail.com");
-        pnlRegisterCard.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 146, 292, 36));
+        pnlRegisterCard.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 184, 292, 36));
 
         lblLocation.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblLocation.setForeground(new java.awt.Color(50, 60, 55));
         lblLocation.setText("Location*");
-        pnlRegisterCard.add(lblLocation, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 194, 140, 18));
+        pnlRegisterCard.add(lblLocation, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 230, 140, 18));
 
         txtLocation.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtLocation.setForeground(new java.awt.Color(130, 140, 135));
         txtLocation.setText("Enter location");
-        pnlRegisterCard.add(txtLocation, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 214, 292, 36));
+        pnlRegisterCard.add(txtLocation, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 250, 292, 36));
 
         lblSkills.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblSkills.setForeground(new java.awt.Color(50, 60, 55));
         lblSkills.setText("Skills*");
-        pnlRegisterCard.add(lblSkills, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 262, 140, 18));
+        pnlRegisterCard.add(lblSkills, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 296, 140, 18));
 
-        cmbSkills.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        cmbSkills.setForeground(new java.awt.Color(50, 60, 55));
-        cmbSkills.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select skills", "First Aid", "Driving", "Cooking", "Rescue", "Counseling" }));
-        cmbSkills.addActionListener(this::cmbSkillsActionPerformed);
-        pnlRegisterCard.add(cmbSkills, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 282, 292, 36));
+        cmbSkills.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select skills", "First Aid", "Driving", "Cooking", "Rescue", "Counseling", "Medical Support", "Translation", "Logistics", "Construction", "Communication" }));
+        pnlRegisterCard.add(cmbSkills, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 316, 292, 36));
 
         lblAvailability.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblAvailability.setForeground(new java.awt.Color(50, 60, 55));
         lblAvailability.setText("Availability*");
-        pnlRegisterCard.add(lblAvailability, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 330, 140, 18));
+        pnlRegisterCard.add(lblAvailability, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 362, 140, 18));
 
         cmbAvailability.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         cmbAvailability.setForeground(new java.awt.Color(50, 60, 55));
         cmbAvailability.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select days", "Weekdays", "Weekends", "Daily" }));
-        pnlRegisterCard.add(cmbAvailability, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 350, 292, 36));
+        pnlRegisterCard.add(cmbAvailability, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 382, 292, 36));
+
+        lblAvailableTime.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblAvailableTime.setForeground(new java.awt.Color(50, 60, 55));
+        lblAvailableTime.setText("Available Time*");
+        pnlRegisterCard.add(lblAvailableTime, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 428, 140, 18));
+
+        cmbAvailableTime.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select time", "Morning (6 AM - 12 PM)", "Afternoon (12 PM - 6 PM)", "Evening (6 PM - 10 PM)", "Night (10 PM - 6 AM)", "Flexible / Any time" }));
+        pnlRegisterCard.add(cmbAvailableTime, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 448, 292, 36));
 
         btnRegisterVolunteer.setBackground(new java.awt.Color(27, 99, 56));
         btnRegisterVolunteer.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnRegisterVolunteer.setForeground(new java.awt.Color(255, 255, 255));
         btnRegisterVolunteer.setText("Register ");
         btnRegisterVolunteer.setFocusPainted(false);
-        pnlRegisterCard.add(btnRegisterVolunteer, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 414, 292, 42));
+        pnlRegisterCard.add(btnRegisterVolunteer, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 505, 292, 42));
 
         pnlMain.add(pnlRegisterCard, new org.netbeans.lib.awtextra.AbsoluteConstraints(916, 152, 340, 560));
+
+        lblStatus.setForeground(new java.awt.Color(50, 60, 55));
+        lblStatus.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        pnlMain.add(lblStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(930, 80, 340, 48));
 
         getContentPane().add(pnlMain, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1280, 800));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void cmbSkillsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbSkillsActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cmbSkillsActionPerformed
+        public String getPhone() {
+        return txtPhone.getText();
+    }
 
+    public String getVolunteerLocation() {
+        return txtLocation.getText();
+    }
+
+    public void setFullName(String fullName) {
+        txtFullName.setText(fullName);
+    }
+
+    public void setEmail(String email) {
+        txtEmail.setText(email);
+    }
+
+    public void setPhone(String phone) {
+        txtPhone.setText(phone);
+    }
+
+    public void setLocation(String location) {
+        txtLocation.setText(location);
+    }
+
+    public void setStatusMessage(String message) {
+        lblStatus.setText(message);
+    }
+
+    public void addRegisterListener(java.awt.event.ActionListener listener) {
+        btnRegisterVolunteer.addActionListener(listener);
+    }
+        public void setVolunteerTableModel(javax.swing.table.DefaultTableModel model) {
+        tblVolunteers.setModel(model);
+    }
+
+    public void addSearchListener(javax.swing.event.DocumentListener listener) {
+        txtSearch.getDocument().addDocumentListener(listener);
+    }
+
+    public String getSearchText() {
+        return txtSearch.getText();
+    }
+
+    public void addFilterListener(java.awt.event.ActionListener listener) {
+        btnFilters.addActionListener(listener);
+    }
+
+    public void setVolunteerCount(String countText) {
+        lblVolunteerCount.setText(countText);
+    }
+        public void addSearchFocusListener(java.awt.event.FocusListener listener) {
+        txtSearch.addFocusListener(listener);
+    }
+    public void setSearchText(String text) {
+    txtSearch.setText(text);
+}
+
+    public void setSearchTextColor(java.awt.Color color) {
+    txtSearch.setForeground(color);
+}
     /**
      * @param args the command line arguments
      */
@@ -397,6 +487,7 @@ public class Volunteer extends javax.swing.JFrame {
     private javax.swing.JButton btnNotifications;
     private javax.swing.JButton btnRegisterVolunteer;
     private javax.swing.JComboBox<String> cmbAvailability;
+    private javax.swing.JComboBox<String> cmbAvailableTime;
     private javax.swing.JComboBox<String> cmbSkills;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
@@ -404,10 +495,12 @@ public class Volunteer extends javax.swing.JFrame {
     private javax.swing.JLabel lblAidRequestIcon;
     private javax.swing.JLabel lblAllocationIcon;
     private javax.swing.JLabel lblAvailability;
+    private javax.swing.JLabel lblAvailableTime;
     private javax.swing.JLabel lblAvatar;
     private javax.swing.JLabel lblDashboardIcon;
     private javax.swing.JLabel lblDonationsIcon;
     private javax.swing.JLabel lblEmail;
+    private javax.swing.JLabel lblFiltersIcon;
     private javax.swing.JLabel lblFullName;
     private javax.swing.JLabel lblIncidentIcon;
     private javax.swing.JLabel lblInventoryIcon;
@@ -415,12 +508,15 @@ public class Volunteer extends javax.swing.JFrame {
     private javax.swing.JLabel lblLogOut;
     private javax.swing.JLabel lblPageSubtitle;
     private javax.swing.JLabel lblPageTitle;
+    private javax.swing.JLabel lblPhone;
     private javax.swing.JLabel lblProfileSettings;
     private javax.swing.JLabel lblRegisterTitle;
     private javax.swing.JLabel lblReports;
+    private javax.swing.JLabel lblSearchIcon;
     private javax.swing.JLabel lblSheltersIcon;
     private javax.swing.JLabel lblSidebarLogo;
     private javax.swing.JLabel lblSkills;
+    private javax.swing.JLabel lblStatus;
     private javax.swing.JLabel lblUserName;
     private javax.swing.JLabel lblUserRole;
     private javax.swing.JLabel lblVolunteerCount;
@@ -447,6 +543,7 @@ public class Volunteer extends javax.swing.JFrame {
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtFullName;
     private javax.swing.JTextField txtLocation;
+    private javax.swing.JTextField txtPhone;
     private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
 }
