@@ -28,6 +28,13 @@ public class ShelterController {
 
         setupTable();
 
+// Active sidebar button styling
+view.btnShelters.setBackground(java.awt.Color.decode("#185E3C"));
+view.btnShelters.setForeground(java.awt.Color.WHITE);
+view.btnShelters.setOpaque(true);
+view.btnShelters.setContentAreaFilled(true);
+
+// Active sidebar icon styling
 view.btnShelters.setIcon(
         IconColorUtil.makeWhite(view.btnShelters.getIcon())
 );

@@ -1,26 +1,20 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package group_test_main;
-import database.DatabaseConnection;
-import database.MySqlConnection;
-import java.sql.Connection;
 
-/**
- *
- * @author siddh
- */
+import controller.ShelterController;
+import view.ShelterManagement;
+import javax.swing.SwingUtilities;
+
 public class MainMethod {
-     public static void main(String[] args) {
 
-        DatabaseConnection db = new MySqlConnection();
+    public static void main(String[] args) {
 
-        Connection con = db.openConnection();
+        SwingUtilities.invokeLater(() -> {
+            ShelterManagement view = new ShelterManagement();
 
-        if (con != null) {
-            System.out.println("Connected successfully!");
-        }
+            new ShelterController(view);
+
+            view.setLocationRelativeTo(null);
+            view.setVisible(true);
+        });
     }
 }
-
