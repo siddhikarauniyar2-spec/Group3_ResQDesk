@@ -397,66 +397,7 @@ public class Volunteer extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-        public String getPhone() {
-        return txtPhone.getText();
-    }
 
-    public String getVolunteerLocation() {
-        return txtLocation.getText();
-    }
-
-    public void setFullName(String fullName) {
-        txtFullName.setText(fullName);
-    }
-
-    public void setEmail(String email) {
-        txtEmail.setText(email);
-    }
-
-    public void setPhone(String phone) {
-        txtPhone.setText(phone);
-    }
-
-    public void setLocation(String location) {
-        txtLocation.setText(location);
-    }
-
-    public void setStatusMessage(String message) {
-        lblStatus.setText(message);
-    }
-
-    public void addRegisterListener(java.awt.event.ActionListener listener) {
-        btnRegisterVolunteer.addActionListener(listener);
-    }
-        public void setVolunteerTableModel(javax.swing.table.DefaultTableModel model) {
-        tblVolunteers.setModel(model);
-    }
-
-    public void addSearchListener(javax.swing.event.DocumentListener listener) {
-        txtSearch.getDocument().addDocumentListener(listener);
-    }
-
-    public String getSearchText() {
-        return txtSearch.getText();
-    }
-
-    public void addFilterListener(java.awt.event.ActionListener listener) {
-        btnFilters.addActionListener(listener);
-    }
-
-    public void setVolunteerCount(String countText) {
-        lblVolunteerCount.setText(countText);
-    }
-        public void addSearchFocusListener(java.awt.event.FocusListener listener) {
-        txtSearch.addFocusListener(listener);
-    }
-    public void setSearchText(String text) {
-    txtSearch.setText(text);
-}
-
-    public void setSearchTextColor(java.awt.Color color) {
-    txtSearch.setForeground(color);
-}
     /**
      * @param args the command line arguments
      */
@@ -546,4 +487,64 @@ public class Volunteer extends javax.swing.JFrame {
     private javax.swing.JTextField txtPhone;
     private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
+        public String getPhone() {
+        return txtPhone.getText();
+    }
+
+    public String getVolunteerLocation() {
+        return txtLocation.getText();
+    }
+
+    public void setFullName(String fullName) {
+        txtFullName.setText(fullName);
+    }
+
+    public void setEmail(String email) {
+        txtEmail.setText(email);
+    }
+
+    public void setPhone(String phone) {
+        txtPhone.setText(phone);
+    }
+
+    public void setLocation(String location) {
+        txtLocation.setText(location);
+    }
+
+    public void setStatusMessage(String message) {
+        lblStatus.setText(message);
+    }
+
+    public void addRegisterListener(java.awt.event.ActionListener listener) {
+        btnRegisterVolunteer.addActionListener(listener);
+    }
+        public void setVolunteerTableModel(javax.swing.table.DefaultTableModel model) {
+        tblVolunteers.setModel(model);
+    }
+
+    public void addSearchListener(javax.swing.event.DocumentListener listener) {
+        txtSearch.getDocument().addDocumentListener(listener);
+    }
+
+    public String getSearchText() {
+        return txtSearch.getText();
+    }
+
+    public void addFilterListener(java.awt.event.ActionListener listener) {
+        btnFilters.addActionListener(listener);
+    }
+
+    public void setVolunteerCount(String countText) {
+        lblVolunteerCount.setText(countText);
+    }
+        public void addSearchFocusListener(java.awt.event.FocusListener listener) {
+        txtSearch.addFocusListener(listener);
+    }
+    public void setSearchText(String text) {
+    txtSearch.setText(text);
+}
+
+    public void setSearchTextColor(java.awt.Color color) {
+    txtSearch.setForeground(color);
+}
 }
