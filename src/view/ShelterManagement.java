@@ -217,12 +217,12 @@ public class ShelterManagement extends javax.swing.JFrame {
 
         jLabel8.setForeground(new java.awt.Color(100, 112, 105));
         jLabel8.setText("Manage shelters, capacity and occupancy");
-        jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 150, -1, -1));
+        jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 170, -1, -1));
 
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 38)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(24, 94, 60));
         jLabel9.setText("Shelter");
-        jPanel1.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 110, -1, -1));
+        jPanel1.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 120, -1, -1));
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
         jPanel5.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 214, 210), 1, true));
