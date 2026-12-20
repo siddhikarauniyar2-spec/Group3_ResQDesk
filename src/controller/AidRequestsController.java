@@ -1,9 +1,9 @@
-
 package controller;
 
 import dao.AidRequestDAO;
 import model.AidRequest;
 import model.PillRenderer;
+import model.IconColorUtil;
 import view.AidRequestManagement;
 import view.ShelterManagement;
 
@@ -31,6 +31,11 @@ public class AidRequestsController {
     this.dao = new AidRequestDAO();
 
     setupTable();
+    
+    // Change active Aid Requests icon to white
+view.btnAidRequests.setIcon(
+        IconColorUtil.makeWhite(view.btnAidRequests.getIcon())
+);
 
     // Highlight the active sidebar button
     // Active Aid Requests button

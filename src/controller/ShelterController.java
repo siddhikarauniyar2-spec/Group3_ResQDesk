@@ -4,6 +4,7 @@ package controller;
 import dao.ShelterDAO;
 import model.Shelter;
 import model.PillRenderer;
+import model.IconColorUtil;
 import view.ShelterManagement;
 import view.AidRequestManagement;
 
@@ -27,6 +28,11 @@ public class ShelterController {
     this.dao = new ShelterDAO();
 
     setupTable();
+    
+    // Change active Shelters icon to white
+view.btnShelters.setIcon(
+        IconColorUtil.makeWhite(view.btnShelters.getIcon())
+);
 
     // Highlight the active sidebar button
     // Active Shelters button
