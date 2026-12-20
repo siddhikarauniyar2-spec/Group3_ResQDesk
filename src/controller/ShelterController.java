@@ -3,6 +3,7 @@ package controller;
 import dao.ShelterDAO;
 import model.Shelter;
 import model.PillRenderer;
+import model.IconColorUtil;
 import view.ShelterManagement;
 
 import javax.swing.*;
@@ -26,8 +27,13 @@ public class ShelterController {
         this.dao = new ShelterDAO();
 
         setupTable();
-        addListeners();
-        loadShelters();
+
+view.btnShelters.setIcon(
+        IconColorUtil.makeWhite(view.btnShelters.getIcon())
+);
+
+addListeners();
+loadShelters();
     }
 
     private void setupTable() {
