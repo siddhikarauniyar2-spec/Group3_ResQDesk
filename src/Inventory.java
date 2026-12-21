@@ -104,70 +104,70 @@ public class Inventory extends javax.swing.JFrame {
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Logo.png"))); // NOI18N
         jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, -1, -1));
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/mdi_view-dashboard-outline.png"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/QR.png"))); // NOI18N
         jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 120, -1, 30));
 
         jButton1.setText("Dashboard");
         jButton1.addActionListener(this::jButton1ActionPerformed);
         jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 170, 30));
 
-        jLabel13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/mdi_alert-outline.png"))); // NOI18N
+        jLabel13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Alert.png"))); // NOI18N
         jPanel2.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 168, -1, 30));
 
         jButton3.setText("Incident");
         jPanel2.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 170, 170, 30));
 
-        jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/material-symbols-light_volunteer-activism-outline-rounded.png"))); // NOI18N
+        jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/HandLove.png"))); // NOI18N
         jPanel2.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 218, -1, 30));
 
         jButton4.setText("Aid Requests");
         jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, 170, 30));
 
-        jLabel15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/iconoven_package-off.png"))); // NOI18N
+        jLabel15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Box.png"))); // NOI18N
         jPanel2.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 270, -1, 30));
 
         jButton5.setText("Inventory");
         jPanel2.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, 170, 30));
 
-        jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/mdi_truck-delivery-outline(1).png"))); // NOI18N
+        jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Truck.png"))); // NOI18N
         jPanel2.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 328, -1, 20));
 
         jButton6.setText("Allocation");
         jButton6.addActionListener(this::jButton6ActionPerformed);
         jPanel2.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 320, 170, 30));
 
-        jLabel17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/andrsrxn_tent.png"))); // NOI18N
+        jLabel17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Shelter.png"))); // NOI18N
         jPanel2.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 368, -1, 30));
 
         jButton7.setText("Shelters");
         jPanel2.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 370, 170, 30));
 
-        jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/mdi_account-group-outline.png"))); // NOI18N
+        jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Volunteer.png"))); // NOI18N
         jPanel2.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 418, -1, 30));
 
         jButton2.setText("Volunteers");
         jButton2.addActionListener(this::jButton2ActionPerformed);
         jPanel2.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 420, 170, 30));
 
-        jLabel19.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/ant-design_gift-outlined.png"))); // NOI18N
+        jLabel19.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Gift.png"))); // NOI18N
         jPanel2.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 478, -1, 20));
 
         jButton8.setText("Donations");
         jPanel2.add(jButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 470, 170, 30));
 
-        jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/healthicons_chart-bar.png"))); // NOI18N
+        jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/HealthChart.png"))); // NOI18N
         jPanel2.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 524, -1, 20));
 
         jButton9.setText("Reports");
         jPanel2.add(jButton9, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 520, 170, 30));
 
-        jLabel21.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/material-symbols_manage-accounts-outline.png"))); // NOI18N
+        jLabel21.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/SettingIcon.png"))); // NOI18N
         jPanel2.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 568, -1, 30));
 
         jButton10.setText("Profile & Settings");
         jPanel2.add(jButton10, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 570, 170, 30));
 
-        jLabel22.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/energy-icons_log-out-48-bold.png"))); // NOI18N
+        jLabel22.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/LogOut.png"))); // NOI18N
         jPanel2.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 750, -1, 30));
 
         jButton11.setText("Log Out");

@@ -125,7 +125,7 @@
         <Component class="javax.swing.JLabel" name="jLabel2">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/mdi_view-dashboard-outline.png"/>
+              <Image iconType="3" name="/images/QR.png"/>
             </Property>
           </Properties>
           <Constraints>
@@ -150,7 +150,7 @@
         <Component class="javax.swing.JLabel" name="jLabel13">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/mdi_alert-outline.png"/>
+              <Image iconType="3" name="/images/Alert.png"/>
             </Property>
           </Properties>
           <Constraints>
@@ -172,7 +172,7 @@
         <Component class="javax.swing.JLabel" name="jLabel14">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/material-symbols-light_volunteer-activism-outline-rounded.png"/>
+              <Image iconType="3" name="/images/HandLove.png"/>
             </Property>
           </Properties>
           <Constraints>
@@ -194,7 +194,7 @@
         <Component class="javax.swing.JLabel" name="jLabel15">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/iconoven_package-off.png"/>
+              <Image iconType="3" name="/images/Box.png"/>
             </Property>
           </Properties>
           <Constraints>
@@ -216,7 +216,7 @@
         <Component class="javax.swing.JLabel" name="jLabel16">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/mdi_truck-delivery-outline(1).png"/>
+              <Image iconType="3" name="/images/Truck.png"/>
             </Property>
           </Properties>
           <Constraints>
@@ -241,7 +241,7 @@
         <Component class="javax.swing.JLabel" name="jLabel17">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/andrsrxn_tent.png"/>
+              <Image iconType="3" name="/images/Shelter.png"/>
             </Property>
           </Properties>
           <Constraints>
@@ -263,7 +263,7 @@
         <Component class="javax.swing.JLabel" name="jLabel18">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/mdi_account-group-outline.png"/>
+              <Image iconType="3" name="/images/Volunteer.png"/>
             </Property>
           </Properties>
           <Constraints>
@@ -288,7 +288,7 @@
         <Component class="javax.swing.JLabel" name="jLabel19">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/ant-design_gift-outlined.png"/>
+              <Image iconType="3" name="/images/Gift.png"/>
             </Property>
           </Properties>
           <Constraints>
@@ -310,7 +310,7 @@
         <Component class="javax.swing.JLabel" name="jLabel20">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/healthicons_chart-bar.png"/>
+              <Image iconType="3" name="/images/HealthChart.png"/>
             </Property>
           </Properties>
           <Constraints>
@@ -332,7 +332,7 @@
         <Component class="javax.swing.JLabel" name="jLabel21">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/material-symbols_manage-accounts-outline.png"/>
+              <Image iconType="3" name="/images/SettingIcon.png"/>
             </Property>
           </Properties>
           <Constraints>
@@ -354,7 +354,7 @@
         <Component class="javax.swing.JLabel" name="jLabel22">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/energy-icons_log-out-48-bold.png"/>
+              <Image iconType="3" name="/images/LogOut.png"/>
             </Property>
           </Properties>
           <Constraints>
