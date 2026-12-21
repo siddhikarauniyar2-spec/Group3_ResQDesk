@@ -120,7 +120,7 @@
         <Component class="javax.swing.JLabel" name="jLabel44">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/Box.png"/>
+              <Image iconType="3" name="/images/HandLove.png"/>
             </Property>
           </Properties>
           <Constraints>
@@ -394,7 +394,7 @@
         <Component class="javax.swing.JButton" name="jButton1">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/Vector(2).png"/>
+              <Image iconType="3" name="/images/Filter.png"/>
             </Property>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="null"/>
@@ -412,7 +412,7 @@
         <Component class="javax.swing.JLabel" name="jLabel3">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/akar-icons_search.png"/>
+              <Image iconType="3" name="/images/Search.png"/>
             </Property>
           </Properties>
           <Constraints>
