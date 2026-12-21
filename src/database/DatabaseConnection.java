@@ -3,12 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package database;
+
 import java.sql.Connection;
 
-/**
- *
- * @author siddh
- */
 public interface DatabaseConnection {
     Connection openConnection();
 }
