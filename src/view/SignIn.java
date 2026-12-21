@@ -111,6 +111,9 @@ public class SignIn extends javax.swing.JFrame {
         jButton2.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
         jButton2.setForeground(new java.awt.Color(255, 255, 255));
         jButton2.setText("Sign in");
+        jButton2.setBorderPainted(false);
+        jButton2.setFocusPainted(false);
+        jButton2.setOpaque(true);
         jPanel2.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 430, 360, 40));
 
         jLabel6.setForeground(new java.awt.Color(100, 112, 105));
@@ -125,7 +128,7 @@ public class SignIn extends javax.swing.JFrame {
         jButton3.setBorderPainted(false);
         jButton3.setContentAreaFilled(false);
         jButton3.setFocusPainted(false);
-        jPanel2.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 490, -1, -1));
+        jPanel2.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(820, 490, -1, -1));
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 50, 1020, 650));
 

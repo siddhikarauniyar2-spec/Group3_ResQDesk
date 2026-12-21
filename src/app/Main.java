@@ -7,9 +7,7 @@ package app;
 import controller.SignInController;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
-import view.ForgotPassword;   
 import view.SignIn;
-import view.SignUp;
 
 public class Main {
 
@@ -21,13 +19,11 @@ public class Main {
         SignIn view = new SignIn();
         new SignInController(
                 view,
-                () -> new SignUp(),
-                () -> new ForgotPassword(),
-                user -> {
-                    // Replace with your dashboard: new Dashboard(user).setVisible(true);
-                    JOptionPane.showMessageDialog(view,
-                            "Welcome, " + user.getFullName() + " (" + user.getRole() + ")");
-                }
+                () -> null,   // later: () -> new SignUp()
+                () -> null,   // later: () -> new ForgotPassword()
+                user -> JOptionPane.showMessageDialog(view,
+                        "Correct password. Login successful!",
+                        "Sign in", JOptionPane.INFORMATION_MESSAGE)
         ).init();
         view.setLocationRelativeTo(null);
         view.setVisible(true);

@@ -75,11 +75,15 @@ public class SignInController {
     }
 
     private void open(Supplier<JFrame> page) {
-        JFrame next = page.get();
-        next.setLocationRelativeTo(view);
-        next.setVisible(true);
-        view.dispose();
+    JFrame next = page.get();
+    if (next == null) {
+        JOptionPane.showMessageDialog(view, "This page is coming soon.");
+        return;
     }
+    next.setLocationRelativeTo(view);
+    next.setVisible(true);
+    view.dispose();
+}
 
     private void attemptSignIn() {
         final String email = emailField.getText().trim();
