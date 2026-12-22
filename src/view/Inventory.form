@@ -56,7 +56,7 @@
         <Component class="javax.swing.JLabel" name="jLabel24">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/Search.png"/>
+              <Image iconType="3" name="/images/akar-icons_search.png"/>
             </Property>
           </Properties>
           <Constraints>
@@ -84,7 +84,7 @@
         <Component class="javax.swing.JButton" name="jButton14">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/Filter.png"/>
+              <Image iconType="3" name="/images/Vector(2).png"/>
             </Property>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="null"/>
@@ -259,7 +259,7 @@
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-              <AbsoluteConstraints x="40" y="328" width="-1" height="20"/>
+              <AbsoluteConstraints x="40" y="328" width="20" height="20"/>
             </Constraint>
           </Constraints>
         </Component>
@@ -301,7 +301,7 @@
         <Component class="javax.swing.JLabel" name="jLabel18">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/Volunteer.png"/>
+              <Image iconType="3" name="/images/Volunteers.png"/>
             </Property>
           </Properties>
           <Constraints>
@@ -348,7 +348,7 @@
         <Component class="javax.swing.JLabel" name="jLabel20">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/HealthChart.png"/>
+              <Image iconType="3" name="/images/ChartHealth.png"/>
             </Property>
           </Properties>
           <Constraints>
@@ -370,7 +370,7 @@
         <Component class="javax.swing.JLabel" name="jLabel21">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/SettingIcon.png"/>
+              <Image iconType="3" name="/images/SettingsIcon.png"/>
             </Property>
           </Properties>
           <Constraints>

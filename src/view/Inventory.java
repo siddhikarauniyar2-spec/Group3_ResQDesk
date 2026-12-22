@@ -89,7 +89,7 @@ public class Inventory extends javax.swing.JFrame {
         jLabel23.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/akar-icons_search.png"))); // NOI18N
         jPanel1.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 20, 10, -1));
 
-        jLabel24.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Search.png"))); // NOI18N
+        jLabel24.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/akar-icons_search.png"))); // NOI18N
         jPanel1.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 10, 20, 40));
 
         jTextField1.setForeground(new java.awt.Color(100, 112, 105));
@@ -97,7 +97,7 @@ public class Inventory extends javax.swing.JFrame {
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
         jPanel1.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, 300, 40));
 
-        jButton14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Filter.png"))); // NOI18N
+        jButton14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector(2).png"))); // NOI18N
         jButton14.setBorder(null);
         jButton14.setBorderPainted(false);
         jButton14.setFocusPainted(false);
@@ -146,7 +146,7 @@ public class Inventory extends javax.swing.JFrame {
         jPanel2.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, 170, 30));
 
         jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Truck.png"))); // NOI18N
-        jPanel2.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 328, -1, 20));
+        jPanel2.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 328, 20, 20));
 
         jButton6.setText("Allocation");
         jButton6.addActionListener(this::jButton6ActionPerformed);
@@ -158,7 +158,7 @@ public class Inventory extends javax.swing.JFrame {
         jButton7.setText("Shelters");
         jPanel2.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 370, 170, 30));
 
-        jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Volunteer.png"))); // NOI18N
+        jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Volunteers.png"))); // NOI18N
         jPanel2.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 418, -1, 30));
 
         jButton2.setText("Volunteers");
@@ -171,13 +171,13 @@ public class Inventory extends javax.swing.JFrame {
         jButton8.setText("Donations");
         jPanel2.add(jButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 470, 170, 30));
 
-        jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/HealthChart.png"))); // NOI18N
+        jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/ChartHealth.png"))); // NOI18N
         jPanel2.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 524, -1, 20));
 
         jButton9.setText("Reports");
         jPanel2.add(jButton9, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 520, 170, 30));
 
-        jLabel21.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/SettingIcon.png"))); // NOI18N
+        jLabel21.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/SettingsIcon.png"))); // NOI18N
         jPanel2.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 568, -1, 30));
 
         jButton10.setText("Profile & Settings");
