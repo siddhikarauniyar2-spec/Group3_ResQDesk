@@ -34,6 +34,13 @@ public class Inventory extends javax.swing.JFrame {
         jTextField1 = new javax.swing.JTextField();
         jButton14 = new javax.swing.JButton();
         jButton13 = new javax.swing.JButton();
+        jButton15 = new javax.swing.JButton();
+        jLabel27 = new javax.swing.JLabel();
+        jLabel26 = new javax.swing.JLabel();
+        jLabel29 = new javax.swing.JLabel();
+        jLabel28 = new javax.swing.JLabel();
+        jLabel30 = new javax.swing.JLabel();
+        jLabel31 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
@@ -58,6 +65,8 @@ public class Inventory extends javax.swing.JFrame {
         jButton10 = new javax.swing.JButton();
         jLabel22 = new javax.swing.JLabel();
         jButton11 = new javax.swing.JButton();
+        jLabel23 = new javax.swing.JLabel();
+        jLabel25 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -104,6 +113,38 @@ public class Inventory extends javax.swing.JFrame {
         jButton13.setText("   Filters");
         jButton13.addActionListener(this::jButton13ActionPerformed);
         jPanel1.add(jButton13, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 10, 100, 40));
+
+        jButton15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Notification.png"))); // NOI18N
+        jButton15.setBorderPainted(false);
+        jButton15.setContentAreaFilled(false);
+        jButton15.setFocusPainted(false);
+        jButton15.addActionListener(this::jButton15ActionPerformed);
+        jPanel1.add(jButton15, new org.netbeans.lib.awtextra.AbsoluteConstraints(760, 10, 40, 40));
+
+        jLabel27.setFont(new java.awt.Font("Helvetica Neue", 1, 11)); // NOI18N
+        jLabel27.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel27.setText("3");
+        jPanel1.add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 10, 10, -1));
+
+        jLabel26.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/RedCircle.png"))); // NOI18N
+        jPanel1.add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 10, 30, -1));
+
+        jLabel29.setFont(new java.awt.Font("Helvetica Neue", 1, 15)); // NOI18N
+        jLabel29.setForeground(new java.awt.Color(24, 94, 60));
+        jLabel29.setText("KA");
+        jPanel1.add(jLabel29, new org.netbeans.lib.awtextra.AbsoluteConstraints(820, 10, -1, 30));
+
+        jLabel28.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Eclipse.png"))); // NOI18N
+        jPanel1.add(jLabel28, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 10, -1, -1));
+
+        jLabel30.setFont(new java.awt.Font("Helvetica Neue", 1, 12)); // NOI18N
+        jLabel30.setText("Kiran Adhikari");
+        jPanel1.add(jLabel30, new org.netbeans.lib.awtextra.AbsoluteConstraints(850, 10, -1, -1));
+
+        jLabel31.setFont(new java.awt.Font("Helvetica Neue", 0, 11)); // NOI18N
+        jLabel31.setForeground(new java.awt.Color(100, 112, 105));
+        jLabel31.setText("Coordinator");
+        jPanel1.add(jLabel31, new org.netbeans.lib.awtextra.AbsoluteConstraints(850, 30, -1, -1));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 0, 970, 60));
 
@@ -218,6 +259,12 @@ public class Inventory extends javax.swing.JFrame {
         jButton11.setContentAreaFilled(false);
         jButton11.setFocusPainted(false);
         jPanel2.add(jButton11, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 750, 160, 30));
+
+        jLabel23.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Line.png"))); // NOI18N
+        jPanel2.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 100, -1, -1));
+
+        jLabel25.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Line.png"))); // NOI18N
+        jPanel2.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 730, -1, 10));
 
         getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 230, 800));
 
@@ -354,6 +401,10 @@ public class Inventory extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton13ActionPerformed
 
+    private void jButton15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton15ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton15ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -386,6 +437,7 @@ public class Inventory extends javax.swing.JFrame {
     private javax.swing.JButton jButton12;
     private javax.swing.JButton jButton13;
     private javax.swing.JButton jButton14;
+    private javax.swing.JButton jButton15;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
@@ -410,8 +462,16 @@ public class Inventory extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel24;
+    private javax.swing.JLabel jLabel25;
+    private javax.swing.JLabel jLabel26;
+    private javax.swing.JLabel jLabel27;
+    private javax.swing.JLabel jLabel28;
+    private javax.swing.JLabel jLabel29;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel30;
+    private javax.swing.JLabel jLabel31;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;

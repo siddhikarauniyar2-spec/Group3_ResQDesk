@@ -52,11 +52,20 @@ public class ResourceManagement extends javax.swing.JFrame {
         jButton11 = new javax.swing.JButton();
         jLabel52 = new javax.swing.JLabel();
         jButton12 = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jButton1 = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
         jTextField2 = new javax.swing.JTextField();
+        jButton15 = new javax.swing.JButton();
+        jLabel9 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel11 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
+        jLabel13 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
         jLabel33 = new javax.swing.JLabel();
@@ -131,7 +140,7 @@ public class ResourceManagement extends javax.swing.JFrame {
 
         jButton6.setBackground(new java.awt.Color(24, 94, 60));
         jButton6.setForeground(new java.awt.Color(255, 255, 255));
-        jButton6.setText("Allocation          ");
+        jButton6.setText("      Allocation          ");
         jButton6.setBorder(null);
         jButton6.addActionListener(this::jButton6ActionPerformed);
         jPanel2.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 330, 190, 30));
@@ -144,7 +153,7 @@ public class ResourceManagement extends javax.swing.JFrame {
         jButton7.addActionListener(this::jButton7ActionPerformed);
         jPanel2.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 370, 190, 30));
 
-        jLabel48.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Volunteers.png"))); // NOI18N
+        jLabel48.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Volunteer.png"))); // NOI18N
         jPanel2.add(jLabel48, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 410, -1, 30));
 
         jButton8.setText("Volunteers");
@@ -160,7 +169,7 @@ public class ResourceManagement extends javax.swing.JFrame {
         jButton9.addActionListener(this::jButton9ActionPerformed);
         jPanel2.add(jButton9, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 450, 190, 30));
 
-        jLabel50.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/ChartHealth.png"))); // NOI18N
+        jLabel50.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/HealthChart.png"))); // NOI18N
         jPanel2.add(jLabel50, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 490, -1, 30));
 
         jButton10.setText("Reports");
@@ -182,18 +191,24 @@ public class ResourceManagement extends javax.swing.JFrame {
         jButton12.setBorder(null);
         jPanel2.add(jButton12, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 730, 120, 40));
 
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Line.png"))); // NOI18N
+        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 120, -1, -1));
+
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Line.png"))); // NOI18N
+        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 710, -1, 20));
+
         getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 220, 800));
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(212, 214, 210)));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Filter.png"))); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector(2).png"))); // NOI18N
         jButton1.setBorder(null);
         jButton1.addActionListener(this::jButton1ActionPerformed);
         jPanel3.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 16, -1, 20));
 
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Search.png"))); // NOI18N
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/akar-icons_search.png"))); // NOI18N
         jPanel3.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 20, -1, -1));
 
         jTextField1.setForeground(new java.awt.Color(100, 112, 105));
@@ -205,6 +220,38 @@ public class ResourceManagement extends javax.swing.JFrame {
         jTextField2.setText("         Filters");
         jTextField2.addActionListener(this::jTextField2ActionPerformed);
         jPanel3.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 10, 85, 36));
+
+        jButton15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Notification.png"))); // NOI18N
+        jButton15.setBorderPainted(false);
+        jButton15.setContentAreaFilled(false);
+        jButton15.setFocusPainted(false);
+        jButton15.addActionListener(this::jButton15ActionPerformed);
+        jPanel3.add(jButton15, new org.netbeans.lib.awtextra.AbsoluteConstraints(768, 8, 40, 40));
+
+        jLabel9.setFont(new java.awt.Font("Helvetica Neue", 1, 10)); // NOI18N
+        jLabel9.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel9.setText("3");
+        jPanel3.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 10, 10, -1));
+
+        jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/RedCircle.png"))); // NOI18N
+        jPanel3.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 10, -1, -1));
+
+        jLabel11.setFont(new java.awt.Font("Helvetica Neue", 1, 15)); // NOI18N
+        jLabel11.setForeground(new java.awt.Color(24, 94, 60));
+        jLabel11.setText("KA");
+        jPanel3.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 20, -1, -1));
+
+        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Eclipse.png"))); // NOI18N
+        jPanel3.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(820, 10, -1, -1));
+
+        jLabel12.setFont(new java.awt.Font("Helvetica Neue", 1, 12)); // NOI18N
+        jLabel12.setText("Kiran Adhikari");
+        jPanel3.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(860, 10, -1, -1));
+
+        jLabel13.setFont(new java.awt.Font("Helvetica Neue", 0, 11)); // NOI18N
+        jLabel13.setForeground(new java.awt.Color(100, 112, 105));
+        jLabel13.setText("Coordinator");
+        jPanel3.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(860, 30, -1, -1));
 
         getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 0, 980, 60));
 
@@ -428,6 +475,10 @@ public class ResourceManagement extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jComboBox1AncestorAdded
 
+    private void jButton15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton15ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton15ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -460,6 +511,7 @@ public class ResourceManagement extends javax.swing.JFrame {
     private javax.swing.JButton jButton12;
     private javax.swing.JButton jButton13;
     private javax.swing.JButton jButton14;
+    private javax.swing.JButton jButton15;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
@@ -473,6 +525,11 @@ public class ResourceManagement extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> jComboBox3;
     private javax.swing.JComboBox<String> jComboBox4;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel33;
     private javax.swing.JLabel jLabel34;
@@ -497,6 +554,9 @@ public class ResourceManagement extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel51;
     private javax.swing.JLabel jLabel52;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
