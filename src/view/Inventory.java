@@ -30,7 +30,6 @@ public class Inventory extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jLabel23 = new javax.swing.JLabel();
         jLabel24 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
         jButton14 = new javax.swing.JButton();
@@ -86,9 +85,6 @@ public class Inventory extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel23.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/akar-icons_search.png"))); // NOI18N
-        jPanel1.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 20, 10, -1));
-
         jLabel24.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/akar-icons_search.png"))); // NOI18N
         jPanel1.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 10, 20, 40));
 
@@ -105,7 +101,8 @@ public class Inventory extends javax.swing.JFrame {
 
         jButton13.setForeground(new java.awt.Color(100, 112, 105));
         jButton13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector(2).png"))); // NOI18N
-        jButton13.setText(" Filters");
+        jButton13.setText("   Filters");
+        jButton13.addActionListener(this::jButton13ActionPerformed);
         jPanel1.add(jButton13, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 10, 100, 40));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 0, 970, 60));
@@ -121,6 +118,9 @@ public class Inventory extends javax.swing.JFrame {
         jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 120, -1, 30));
 
         jButton1.setText("Dashboard");
+        jButton1.setBorderPainted(false);
+        jButton1.setContentAreaFilled(false);
+        jButton1.setFocusPainted(false);
         jButton1.addActionListener(this::jButton1ActionPerformed);
         jPanel2.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 170, 30));
 
@@ -128,12 +128,18 @@ public class Inventory extends javax.swing.JFrame {
         jPanel2.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 168, -1, 30));
 
         jButton3.setText("Incident");
+        jButton3.setBorderPainted(false);
+        jButton3.setContentAreaFilled(false);
+        jButton3.setFocusPainted(false);
         jPanel2.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 170, 170, 30));
 
         jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/HandLove.png"))); // NOI18N
         jPanel2.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 218, -1, 30));
 
         jButton4.setText("Aid Requests");
+        jButton4.setBorderPainted(false);
+        jButton4.setContentAreaFilled(false);
+        jButton4.setFocusPainted(false);
         jPanel2.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, 170, 30));
 
         jLabel15.setBackground(new java.awt.Color(204, 204, 204));
@@ -143,12 +149,18 @@ public class Inventory extends javax.swing.JFrame {
         jButton5.setBackground(new java.awt.Color(24, 94, 60));
         jButton5.setForeground(new java.awt.Color(255, 255, 255));
         jButton5.setText("Inventory");
+        jButton5.setBorderPainted(false);
+        jButton5.setFocusPainted(false);
+        jButton5.setOpaque(true);
         jPanel2.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, 170, 30));
 
         jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Truck.png"))); // NOI18N
         jPanel2.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 328, 20, 20));
 
         jButton6.setText("Allocation");
+        jButton6.setBorderPainted(false);
+        jButton6.setContentAreaFilled(false);
+        jButton6.setFocusPainted(false);
         jButton6.addActionListener(this::jButton6ActionPerformed);
         jPanel2.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 320, 170, 30));
 
@@ -156,12 +168,18 @@ public class Inventory extends javax.swing.JFrame {
         jPanel2.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 368, -1, 30));
 
         jButton7.setText("Shelters");
+        jButton7.setBorderPainted(false);
+        jButton7.setContentAreaFilled(false);
+        jButton7.setFocusPainted(false);
         jPanel2.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 370, 170, 30));
 
-        jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Volunteers.png"))); // NOI18N
+        jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Volunteer.png"))); // NOI18N
         jPanel2.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 418, -1, 30));
 
         jButton2.setText("Volunteers");
+        jButton2.setBorderPainted(false);
+        jButton2.setContentAreaFilled(false);
+        jButton2.setFocusPainted(false);
         jButton2.addActionListener(this::jButton2ActionPerformed);
         jPanel2.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 420, 170, 30));
 
@@ -169,24 +187,36 @@ public class Inventory extends javax.swing.JFrame {
         jPanel2.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 478, -1, 20));
 
         jButton8.setText("Donations");
+        jButton8.setBorderPainted(false);
+        jButton8.setContentAreaFilled(false);
+        jButton8.setFocusPainted(false);
         jPanel2.add(jButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 470, 170, 30));
 
-        jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/ChartHealth.png"))); // NOI18N
+        jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/HealthChart.png"))); // NOI18N
         jPanel2.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 524, -1, 20));
 
         jButton9.setText("Reports");
+        jButton9.setBorderPainted(false);
+        jButton9.setContentAreaFilled(false);
+        jButton9.setFocusPainted(false);
         jPanel2.add(jButton9, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 520, 170, 30));
 
         jLabel21.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/SettingsIcon.png"))); // NOI18N
         jPanel2.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 568, -1, 30));
 
         jButton10.setText("Profile & Settings");
+        jButton10.setBorderPainted(false);
+        jButton10.setContentAreaFilled(false);
+        jButton10.setFocusPainted(false);
         jPanel2.add(jButton10, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 570, 170, 30));
 
         jLabel22.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/LogOut.png"))); // NOI18N
         jPanel2.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 750, -1, 30));
 
         jButton11.setText("Log Out");
+        jButton11.setBorderPainted(false);
+        jButton11.setContentAreaFilled(false);
+        jButton11.setFocusPainted(false);
         jPanel2.add(jButton11, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 750, 160, 30));
 
         getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 230, 800));
@@ -274,6 +304,8 @@ public class Inventory extends javax.swing.JFrame {
         jButton12.setFont(new java.awt.Font("Helvetica Neue", 1, 13)); // NOI18N
         jButton12.setForeground(new java.awt.Color(255, 255, 255));
         jButton12.setText("Add Resources");
+        jButton12.setBorderPainted(false);
+        jButton12.setFocusPainted(false);
         jPanel4.add(jButton12, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 370, 290, 40));
 
         jPanel3.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 110, 330, 580));
@@ -317,6 +349,10 @@ public class Inventory extends javax.swing.JFrame {
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField1ActionPerformed
+
+    private void jButton13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton13ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton13ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -374,7 +410,6 @@ public class Inventory extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
-    private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
