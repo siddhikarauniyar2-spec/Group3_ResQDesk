@@ -7,14 +7,15 @@ import model.IconColorUtil;
 import view.AidRequestManagement;
 import view.ShelterManagement;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-
+import javax.swing.Timer;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 public class AidRequestsController {
 
@@ -26,38 +27,45 @@ public class AidRequestsController {
     private String selectedPriority = "All";
     private boolean urgentFirst = false;
 
+    private Timer refreshTimer;
+
     public AidRequestsController(AidRequestManagement view) {
-    this.view = view;
-    this.dao = new AidRequestDAO();
 
-    setupTable();
-    
-    // Change active Aid Requests icon to white
-view.btnAidRequests.setIcon(
-        IconColorUtil.makeWhite(view.btnAidRequests.getIcon())
-);
+        this.view = view;
+        this.dao = new AidRequestDAO();
 
-    // Highlight the active sidebar button
-    // Active Aid Requests button
-view.btnAidRequests.setBackground(
-        java.awt.Color.decode("#185E3C"));
-view.btnAidRequests.setForeground(java.awt.Color.WHITE);
-view.btnAidRequests.setOpaque(true);
-view.btnAidRequests.setContentAreaFilled(true);
+        setupTable();
 
-    addListeners();
-    loadRequests();
-}
+        // Change active Aid Requests icon to white
+        view.btnAidRequests.setIcon(
+                IconColorUtil.makeWhite(view.btnAidRequests.getIcon())
+        );
+
+        // Highlight active sidebar button
+        view.btnAidRequests.setBackground(
+                java.awt.Color.decode("#185E3C")
+        );
+        view.btnAidRequests.setForeground(java.awt.Color.WHITE);
+        view.btnAidRequests.setOpaque(true);
+        view.btnAidRequests.setContentAreaFilled(true);
+
+        addListeners();
+        loadRequests();
+
+        // Start automatic refresh
+        startAutoRefresh();
+    }
+
+    // ---------------- TABLE SETUP ----------------
 
     private void setupTable() {
 
         DefaultTableModel model = new DefaultTableModel(
                 new String[]{
-                    "ID", "Requester", "Aid Type",
-                    "Priority", "Status"
+                    "ID", "Requester", "Location",
+                    "Aid Type", "Priority", "Status"
                 }, 0
         ) {
-
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -68,18 +76,44 @@ view.btnAidRequests.setContentAreaFilled(true);
         view.tblAidRequests.setRowHeight(61);
 
         view.tblAidRequests.getColumnModel()
-                .getColumn(3).setCellRenderer(new PillRenderer());
+                .getColumn(4).setCellRenderer(new PillRenderer());
 
         view.tblAidRequests.getColumnModel()
-                .getColumn(4).setCellRenderer(new PillRenderer());
+                .getColumn(5).setCellRenderer(new PillRenderer());
     }
+
+    // ---------------- LOAD REQUESTS ----------------
 
     private void loadRequests() {
 
         allRequests = dao.getAllRequests();
 
-        displayRequests(allRequests);
+        if (allRequests == null) {
+            allRequests = new ArrayList<>();
+        }
+
+        applyFilters();
     }
+
+    // ---------------- AUTO REFRESH ----------------
+
+    private void startAutoRefresh() {
+
+        refreshTimer = new Timer(5000, e -> {
+
+            allRequests = dao.getAllRequests();
+
+            if (allRequests == null) {
+                allRequests = new ArrayList<>();
+            }
+
+            applyFilters();
+        });
+
+        refreshTimer.start();
+    }
+
+    // ---------------- DISPLAY REQUESTS ----------------
 
     private void displayRequests(List<AidRequest> requests) {
 
@@ -93,12 +127,15 @@ view.btnAidRequests.setContentAreaFilled(true);
             model.addRow(new Object[]{
                 String.format("AR-%03d", request.getRequestId()),
                 request.getRequesterName(),
+                request.getLocation(),
                 request.getAidType(),
                 request.getPriority(),
                 request.getStatus()
             });
         }
     }
+
+    // ---------------- BUTTON LISTENERS ----------------
 
     private void addListeners() {
 
@@ -130,7 +167,14 @@ view.btnAidRequests.setContentAreaFilled(true);
         });
     }
 
+    // ---------------- OPEN SHELTERS ----------------
+
     private void openShelters() {
+
+        // Stop timer when leaving this screen
+        if (refreshTimer != null) {
+            refreshTimer.stop();
+        }
 
         ShelterManagement nextView = new ShelterManagement();
 
@@ -142,15 +186,22 @@ view.btnAidRequests.setContentAreaFilled(true);
         view.dispose();
     }
 
+    // ---------------- SUBMIT REQUEST ----------------
+
     private void submitRequest() {
 
         String name = view.txtRequesterName.getText().trim();
         String email = view.txtEmail.getText().trim();
+        String location = view.txtLocation.getText().trim();
+
         String aidType = view.jComboBox1.getSelectedItem().toString();
         String priority = view.jComboBox2.getSelectedItem().toString();
+
         String description = view.jTextArea1.getText().trim();
 
-        if (name.isEmpty() || email.isEmpty() || description.isEmpty()) {
+        // Validate required fields
+        if (name.isEmpty() || email.isEmpty()
+                || location.isEmpty() || description.isEmpty()) {
 
             JOptionPane.showMessageDialog(
                     view,
@@ -160,6 +211,7 @@ view.btnAidRequests.setContentAreaFilled(true);
             return;
         }
 
+        // Validate email
         if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
 
             JOptionPane.showMessageDialog(
@@ -170,6 +222,7 @@ view.btnAidRequests.setContentAreaFilled(true);
             return;
         }
 
+        // Create request
         AidRequest request = new AidRequest(
                 0,
                 name,
@@ -180,6 +233,9 @@ view.btnAidRequests.setContentAreaFilled(true);
                 "Pending"
         );
 
+        request.setLocation(location);
+
+        // Save to database
         boolean success = dao.addRequest(request);
 
         if (success) {
@@ -189,19 +245,22 @@ view.btnAidRequests.setContentAreaFilled(true);
                     "Aid request submitted successfully!"
             );
 
+            // Clear fields
             view.txtRequesterName.setText("");
             view.txtEmail.setText("");
+            view.txtLocation.setText("");
             view.jTextArea1.setText("");
 
+            // Reset selections
             view.jComboBox1.setSelectedIndex(0);
             view.jComboBox2.setSelectedIndex(0);
-
-            loadRequests();
 
             selectedPriority = "All";
             urgentFirst = false;
 
             view.jTextField1.setText("");
+
+            loadRequests();
 
         } else {
 
@@ -211,6 +270,8 @@ view.btnAidRequests.setContentAreaFilled(true);
             );
         }
     }
+
+    // ---------------- PRIORITY FILTER ----------------
 
     private void filterRequests() {
 
@@ -235,7 +296,13 @@ view.btnAidRequests.setContentAreaFilled(true);
         }
     }
 
+    // ---------------- SEARCH AND FILTER ----------------
+
     private void applyFilters() {
+
+        if (allRequests == null) {
+            return;
+        }
 
         String keyword = view.jTextField1.getText()
                 .trim().toLowerCase();
@@ -244,8 +311,20 @@ view.btnAidRequests.setContentAreaFilled(true);
 
         for (AidRequest request : allRequests) {
 
-            boolean matchesName = request.getRequesterName()
-                    .toLowerCase().contains(keyword);
+            String name = request.getRequesterName() == null
+                    ? "" : request.getRequesterName().toLowerCase();
+
+            String location = request.getLocation() == null
+                    ? "" : request.getLocation().toLowerCase();
+
+            String aidType = request.getAidType() == null
+                    ? "" : request.getAidType().toLowerCase();
+
+            String priority = request.getPriority() == null
+                    ? "" : request.getPriority().toLowerCase();
+
+            String status = request.getStatus() == null
+                    ? "" : request.getStatus().toLowerCase();
 
             String requestId = String.format(
                     "AR-%03d", request.getRequestId()
@@ -255,15 +334,22 @@ view.btnAidRequests.setContentAreaFilled(true);
                     request.getRequestId()
             );
 
-            boolean matchesId = requestId.contains(keyword)
+            boolean matchesSearch =
+                    name.contains(keyword)
+                    || location.contains(keyword)
+                    || aidType.contains(keyword)
+                    || priority.contains(keyword)
+                    || status.contains(keyword)
+                    || requestId.contains(keyword)
                     || numericId.equals(keyword);
 
             boolean matchesPriority =
                     selectedPriority.equals("All")
                     || request.getPriority().equalsIgnoreCase(
-                            selectedPriority);
+                            selectedPriority
+                    );
 
-            if ((matchesName || matchesId) && matchesPriority) {
+            if (matchesSearch && matchesPriority) {
                 filtered.add(request);
             }
         }
@@ -274,6 +360,8 @@ view.btnAidRequests.setContentAreaFilled(true);
 
         displayRequests(filtered);
     }
+
+    // ---------------- URGENT FIRST SORTING ----------------
 
     private void sortUrgentFirst() {
 
@@ -297,6 +385,8 @@ view.btnAidRequests.setContentAreaFilled(true);
             }
         }));
     }
+
+    // ---------------- MAIN METHOD ----------------
 
     public static void main(String[] args) {
 

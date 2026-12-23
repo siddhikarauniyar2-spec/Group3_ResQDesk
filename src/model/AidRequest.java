@@ -5,6 +5,7 @@ public class AidRequest {
     private int requestId;
     private String requesterName;
     private String email;
+    private String location;
     private String aidType;
     private String priority;
     private String description;
@@ -13,6 +14,7 @@ public class AidRequest {
     public AidRequest() {
     }
 
+    // Original constructor retained for existing features
     public AidRequest(int requestId, String requesterName,
             String email, String aidType, String priority,
             String description, String status) {
@@ -26,7 +28,6 @@ public class AidRequest {
         this.status = status;
     }
 
-    // Polymorphism: parent method
     public String getRequestCategory() {
         return "General Aid Request";
     }
@@ -53,6 +54,14 @@ public class AidRequest {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
     }
 
     public String getAidType() {

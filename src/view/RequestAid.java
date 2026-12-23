@@ -14,9 +14,57 @@ public class RequestAid extends javax.swing.JFrame {
      * Creates new form RequestAid
      */
     public RequestAid() {
-        initComponents();
-    }
+    initComponents();
+    new controller.RequestAidController(this);
+}
+    
+    public javax.swing.JTextField getNameField() {
+    return txtFullName;
+}
 
+public javax.swing.JTextField getLocationField() {
+    return txtLocation;
+}
+
+public javax.swing.JTextArea getDescriptionArea() {
+    return txtareaDescription;
+}
+
+public javax.swing.JButton getSubmitButton() {
+    return jButton3;
+}
+
+public javax.swing.JToggleButton getFoodButton() {
+    return jToggleButton1;
+}
+
+public javax.swing.JToggleButton getWaterButton() {
+    return jToggleButton2;
+}
+
+public javax.swing.JToggleButton getMedicineButton() {
+    return jToggleButton3;
+}
+
+public javax.swing.JToggleButton getShelterButton() {
+    return jToggleButton4;
+}
+
+public javax.swing.JToggleButton getOtherButton() {
+    return jToggleButton5;
+}
+
+public javax.swing.JRadioButton getUrgentButton() {
+    return jRadioButton1;
+}
+
+public javax.swing.JRadioButton getNormalButton() {
+    return jRadioButton2;
+}
+
+public javax.swing.JRadioButton getLowButton() {
+    return jRadioButton3;
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -311,7 +359,7 @@ public class RequestAid extends javax.swing.JFrame {
 
         jToggleButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Shelter.png"))); // NOI18N
         jToggleButton4.setText("Shelter");
-        jPanel2.add(jToggleButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 250, -1, -1));
+        jPanel2.add(jToggleButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 250, -1, 30));
 
         jToggleButton5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Other_icon.png"))); // NOI18N
         jToggleButton5.setText("Other");

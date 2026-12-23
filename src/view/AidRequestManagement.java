@@ -31,16 +31,18 @@ public class AidRequestManagement extends javax.swing.JFrame {
         jLabel9 = new javax.swing.JLabel();
         lblRequesterName = new javax.swing.JLabel();
         lblEmail = new javax.swing.JLabel();
-        lblAidType = new javax.swing.JLabel();
+        lblLocation = new javax.swing.JLabel();
         lblPriority = new javax.swing.JLabel();
         lblDescription = new javax.swing.JLabel();
         btnSubmitRequest = new javax.swing.JButton();
         txtRequesterName = new javax.swing.JTextField();
-        txtEmail = new javax.swing.JTextField();
+        txtLocation = new javax.swing.JTextField();
         jComboBox1 = new javax.swing.JComboBox<>();
         jComboBox2 = new javax.swing.JComboBox<>();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTextArea1 = new javax.swing.JTextArea();
+        lblAidType1 = new javax.swing.JLabel();
+        txtEmail = new javax.swing.JTextField();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jPanel5 = new javax.swing.JPanel();
@@ -78,7 +80,6 @@ public class AidRequestManagement extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setMaximumSize(new java.awt.Dimension(1280, 800));
         setMinimumSize(new java.awt.Dimension(1280, 800));
         setUndecorated(true);
         setResizable(false);
@@ -100,41 +101,41 @@ public class AidRequestManagement extends javax.swing.JFrame {
         jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(24, 94, 60));
         jLabel9.setText("New Aid Request");
-        jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, -1, -1));
+        jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
 
         lblRequesterName.setFont(new java.awt.Font("Arial", 1, 10)); // NOI18N
         lblRequesterName.setText("Requester Name *");
-        jPanel2.add(lblRequesterName, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, -1, -1));
+        jPanel2.add(lblRequesterName, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, -1, -1));
 
         lblEmail.setFont(new java.awt.Font("Arial", 1, 10)); // NOI18N
         lblEmail.setText("Email *");
-        jPanel2.add(lblEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 140, -1, -1));
+        jPanel2.add(lblEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 120, -1, -1));
 
-        lblAidType.setFont(new java.awt.Font("Arial", 1, 10)); // NOI18N
-        lblAidType.setText("Aid Type *");
-        jPanel2.add(lblAidType, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, -1, -1));
+        lblLocation.setFont(new java.awt.Font("Arial", 1, 10)); // NOI18N
+        lblLocation.setText("Location *");
+        jPanel2.add(lblLocation, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 190, -1, -1));
 
         lblPriority.setFont(new java.awt.Font("Arial", 1, 10)); // NOI18N
         lblPriority.setText("Priority *");
-        jPanel2.add(lblPriority, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 280, -1, -1));
+        jPanel2.add(lblPriority, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 330, -1, -1));
 
         lblDescription.setFont(new java.awt.Font("Arial", 1, 10)); // NOI18N
         lblDescription.setText("Description *");
-        jPanel2.add(lblDescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 350, -1, -1));
+        jPanel2.add(lblDescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 390, -1, -1));
 
         btnSubmitRequest.setBackground(new java.awt.Color(24, 94, 60));
         btnSubmitRequest.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
         btnSubmitRequest.setForeground(new java.awt.Color(255, 255, 255));
         btnSubmitRequest.setText("Submit Request");
-        jPanel2.add(btnSubmitRequest, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 470, 320, 40));
+        jPanel2.add(btnSubmitRequest, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 490, 320, 40));
 
         txtRequesterName.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtRequesterNameActionPerformed(evt);
             }
         });
-        jPanel2.add(txtRequesterName, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 320, 40));
-        jPanel2.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 320, 40));
+        jPanel2.add(txtRequesterName, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, 320, 40));
+        jPanel2.add(txtLocation, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 320, 40));
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Food", "Medicine", "Water", "Shelter" }));
         jComboBox1.addActionListener(new java.awt.event.ActionListener() {
@@ -142,7 +143,7 @@ public class AidRequestManagement extends javax.swing.JFrame {
                 jComboBox1ActionPerformed(evt);
             }
         });
-        jPanel2.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 230, 320, 40));
+        jPanel2.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 280, 320, 40));
 
         jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Urgent", "Normal", "Low" }));
         jComboBox2.addActionListener(new java.awt.event.ActionListener() {
@@ -150,13 +151,18 @@ public class AidRequestManagement extends javax.swing.JFrame {
                 jComboBox2ActionPerformed(evt);
             }
         });
-        jPanel2.add(jComboBox2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 300, 320, 40));
+        jPanel2.add(jComboBox2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 350, 320, 40));
 
         jTextArea1.setColumns(20);
         jTextArea1.setRows(5);
         jScrollPane1.setViewportView(jTextArea1);
 
-        jPanel2.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 366, 320, 100));
+        jPanel2.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 410, 320, 70));
+
+        lblAidType1.setFont(new java.awt.Font("Arial", 1, 10)); // NOI18N
+        lblAidType1.setText("Aid Type *");
+        jPanel2.add(lblAidType1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 260, -1, 10));
+        jPanel2.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 140, 320, 40));
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(910, 200, 343, 533));
 
@@ -457,13 +463,15 @@ public class AidRequestManagement extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane3;
     public javax.swing.JTextArea jTextArea1;
     public javax.swing.JTextField jTextField1;
-    private javax.swing.JLabel lblAidType;
+    private javax.swing.JLabel lblAidType1;
     private javax.swing.JLabel lblDescription;
     private javax.swing.JLabel lblEmail;
+    private javax.swing.JLabel lblLocation;
     private javax.swing.JLabel lblPriority;
     private javax.swing.JLabel lblRequesterName;
     public javax.swing.JTable tblAidRequests;
     public javax.swing.JTextField txtEmail;
+    public javax.swing.JTextField txtLocation;
     public javax.swing.JTextField txtRequesterName;
     // End of variables declaration//GEN-END:variables
 }
