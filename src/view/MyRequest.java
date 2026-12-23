@@ -183,10 +183,10 @@ public class MyRequest extends javax.swing.JFrame {
         jButton7.setText("Filters");
         jPanel2.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 13, 120, 30));
 
-        jLabel43.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
+        jLabel43.setFont(new java.awt.Font("Helvetica Neue", 1, 15)); // NOI18N
         jLabel43.setForeground(new java.awt.Color(24, 94, 60));
         jLabel43.setText("SR");
-        jPanel2.add(jLabel43, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 10, 20, 30));
+        jPanel2.add(jLabel43, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 10, 30, 30));
 
         jLabel40.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Eclipse.png"))); // NOI18N
         jPanel2.add(jLabel40, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 10, -1, -1));
