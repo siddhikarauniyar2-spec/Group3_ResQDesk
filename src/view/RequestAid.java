@@ -323,17 +323,17 @@ public javax.swing.JRadioButton getLowButton() {
         jRadioButton1.setBackground(new java.awt.Color(253, 228, 222));
         jRadioButton1.setForeground(new java.awt.Color(175, 40, 30));
         jRadioButton1.setText("Urgent");
-        jPanel2.add(jRadioButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 320, 70, 30));
+        jPanel2.add(jRadioButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 320, 90, 30));
 
         jRadioButton2.setBackground(new java.awt.Color(254, 240, 205));
         jRadioButton2.setForeground(new java.awt.Color(150, 95, 5));
         jRadioButton2.setText("Normal");
-        jPanel2.add(jRadioButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 320, 70, 30));
+        jPanel2.add(jRadioButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 320, 90, 30));
 
         jRadioButton3.setBackground(new java.awt.Color(222, 243, 222));
         jRadioButton3.setForeground(new java.awt.Color(30, 105, 45));
         jRadioButton3.setText("Low");
-        jPanel2.add(jRadioButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 320, 50, 30));
+        jPanel2.add(jRadioButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 320, 80, 30));
 
         jToggleButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Food_icon.png"))); // NOI18N
         jToggleButton1.setText("Food");

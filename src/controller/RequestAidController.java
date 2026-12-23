@@ -2,16 +2,29 @@ package controller;
 
 import dao.AidRequestDAO;
 import model.AidRequest;
+import model.IconColorUtil;
 import view.RequestAid;
 
 import javax.swing.ButtonGroup;
+import javax.swing.Icon;
+import javax.swing.JToggleButton;
+import javax.swing.JRadioButton;
 import javax.swing.JOptionPane;
+import javax.swing.BorderFactory;
+import javax.swing.border.LineBorder;
+
 import java.awt.Color;
+import java.awt.Dimension;
 
 public class RequestAidController {
 
     private final RequestAid view;
     private final AidRequestDAO dao;
+
+    private Icon[] originalAidIcons;
+
+    private final ButtonGroup aidGroup = new ButtonGroup();
+    private final ButtonGroup priorityGroup = new ButtonGroup();
 
     public RequestAidController(RequestAid view) {
 
@@ -23,73 +36,154 @@ public class RequestAidController {
         setupSubmitButton();
     }
 
-    // Only one aid type can be selected
+    // Rounded priority button styling
+    private void makeRounded(JRadioButton button, Color color) {
+
+        // Keep Swing's original radio button UI
+        button.setOpaque(true);
+        button.setContentAreaFilled(true);
+        button.setFocusPainted(false);
+        button.setBorderPainted(true);
+
+        button.setBackground(color);
+        button.setForeground(Color.BLACK);
+
+        button.setHorizontalAlignment(JRadioButton.CENTER);
+
+        button.setBorder(
+    BorderFactory.createCompoundBorder(
+        new LineBorder(color, 1, true),
+        BorderFactory.createEmptyBorder(2, 5, 2, 5)
+    )
+        );
+
+        button.setPreferredSize(null);
+        button.setMinimumSize(null);
+    }
+
+    // Aid Type buttons
     private void setupAidButtons() {
 
-        ButtonGroup aidGroup = new ButtonGroup();
+        JToggleButton[] buttons = {
+            view.getFoodButton(),
+            view.getWaterButton(),
+            view.getMedicineButton(),
+            view.getShelterButton(),
+            view.getOtherButton()
+        };
 
-        aidGroup.add(view.getFoodButton());
-        aidGroup.add(view.getWaterButton());
-        aidGroup.add(view.getMedicineButton());
-        aidGroup.add(view.getShelterButton());
-        aidGroup.add(view.getOtherButton());
+        originalAidIcons = new Icon[buttons.length];
 
-        view.getFoodButton().addActionListener(e -> updateAidButtonColors());
-        view.getWaterButton().addActionListener(e -> updateAidButtonColors());
-        view.getMedicineButton().addActionListener(e -> updateAidButtonColors());
-        view.getShelterButton().addActionListener(e -> updateAidButtonColors());
-        view.getOtherButton().addActionListener(e -> updateAidButtonColors());
+        for (int i = 0; i < buttons.length; i++) {
+
+            aidGroup.add(buttons[i]);
+
+            originalAidIcons[i] = buttons[i].getIcon();
+
+            buttons[i].addActionListener(
+                e -> updateAidButtonColors()
+            );
+        }
 
         updateAidButtonColors();
     }
 
     private void updateAidButtonColors() {
 
-        Color selected = new Color(24, 94, 60);
-        Color normal = Color.WHITE;
+        Color selectedBackground = Color.decode("#D5E8C5");
+        Color normalBackground = Color.WHITE;
 
-        view.getFoodButton().setOpaque(true);
-        view.getWaterButton().setOpaque(true);
-        view.getMedicineButton().setOpaque(true);
-        view.getShelterButton().setOpaque(true);
-        view.getOtherButton().setOpaque(true);
+        Color selectedForeground = Color.decode("#185E3C");
+        Color normalForeground = Color.BLACK;
 
-        view.getFoodButton().setBackground(
-                view.getFoodButton().isSelected() ? selected : normal);
-        view.getWaterButton().setBackground(
-                view.getWaterButton().isSelected() ? selected : normal);
-        view.getMedicineButton().setBackground(
-                view.getMedicineButton().isSelected() ? selected : normal);
-        view.getShelterButton().setBackground(
-                view.getShelterButton().isSelected() ? selected : normal);
-        view.getOtherButton().setBackground(
-                view.getOtherButton().isSelected() ? selected : normal);
+        Color selectedIconColor = Color.decode("#1E692D");
+        Color normalIconColor = Color.decode("#647069");
+
+        JToggleButton[] buttons = {
+            view.getFoodButton(),
+            view.getWaterButton(),
+            view.getMedicineButton(),
+            view.getShelterButton(),
+            view.getOtherButton()
+        };
+
+        for (int i = 0; i < buttons.length; i++) {
+
+            JToggleButton button = buttons[i];
+
+            button.setOpaque(true);
+            button.setContentAreaFilled(true);
+
+            if (button.isSelected()) {
+
+                button.setBackground(selectedBackground);
+                button.setForeground(selectedForeground);
+
+                if (originalAidIcons[i] != null) {
+                    button.setIcon(
+                        IconColorUtil.makeColored(
+                            originalAidIcons[i],
+                            selectedIconColor
+                        )
+                    );
+                }
+
+            } else {
+
+                button.setBackground(normalBackground);
+                button.setForeground(normalForeground);
+
+                if (originalAidIcons[i] != null) {
+                    button.setIcon(
+                        IconColorUtil.makeColored(
+                            originalAidIcons[i],
+                            normalIconColor
+                        )
+                    );
+                }
+            }
+        }
     }
 
-    // Only one priority can be selected
+    // Priority buttons
     private void setupPriorityButtons() {
 
-        ButtonGroup priorityGroup = new ButtonGroup();
+        JRadioButton[] priorityButtons = {
+            view.getUrgentButton(),
+            view.getNormalButton(),
+            view.getLowButton()
+        };
 
-        priorityGroup.add(view.getUrgentButton());
-        priorityGroup.add(view.getNormalButton());
-        priorityGroup.add(view.getLowButton());
+        String[] priorityNames = {
+            "Urgent",
+            "Normal",
+            "Low"
+        };
 
-        view.getUrgentButton().setOpaque(true);
-        view.getNormalButton().setOpaque(true);
-        view.getLowButton().setOpaque(true);
+        Color[] priorityColors = {
+            new Color(253, 228, 222),
+            new Color(254, 240, 205),
+            new Color(222, 243, 222)
+        };
 
-        view.getUrgentButton().setContentAreaFilled(true);
-        view.getNormalButton().setContentAreaFilled(true);
-        view.getLowButton().setContentAreaFilled(true);
+        for (int i = 0; i < priorityButtons.length; i++) {
 
-        view.getUrgentButton().setBackground(new Color(253, 228, 222));
-        view.getNormalButton().setBackground(new Color(254, 240, 205));
-        view.getLowButton().setBackground(new Color(222, 243, 222));
+            JRadioButton button = priorityButtons[i];
+
+            priorityGroup.add(button);
+
+            button.setText(priorityNames[i]);
+
+            makeRounded(button, priorityColors[i]);
+        }
     }
 
+    // Submit button
     private void setupSubmitButton() {
-        view.getSubmitButton().addActionListener(e -> submitRequest());
+
+        view.getSubmitButton().addActionListener(
+            e -> submitRequest()
+        );
     }
 
     private void submitRequest() {
@@ -106,11 +200,12 @@ public class RequestAidController {
                 || aidType == null || priority == null) {
 
             JOptionPane.showMessageDialog(
-                    view,
-                    "Please complete all required fields.",
-                    "Missing Information",
-                    JOptionPane.WARNING_MESSAGE
+                view,
+                "Please complete all required fields.",
+                "Missing Information",
+                JOptionPane.WARNING_MESSAGE
             );
+
             return;
         }
 
@@ -129,35 +224,28 @@ public class RequestAidController {
         if (success) {
 
             JOptionPane.showMessageDialog(
-                    view,
-                    "Your aid request has been submitted successfully!",
-                    "Request Submitted",
-                    JOptionPane.INFORMATION_MESSAGE
+                view,
+                "Your aid request has been submitted successfully!",
+                "Request Submitted",
+                JOptionPane.INFORMATION_MESSAGE
             );
 
             view.getNameField().setText("");
             view.getLocationField().setText("");
             view.getDescriptionArea().setText("");
 
-            view.getFoodButton().setSelected(false);
-            view.getWaterButton().setSelected(false);
-            view.getMedicineButton().setSelected(false);
-            view.getShelterButton().setSelected(false);
-            view.getOtherButton().setSelected(false);
-
-            view.getUrgentButton().setSelected(false);
-            view.getNormalButton().setSelected(false);
-            view.getLowButton().setSelected(false);
+            aidGroup.clearSelection();
+            priorityGroup.clearSelection();
 
             updateAidButtonColors();
 
         } else {
 
             JOptionPane.showMessageDialog(
-                    view,
-                    "Could not submit your request. Please check the database connection.",
-                    "Submission Failed",
-                    JOptionPane.ERROR_MESSAGE
+                view,
+                "Could not submit your request. Please check the database connection.",
+                "Submission Failed",
+                JOptionPane.ERROR_MESSAGE
             );
         }
     }

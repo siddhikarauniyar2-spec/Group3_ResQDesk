@@ -1,13 +1,25 @@
+
 package model;
 
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import java.awt.Graphics2D;
+import java.awt.Color;
 import java.awt.image.BufferedImage;
 
 public class IconColorUtil {
 
+    // Change icon to white
     public static ImageIcon makeWhite(Icon icon) {
+        return makeColored(icon, Color.WHITE);
+    }
+
+    // Change icon to any specified colour
+    public static ImageIcon makeColored(Icon icon, Color color) {
+
+        if (icon == null) {
+            return null;
+        }
 
         int width = icon.getIconWidth();
         int height = icon.getIconHeight();
@@ -20,7 +32,7 @@ public class IconColorUtil {
         icon.paintIcon(null, g, 0, 0);
         g.dispose();
 
-        BufferedImage whiteImage = new BufferedImage(
+        BufferedImage colored = new BufferedImage(
                 width, height, BufferedImage.TYPE_INT_ARGB
         );
 
@@ -31,13 +43,14 @@ public class IconColorUtil {
                 int alpha = (pixel >> 24) & 0xff;
 
                 if (alpha > 0) {
-                    whiteImage.setRGB(
-                            x, y, (alpha << 24) | 0xFFFFFF
+                    colored.setRGB(
+                            x, y,
+                            (alpha << 24) | (color.getRGB() & 0xFFFFFF)
                     );
                 }
             }
         }
 
-        return new ImageIcon(whiteImage);
+        return new ImageIcon(colored);
     }
 }
