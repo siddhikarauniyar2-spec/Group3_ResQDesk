@@ -80,6 +80,28 @@ public class UserDAO {
     private static final String SQL_FIND_BY_EMAIL =
             "SELECT id, name, email, password, role FROM users WHERE email = ?";
 
+    private static final String SQL_FIND_BY_ID =
+            "SELECT id, name, email, password, role, location, profile_photo, "
+            + "notifications_enabled, email_alerts, sms_alerts FROM users WHERE id = ?";
+
+    private static final String SQL_EMAIL_TAKEN_BY_OTHER =
+            "SELECT id FROM users WHERE email = ? AND id <> ? LIMIT 1";
+
+    private static final String SQL_UPDATE_PROFILE_DETAILS =
+            "UPDATE users SET name = ?, email = ?, location = ? WHERE id = ?";
+
+    private static final String SQL_UPDATE_PROFILE_PHOTO =
+            "UPDATE users SET profile_photo = ? WHERE id = ?";
+
+    private static final String SQL_UPDATE_PASSWORD_BY_ID =
+            "UPDATE users SET password = ? WHERE id = ?";
+
+    private static final String SQL_UPDATE_PREFERENCES =
+            "UPDATE users SET notifications_enabled = ?, email_alerts = ?, sms_alerts = ? WHERE id = ?";
+
+    private static final String SQL_DELETE_BY_ID =
+            "DELETE FROM users WHERE id = ?";
+
     private final DatabaseConnection dbConnection;
 
     public UserDAO() {
@@ -192,6 +214,154 @@ public class UserDAO {
                 throw new IllegalArgumentException("An account with this email already exists.", e);
             }
             throw new RuntimeException("Database error while creating user.", e);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Profile & Settings API
+    // ------------------------------------------------------------------
+
+    public User getUserById(int userId) {
+        if (userId <= 0) {
+            return null;
+        }
+
+        try (Connection c = openRequiredConnection();
+             PreparedStatement ps = c.prepareStatement(SQL_FIND_BY_ID)) {
+            ps.setInt(1, userId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    return null;
+                }
+                User user = new User(
+                        rs.getInt("id"),
+                        rs.getString("name"),
+                        rs.getString("email"),
+                        rs.getString("password"),
+                        parseStoredRole(rs.getString("role"))
+                );
+                user.setLocation(rs.getString("location"));
+                user.setProfilePhoto(rs.getString("profile_photo"));
+                user.setNotificationsEnabled(rs.getBoolean("notifications_enabled"));
+                user.setEmailAlerts(rs.getBoolean("email_alerts"));
+                user.setSmsAlerts(rs.getBoolean("sms_alerts"));
+                return user;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Database error while loading user by id.", e);
+        }
+    }
+
+    public boolean isEmailTaken(String email, int excludeUserId) {
+        String normalizedEmail = requireEmail(email);
+        try (Connection c = openRequiredConnection();
+             PreparedStatement ps = c.prepareStatement(SQL_EMAIL_TAKEN_BY_OTHER)) {
+            ps.setString(1, normalizedEmail);
+            ps.setInt(2, excludeUserId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Database error while checking email availability.", e);
+        }
+    }
+
+    public boolean updateProfileDetails(int userId, String fullName, String email, String location) {
+        if (userId <= 0) {
+            throw new IllegalArgumentException("Invalid user ID.");
+        }
+        String cleanName = requireText(fullName, "Name", MAX_NAME_LENGTH);
+        String cleanEmail = requireEmail(email);
+        if (isEmailTaken(cleanEmail, userId)) {
+            throw new IllegalArgumentException("An account with this email already exists.");
+        }
+        String cleanLocation = (location == null || location.trim().isEmpty())
+                ? null
+                : requireText(location, "Location", MAX_NAME_LENGTH);
+
+        try (Connection c = openRequiredConnection();
+             PreparedStatement ps = c.prepareStatement(SQL_UPDATE_PROFILE_DETAILS)) {
+            ps.setString(1, cleanName);
+            ps.setString(2, cleanEmail);
+            ps.setString(3, cleanLocation);
+            ps.setInt(4, userId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            if (isDuplicateEntry(e)) {
+                throw new IllegalArgumentException("An account with this email already exists.", e);
+            }
+            throw new RuntimeException("Database error while updating profile details.", e);
+        }
+    }
+
+    public boolean updateProfilePhoto(int userId, String profilePhotoPath) {
+        if (userId <= 0) {
+            throw new IllegalArgumentException("Invalid user ID.");
+        }
+        String cleanPath = (profilePhotoPath == null || profilePhotoPath.trim().isEmpty())
+                ? null
+                : profilePhotoPath.trim();
+
+        try (Connection c = openRequiredConnection();
+             PreparedStatement ps = c.prepareStatement(SQL_UPDATE_PROFILE_PHOTO)) {
+            ps.setString(1, cleanPath);
+            ps.setInt(2, userId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new RuntimeException("Database error while updating profile photo.", e);
+        }
+    }
+
+    public boolean updatePasswordById(int userId, char[] newPasswordChars) {
+        if (userId <= 0) {
+            throw new IllegalArgumentException("Invalid user ID.");
+        }
+        if (newPasswordChars == null || newPasswordChars.length < 8) {
+            throw new IllegalArgumentException("New password must be at least 8 characters.");
+        }
+        char[] copy = Arrays.copyOf(newPasswordChars, newPasswordChars.length);
+        try {
+            String hashed = PasswordUtil.hash(copy);
+            try (Connection c = openRequiredConnection();
+                 PreparedStatement ps = c.prepareStatement(SQL_UPDATE_PASSWORD_BY_ID)) {
+                ps.setString(1, hashed);
+                ps.setInt(2, userId);
+                return ps.executeUpdate() > 0;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Database error while updating password.", e);
+        } finally {
+            Arrays.fill(copy, '\0');
+        }
+    }
+
+    public boolean updatePreferences(int userId, boolean notificationsEnabled,
+                                     boolean emailAlerts, boolean smsAlerts) {
+        if (userId <= 0) {
+            throw new IllegalArgumentException("Invalid user ID.");
+        }
+        try (Connection c = openRequiredConnection();
+             PreparedStatement ps = c.prepareStatement(SQL_UPDATE_PREFERENCES)) {
+            ps.setBoolean(1, notificationsEnabled);
+            ps.setBoolean(2, emailAlerts);
+            ps.setBoolean(3, smsAlerts);
+            ps.setInt(4, userId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new RuntimeException("Database error while updating preferences.", e);
+        }
+    }
+
+    public boolean deleteUserById(int userId) {
+        if (userId <= 0) {
+            throw new IllegalArgumentException("Invalid user ID.");
+        }
+        try (Connection c = openRequiredConnection();
+             PreparedStatement ps = c.prepareStatement(SQL_DELETE_BY_ID)) {
+            ps.setInt(1, userId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new RuntimeException("Database error while deleting user.", e);
         }
     }
 
