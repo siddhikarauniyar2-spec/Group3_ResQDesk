@@ -41,12 +41,15 @@ public class Donation extends javax.swing.JFrame {
         btnDonation1 = new javax.swing.JButton();
         tnProfile1 = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
+        sepSidebarTop = new javax.swing.JSeparator();
+        sepSidebarReports = new javax.swing.JSeparator();
+        sepSidebarBottom = new javax.swing.JSeparator();
         pnltopbar = new javax.swing.JPanel();
-        txtSerch = new javax.swing.JTextField();
         lblSearchicon = new javax.swing.JLabel();
+        txtSerch = new javax.swing.JTextField();
         btnFilter = new javax.swing.JButton();
         lblFilter = new javax.swing.JLabel();
-        btnbadge = new javax.swing.JButton();
+        lblNotificationBadge = new javax.swing.JLabel();
         lblBell = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
         btnAvator = new javax.swing.JButton();
@@ -55,283 +58,680 @@ public class Donation extends javax.swing.JFrame {
         pnlContent = new javax.swing.JPanel();
         lblTitle = new javax.swing.JLabel();
         lblSubtitle = new javax.swing.JLabel();
-        pnlRecentDonation = new javax.swing.JPanel();
-        pnlRemaing = new javax.swing.JPanel();
         pnlTotalReived1 = new javax.swing.JPanel();
         lblTotalRecivedIcon = new javax.swing.JLabel();
+        lblTotalReceivedTitle = new javax.swing.JLabel();
+        lblTotalReceived = new javax.swing.JLabel();
         pnlTotaDistributed = new javax.swing.JPanel();
+        lblDistributedIcon = new javax.swing.JLabel();
+        lblTotalDistributedTitle = new javax.swing.JLabel();
+        lblTotalDistributed = new javax.swing.JLabel();
+        pnlRemaing = new javax.swing.JPanel();
+        lblRemainingIcon = new javax.swing.JLabel();
+        lblRemainingTitle = new javax.swing.JLabel();
+        lblRemaining = new javax.swing.JLabel();
+        pnlRecentDonation = new javax.swing.JPanel();
+        lblDonorList = new javax.swing.JLabel();
+        pnlDonorFilters = new javax.swing.JPanel();
+        txtSearchDonation = new javax.swing.JTextField();
+        cmbFilterType = new javax.swing.JComboBox<>();
+        cmbFilterStatus = new javax.swing.JComboBox<>();
+        spDonations = new javax.swing.JScrollPane();
+        tblDonations = new javax.swing.JTable();
+        lblDonorListFooter = new javax.swing.JLabel();
+        btnAllocateDonation = new javax.swing.JButton();
+        btnMarkDistributed = new javax.swing.JButton();
+        btnRefreshDonations = new javax.swing.JButton();
+        pnlLogDonation = new javax.swing.JPanel();
+        lblLogDonation = new javax.swing.JLabel();
+        lblDonorName = new javax.swing.JLabel();
+        txtDonorName = new javax.swing.JTextField();
+        lblDonorContact = new javax.swing.JLabel();
+        txtDonorContact = new javax.swing.JTextField();
+        lblDonationType = new javax.swing.JLabel();
+        cmbDonationType = new javax.swing.JComboBox<>();
+        lblItemAmount = new javax.swing.JLabel();
+        txtItemName = new javax.swing.JTextField();
+        txtAmount = new javax.swing.JTextField();
+        txtUnit = new javax.swing.JTextField();
+        lblDonationDate = new javax.swing.JLabel();
+        lblAllocatedTo = new javax.swing.JLabel();
+        txtDonationDate = new javax.swing.JTextField();
+        btnDonationCalendar = new javax.swing.JButton();
+        cmbAllocatedTo = new javax.swing.JComboBox<>();
+        lblNotes = new javax.swing.JLabel();
+        spDonationNotes = new javax.swing.JScrollPane();
+        txtNotes = new javax.swing.JTextArea();
+        btnPaymentQr = new javax.swing.JButton();
+        btnSaveDonation = new javax.swing.JButton();
+        btnClearDonation = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle(" Disaster Relief  Resource Management");
-        setPreferredSize(new java.awt.Dimension(1280, 800));
+        setTitle("ResQDesk - Disaster Relief Resource Management");
         setResizable(false);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         pnl_Sidebar.setBackground(new java.awt.Color(255, 255, 255));
-        pnl_Sidebar.setPreferredSize(new java.awt.Dimension(210, 770));
+        pnl_Sidebar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(212, 220, 210)));
+        pnl_Sidebar.setPreferredSize(new java.awt.Dimension(210, 761));
         pnl_Sidebar.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        btnReport.setBackground(new java.awt.Color(23, 94, 60));
         btnReport.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnReport.setForeground(new java.awt.Color(255, 255, 255));
-        btnReport.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/report icon .png"))); // NOI18N
+        btnReport.setForeground(new java.awt.Color(30, 41, 34));
+        btnReport.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/resq-report-bars.png"))); // NOI18N
         btnReport.setText("Reports");
         btnReport.setPreferredSize(new java.awt.Dimension(186, 38));
+        btnReport.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnReport.setBorderPainted(false);
+        btnReport.setFocusPainted(false);
+        btnReport.setIconTextGap(8);
+        btnReport.setContentAreaFilled(false);
         pnl_Sidebar.add(btnReport, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 492, -1, -1));
 
         btnDashboard.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnDashboard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/mdi_view-dashboard-outline (3).png"))); // NOI18N
         btnDashboard.setText("Dashboard ");
+        btnDashboard.setBorderPainted(false);
+        btnDashboard.setContentAreaFilled(false);
+        btnDashboard.setFocusPainted(false);
+        btnDashboard.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnDashboard.setIconTextGap(8);
         btnDashboard.setPreferredSize(new java.awt.Dimension(186, 38));
         pnl_Sidebar.add(btnDashboard, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 124, -1, -1));
 
         btnDashboard2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnDashboard2.setText("Incident ");
         btnDashboard2.setPreferredSize(new java.awt.Dimension(186, 38));
+        btnDashboard2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnDashboard2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/incident icon.png"))); // NOI18N
+        btnDashboard2.setBorderPainted(false);
+        btnDashboard2.setFocusPainted(false);
+        btnDashboard2.setIconTextGap(8);
+        btnDashboard2.setContentAreaFilled(false);
         pnl_Sidebar.add(btnDashboard2, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 170, -1, -1));
 
         btnAidrequest1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnAidrequest1.setText("Aid Requests");
         btnAidrequest1.setPreferredSize(new java.awt.Dimension(186, 38));
+        btnAidrequest1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnAidrequest1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Aid request icon.png"))); // NOI18N
+        btnAidrequest1.setBorderPainted(false);
+        btnAidrequest1.setFocusPainted(false);
+        btnAidrequest1.setIconTextGap(8);
+        btnAidrequest1.setContentAreaFilled(false);
         pnl_Sidebar.add(btnAidrequest1, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 216, -1, -1));
 
         btnInventory.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnInventory.setText("Inventory");
         btnInventory.setPreferredSize(new java.awt.Dimension(186, 38));
+        btnInventory.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnInventory.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/invrntory icon.png"))); // NOI18N
+        btnInventory.setBorderPainted(false);
+        btnInventory.setFocusPainted(false);
+        btnInventory.setIconTextGap(8);
+        btnInventory.setContentAreaFilled(false);
         pnl_Sidebar.add(btnInventory, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 262, -1, -1));
 
         btnAllocation.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnAllocation.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Alocation icon .png"))); // NOI18N
         btnAllocation.setText("Allocation ");
         btnAllocation.setPreferredSize(new java.awt.Dimension(186, 38));
+        btnAllocation.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnAllocation.setBorderPainted(false);
+        btnAllocation.setFocusPainted(false);
+        btnAllocation.setIconTextGap(8);
+        btnAllocation.setContentAreaFilled(false);
         pnl_Sidebar.add(btnAllocation, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 308, -1, -1));
 
         btnShelers.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnShelers.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Sheletr icon.png"))); // NOI18N
         btnShelers.setText("Shelters ");
         btnShelers.setPreferredSize(new java.awt.Dimension(186, 38));
+        btnShelers.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnShelers.setBorderPainted(false);
+        btnShelers.setFocusPainted(false);
+        btnShelers.setIconTextGap(8);
+        btnShelers.setContentAreaFilled(false);
         pnl_Sidebar.add(btnShelers, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 354, -1, -1));
 
         btnVolunteer1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnVolunteer1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/mdi_account-group-outline (2).png"))); // NOI18N
         btnVolunteer1.setText("Volunteers");
+        btnVolunteer1.setBorderPainted(false);
+        btnVolunteer1.setContentAreaFilled(false);
+        btnVolunteer1.setFocusPainted(false);
+        btnVolunteer1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnVolunteer1.setIconTextGap(8);
         btnVolunteer1.setPreferredSize(new java.awt.Dimension(186, 38));
+        btnVolunteer1.addActionListener(this::btnVolunteer1ActionPerformed);
         pnl_Sidebar.add(btnVolunteer1, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 400, -1, -1));
 
         tnProfile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logout icon.png"))); // NOI18N
-        tnProfile.setText("LogOut ");
+        tnProfile.setText("Log Out");
+        tnProfile.setBorderPainted(false);
+        tnProfile.setContentAreaFilled(false);
+        tnProfile.setFocusPainted(false);
+        tnProfile.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        tnProfile.setIconTextGap(8);
         tnProfile.setPreferredSize(new java.awt.Dimension(186, 38));
         pnl_Sidebar.add(tnProfile, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 712, -1, -1));
 
         btnDonation1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnDonation1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/donation icon.png"))); // NOI18N
-        btnDonation1.setText("Donation ");
+        btnDonation1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/resq-donations-white.png"))); // NOI18N
+        btnDonation1.setText("Donations");
         btnDonation1.setPreferredSize(new java.awt.Dimension(186, 38));
+        btnDonation1.setBackground(new java.awt.Color(23, 94, 60));
+        btnDonation1.setForeground(new java.awt.Color(255, 255, 255));
+        btnDonation1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnDonation1.setBorderPainted(false);
+        btnDonation1.setFocusPainted(false);
+        btnDonation1.setIconTextGap(8);
         pnl_Sidebar.add(btnDonation1, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 446, -1, -1));
 
         tnProfile1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        tnProfile1.setText("Profile  ");
+        tnProfile1.setText("Profile & Settings");
         tnProfile1.setPreferredSize(new java.awt.Dimension(186, 38));
+        tnProfile1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        tnProfile1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/profile and seeting icon.png"))); // NOI18N
+        tnProfile1.setBorderPainted(false);
+        tnProfile1.setFocusPainted(false);
+        tnProfile1.setIconTextGap(8);
+        tnProfile1.setContentAreaFilled(false);
         pnl_Sidebar.add(tnProfile1, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 548, -1, -1));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
-        pnl_Sidebar.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, -1, -1));
+        pnl_Sidebar.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, -1, -1));
+
+        sepSidebarTop.setForeground(new java.awt.Color(219, 226, 219));
+        sepSidebarTop.setBackground(new java.awt.Color(219, 226, 219));
+        pnl_Sidebar.add(sepSidebarTop, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 110, 186, 2));
+
+        sepSidebarReports.setForeground(new java.awt.Color(219, 226, 219));
+        sepSidebarReports.setBackground(new java.awt.Color(219, 226, 219));
+        pnl_Sidebar.add(sepSidebarReports, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 538, 186, 2));
+
+        sepSidebarBottom.setForeground(new java.awt.Color(219, 226, 219));
+        sepSidebarBottom.setBackground(new java.awt.Color(219, 226, 219));
+        pnl_Sidebar.add(sepSidebarBottom, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 699, 186, 2));
+
+        getContentPane().add(pnl_Sidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 210, 800));
 
         pnltopbar.setBackground(new java.awt.Color(255, 255, 255));
-        pnltopbar.setPreferredSize(new java.awt.Dimension(1069, 60));
+        pnltopbar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(212, 220, 210)));
+        pnltopbar.setPreferredSize(new java.awt.Dimension(1054, 60));
         pnltopbar.setVerifyInputWhenFocusTarget(false);
         pnltopbar.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        txtSerch.setText("Search");
+        lblSearchicon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/searchicon.png"))); // NOI18N
+        pnltopbar.add(lblSearchicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, 30, -1));
+
+        txtSerch.setToolTipText("Search donations");
+        txtSerch.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 214, 210), 1, true), javax.swing.BorderFactory.createEmptyBorder(1, 34, 1, 8)));
         txtSerch.setPreferredSize(new java.awt.Dimension(336, 36));
         pnltopbar.add(txtSerch, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 12, -1, -1));
 
-        lblSearchicon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/searchicon.png"))); // NOI18N
-        pnltopbar.add(lblSearchicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 30, -1));
-
         btnFilter.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        btnFilter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/bell icon .png"))); // NOI18N
+        btnFilter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/resq-filter-sliders.png"))); // NOI18N
         btnFilter.setText("Filters");
         btnFilter.setPreferredSize(new java.awt.Dimension(92, 36));
-        pnltopbar.add(btnFilter, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 12, -1, -1));
+        pnltopbar.add(btnFilter, new org.netbeans.lib.awtextra.AbsoluteConstraints(365, 12, 92, 36));
 
         lblFilter.setPreferredSize(new java.awt.Dimension(20, 20));
         pnltopbar.add(lblFilter, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 20, -1, -1));
 
-        btnbadge.setFont(new java.awt.Font("Segoe UI", 1, 10)); // NOI18N
-        btnbadge.setText("2");
-        btnbadge.setPreferredSize(new java.awt.Dimension(16, 16));
-        pnltopbar.add(btnbadge, new org.netbeans.lib.awtextra.AbsoluteConstraints(900, 10, -1, -1));
+        lblNotificationBadge.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/resq-badge-dot.png"))); // NOI18N
+        pnltopbar.add(lblNotificationBadge, new org.netbeans.lib.awtextra.AbsoluteConstraints(878, 9, 14, 14));
 
         lblBell.setPreferredSize(new java.awt.Dimension(28, 28));
         pnltopbar.add(lblBell, new org.netbeans.lib.awtextra.AbsoluteConstraints(842, 18, -1, -1));
 
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/bell icon.png"))); // NOI18N
-        jButton1.setText("KA");
+        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/resq-bell-outline.png"))); // NOI18N
         jButton1.setPreferredSize(new java.awt.Dimension(32, 32));
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-        pnltopbar.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(850, 10, 50, 40));
+        jButton1.setBorderPainted(false);
+        jButton1.setContentAreaFilled(false);
+        jButton1.setFocusPainted(false);
+        jButton1.setToolTipText("Notifications");
+        pnltopbar.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(860, 14, 32, 32));
 
         btnAvator.setBackground(new java.awt.Color(225, 250, 221));
         btnAvator.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnAvator.setForeground(new java.awt.Color(19, 82, 55));
-        btnAvator.setText("KA");
         btnAvator.setPreferredSize(new java.awt.Dimension(32, 32));
-        btnAvator.addActionListener(this::btnAvatorActionPerformed);
-        pnltopbar.add(btnAvator, new org.netbeans.lib.awtextra.AbsoluteConstraints(920, 20, -1, -1));
+        btnAvator.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/resq-avatar-circle.png"))); // NOI18N
+        btnAvator.setBorderPainted(false);
+        btnAvator.setContentAreaFilled(false);
+        btnAvator.setFocusPainted(false);
+        btnAvator.setToolTipText("Profile");
+        pnltopbar.add(btnAvator, new org.netbeans.lib.awtextra.AbsoluteConstraints(900, 13, 36, 36));
 
         lblUsername.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lblUsername.setForeground(new java.awt.Color(29, 33, 32));
         lblUsername.setText("Kiran Adhikari");
-        pnltopbar.add(lblUsername, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 0, -1, -1));
+        pnltopbar.add(lblUsername, new org.netbeans.lib.awtextra.AbsoluteConstraints(939, 5, 110, 23));
 
         lblRool.setForeground(new java.awt.Color(98, 104, 98));
-        lblRool.setText("  Coordinator");
-        pnltopbar.add(lblRool, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 30, 80, -1));
+        lblRool.setText("Coordinator");
+        pnltopbar.add(lblRool, new org.netbeans.lib.awtextra.AbsoluteConstraints(939, 29, 110, 20));
+
+        getContentPane().add(pnltopbar, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 0, 1070, 60));
 
         pnlContent.setBackground(new java.awt.Color(238, 242, 237));
         pnlContent.setPreferredSize(new java.awt.Dimension(1054, 701));
         pnlContent.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
-        lblTitle.setForeground(new java.awt.Color(30, 90, 56));
-        lblTitle.setText("Donation");
-        lblTitle.setPreferredSize(new java.awt.Dimension(320, 32));
-        pnlContent.add(lblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 24, -1, -1));
+        lblTitle.setForeground(new java.awt.Color(23, 94, 60));
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblTitle.setText("Donations");
+        pnlContent.add(lblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(26, 16, 600, 35));
 
-        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         lblSubtitle.setForeground(new java.awt.Color(107, 114, 110));
-        lblSubtitle.setText("Log donation and track where they go ");
-        lblSubtitle.setPreferredSize(new java.awt.Dimension(420, 20));
-        pnlContent.add(lblSubtitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 58, -1, -1));
-
-        pnlRecentDonation.setBackground(new java.awt.Color(255, 255, 255));
-        pnlRecentDonation.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        pnlRecentDonation.setPreferredSize(new java.awt.Dimension(334, 479));
-
-        javax.swing.GroupLayout pnlRecentDonationLayout = new javax.swing.GroupLayout(pnlRecentDonation);
-        pnlRecentDonation.setLayout(pnlRecentDonationLayout);
-        pnlRecentDonationLayout.setHorizontalGroup(
-            pnlRecentDonationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 332, Short.MAX_VALUE)
-        );
-        pnlRecentDonationLayout.setVerticalGroup(
-            pnlRecentDonationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 477, Short.MAX_VALUE)
-        );
-
-        pnlContent.add(pnlRecentDonation, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 194, -1, -1));
-
-        pnlRemaing.setBackground(new java.awt.Color(255, 255, 255));
-        pnlRemaing.setPreferredSize(new java.awt.Dimension(328, 84));
-        pnlRemaing.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        pnlContent.add(pnlRemaing, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 90, -1, -1));
+        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblSubtitle.setText("Log donations and track where they go");
+        pnlContent.add(lblSubtitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(26, 50, 700, 23));
 
         pnlTotalReived1.setBackground(new java.awt.Color(255, 255, 255));
-        pnlTotalReived1.setPreferredSize(new java.awt.Dimension(328, 84));
+        pnlTotalReived1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(222, 228, 222)));
+        pnlTotalReived1.setPreferredSize(new java.awt.Dimension(324, 92));
         pnlTotalReived1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblTotalRecivedIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/total recived icon.png"))); // NOI18N
-        lblTotalRecivedIcon.setPreferredSize(new java.awt.Dimension(25, 25));
-        pnlTotalReived1.add(lblTotalRecivedIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 40, 30));
+        lblTotalRecivedIcon.setBackground(new java.awt.Color(232, 246, 238));
+        lblTotalRecivedIcon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTotalRecivedIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/mdi_alert-outline (4).png"))); // NOI18N
+        lblTotalRecivedIcon.setOpaque(true);
+        pnlTotalReived1.add(lblTotalRecivedIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 23, 44, 44));
 
-        pnlContent.add(pnlTotalReived1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 90, -1, -1));
+        lblTotalReceivedTitle.setForeground(new java.awt.Color(107, 114, 110));
+        lblTotalReceivedTitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblTotalReceivedTitle.setText("Received (records)");
+        pnlTotalReived1.add(lblTotalReceivedTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 50, 228, 20));
+
+        lblTotalReceived.setForeground(new java.awt.Color(23, 94, 60));
+        lblTotalReceived.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        lblTotalReceived.setText("0");
+        pnlTotalReived1.add(lblTotalReceived, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 10, 228, 40));
+
+        pnlContent.add(pnlTotalReived1, new org.netbeans.lib.awtextra.AbsoluteConstraints(26, 84, 324, 92));
 
         pnlTotaDistributed.setBackground(new java.awt.Color(255, 255, 255));
-        pnlTotaDistributed.setPreferredSize(new java.awt.Dimension(328, 84));
+        pnlTotaDistributed.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(222, 228, 222)));
+        pnlTotaDistributed.setPreferredSize(new java.awt.Dimension(324, 92));
         pnlTotaDistributed.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        pnlContent.add(pnlTotaDistributed, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 90, -1, -1));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(pnl_Sidebar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(pnlContent, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(pnltopbar, javax.swing.GroupLayout.DEFAULT_SIZE, 1085, Short.MAX_VALUE))
-                .addContainerGap(223, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pnl_Sidebar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(pnltopbar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(pnlContent, javax.swing.GroupLayout.PREFERRED_SIZE, 712, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(0, 44, Short.MAX_VALUE))
-        );
+        lblDistributedIcon.setBackground(new java.awt.Color(231, 239, 250));
+        lblDistributedIcon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblDistributedIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/mdi_truck-delivery-outline (3).png"))); // NOI18N
+        lblDistributedIcon.setOpaque(true);
+        pnlTotaDistributed.add(lblDistributedIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 23, 44, 44));
+
+        lblTotalDistributedTitle.setForeground(new java.awt.Color(107, 114, 110));
+        lblTotalDistributedTitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblTotalDistributedTitle.setText("Distributed (records)");
+        pnlTotaDistributed.add(lblTotalDistributedTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 50, 228, 20));
+
+        lblTotalDistributed.setForeground(new java.awt.Color(23, 94, 60));
+        lblTotalDistributed.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        lblTotalDistributed.setText("0");
+        pnlTotaDistributed.add(lblTotalDistributed, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 10, 228, 40));
+
+        pnlContent.add(pnlTotaDistributed, new org.netbeans.lib.awtextra.AbsoluteConstraints(365, 84, 324, 92));
+
+        pnlRemaing.setBackground(new java.awt.Color(255, 255, 255));
+        pnlRemaing.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(222, 228, 222)));
+        pnlRemaing.setPreferredSize(new java.awt.Dimension(324, 92));
+        pnlRemaing.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblRemainingIcon.setBackground(new java.awt.Color(255, 245, 221));
+        lblRemainingIcon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblRemainingIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/iconoven_package-off (5).png"))); // NOI18N
+        lblRemainingIcon.setOpaque(true);
+        pnlRemaing.add(lblRemainingIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 23, 44, 44));
+
+        lblRemainingTitle.setForeground(new java.awt.Color(107, 114, 110));
+        lblRemainingTitle.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblRemainingTitle.setText("Remaining (records)");
+        pnlRemaing.add(lblRemainingTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 50, 228, 20));
+
+        lblRemaining.setForeground(new java.awt.Color(23, 94, 60));
+        lblRemaining.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        lblRemaining.setText("0");
+        pnlRemaing.add(lblRemaining, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 10, 228, 40));
+
+        pnlContent.add(pnlRemaing, new org.netbeans.lib.awtextra.AbsoluteConstraints(704, 84, 324, 92));
+
+        pnlRecentDonation.setBackground(new java.awt.Color(255, 255, 255));
+        pnlRecentDonation.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(222, 228, 222)));
+        pnlRecentDonation.setPreferredSize(new java.awt.Dimension(650, 483));
+        pnlRecentDonation.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblDonorList.setForeground(new java.awt.Color(23, 94, 60));
+        lblDonorList.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblDonorList.setText("Donor list");
+        pnlRecentDonation.add(lblDonorList, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 12, 400, 33));
+
+        pnlDonorFilters.setBackground(new java.awt.Color(255, 255, 255));
+        pnlDonorFilters.setPreferredSize(new java.awt.Dimension(614, 40));
+        pnlDonorFilters.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        txtSearchDonation.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtSearchDonation.setToolTipText("Search donor or item");
+        pnlDonorFilters.add(txtSearchDonation, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 2, 243, 34));
+
+        cmbFilterType.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        cmbFilterType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All types", "Goods", "Cash" }));
+        pnlDonorFilters.add(cmbFilterType, new org.netbeans.lib.awtextra.AbsoluteConstraints(253, 2, 149, 34));
+
+        cmbFilterStatus.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        cmbFilterStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All allocations", "Allocated", "Unallocated" }));
+        pnlDonorFilters.add(cmbFilterStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(412, 2, 202, 34));
+
+        pnlRecentDonation.add(pnlDonorFilters, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 51, 614, 40));
+
+        spDonations.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(222, 228, 222)));
+
+        tblDonations.setForeground(new java.awt.Color(30, 41, 34));
+        tblDonations.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        tblDonations.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Donor", "Contact", "Item", "Amount", "Date", "Allocated To"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblDonations.setFillsViewportHeight(true);
+        tblDonations.setRowHeight(42);
+        tblDonations.setShowHorizontalLines(true);
+        tblDonations.setGridColor(new java.awt.Color(222, 228, 222));
+        spDonations.setViewportView(tblDonations);
+
+        pnlRecentDonation.add(spDonations, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 104, 614, 343));
+
+        lblDonorListFooter.setForeground(new java.awt.Color(107, 114, 110));
+        lblDonorListFooter.setText("Donation records");
+        pnlRecentDonation.add(lblDonorListFooter, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 449, 174, 28));
+
+        btnAllocateDonation.setText("Allocate");
+        btnAllocateDonation.setToolTipText("Allocate selected donation");
+        btnAllocateDonation.setForeground(new java.awt.Color(23, 94, 60));
+        pnlRecentDonation.add(btnAllocateDonation, new org.netbeans.lib.awtextra.AbsoluteConstraints(198, 449, 124, 28));
+
+        btnMarkDistributed.setText("Mark Distributed");
+        btnMarkDistributed.setToolTipText("Record completed distribution");
+        btnMarkDistributed.setForeground(new java.awt.Color(23, 94, 60));
+        pnlRecentDonation.add(btnMarkDistributed, new org.netbeans.lib.awtextra.AbsoluteConstraints(332, 449, 172, 28));
+
+        btnRefreshDonations.setText("Refresh");
+        btnRefreshDonations.setToolTipText("Reload records");
+        btnRefreshDonations.setForeground(new java.awt.Color(23, 94, 60));
+        pnlRecentDonation.add(btnRefreshDonations, new org.netbeans.lib.awtextra.AbsoluteConstraints(514, 449, 118, 28));
+
+        pnlContent.add(pnlRecentDonation, new org.netbeans.lib.awtextra.AbsoluteConstraints(26, 194, 650, 483));
+
+        pnlLogDonation.setBackground(new java.awt.Color(255, 255, 255));
+        pnlLogDonation.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(222, 228, 222)));
+        pnlLogDonation.setPreferredSize(new java.awt.Dimension(334, 483));
+        pnlLogDonation.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblLogDonation.setForeground(new java.awt.Color(23, 94, 60));
+        lblLogDonation.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblLogDonation.setText("Log Donation");
+        pnlLogDonation.add(lblLogDonation, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 12, 302, 33));
+
+        lblDonorName.setForeground(new java.awt.Color(30, 41, 34));
+        lblDonorName.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblDonorName.setText("Donor Full Name *");
+        pnlLogDonation.add(lblDonorName, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 54, 172, 18));
+
+        txtDonorName.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtDonorName.setToolTipText("Enter donor full name");
+        pnlLogDonation.add(txtDonorName, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 76, 170, 35));
+
+        lblDonorContact.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblDonorContact.setText("Contact No. *");
+        pnlLogDonation.add(lblDonorContact, new org.netbeans.lib.awtextra.AbsoluteConstraints(196, 54, 122, 18));
+
+        txtDonorContact.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtDonorContact.setToolTipText("10 digits starting with 97 or 98");
+        pnlLogDonation.add(txtDonorContact, new org.netbeans.lib.awtextra.AbsoluteConstraints(196, 76, 122, 35));
+
+        lblDonationType.setForeground(new java.awt.Color(30, 41, 34));
+        lblDonationType.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblDonationType.setText("Donation Type");
+        pnlLogDonation.add(lblDonationType, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 119, 302, 18));
+
+        cmbDonationType.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        cmbDonationType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Goods", "Cash" }));
+        pnlLogDonation.add(cmbDonationType, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 140, 302, 34));
+
+        lblItemAmount.setForeground(new java.awt.Color(30, 41, 34));
+        lblItemAmount.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblItemAmount.setText("Item / Amount / Unit");
+        pnlLogDonation.add(lblItemAmount, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 183, 302, 18));
+
+        txtItemName.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtItemName.setToolTipText("Item name (leave blank for cash)");
+        pnlLogDonation.add(txtItemName, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 204, 130, 34));
+
+        txtAmount.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtAmount.setToolTipText("Quantity or cash amount");
+        pnlLogDonation.add(txtAmount, new org.netbeans.lib.awtextra.AbsoluteConstraints(154, 204, 78, 34));
+
+        txtUnit.setToolTipText("Unit: kg, L or pcs");
+        pnlLogDonation.add(txtUnit, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 204, 78, 34));
+
+        lblDonationDate.setForeground(new java.awt.Color(30, 41, 34));
+        lblDonationDate.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblDonationDate.setText("Date");
+        pnlLogDonation.add(lblDonationDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 247, 144, 18));
+
+        lblAllocatedTo.setForeground(new java.awt.Color(30, 41, 34));
+        lblAllocatedTo.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblAllocatedTo.setText("Allocated To");
+        pnlLogDonation.add(lblAllocatedTo, new org.netbeans.lib.awtextra.AbsoluteConstraints(174, 247, 144, 18));
+
+        txtDonationDate.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtDonationDate.setToolTipText("YYYY-MM-DD");
+        pnlLogDonation.add(txtDonationDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 268, 110, 34));
+
+        btnDonationCalendar.setToolTipText("Choose a date from the calendar");
+        btnDonationCalendar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/resq-calendar-outline.png"))); // NOI18N
+        pnlLogDonation.add(btnDonationCalendar, new org.netbeans.lib.awtextra.AbsoluteConstraints(132, 268, 32, 34));
+
+        cmbAllocatedTo.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        cmbAllocatedTo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Unallocated", "Ward 1", "Ward 2", "Ward 3", "Ward 4", "Ward 5", "Ward 6", "Ward 7", "Ward 8", "Ward 9", "Ward 10", "Ward 11", "Ward 12", "Ward 13" }));
+        pnlLogDonation.add(cmbAllocatedTo, new org.netbeans.lib.awtextra.AbsoluteConstraints(174, 268, 144, 34));
+
+        lblNotes.setForeground(new java.awt.Color(30, 41, 34));
+        lblNotes.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblNotes.setText("Notes (optional)");
+        pnlLogDonation.add(lblNotes, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 311, 302, 18));
+
+        spDonationNotes.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(222, 228, 222)));
+
+        txtNotes.setForeground(new java.awt.Color(30, 41, 34));
+        txtNotes.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        txtNotes.setLineWrap(true);
+        txtNotes.setWrapStyleWord(true);
+        spDonationNotes.setViewportView(txtNotes);
+
+        pnlLogDonation.add(spDonationNotes, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 333, 302, 45));
+
+        btnPaymentQr.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnPaymentQr.setText("Digital Payment QR");
+        btnPaymentQr.setToolTipText("View the official QR for the selected ward");
+        btnPaymentQr.setForeground(new java.awt.Color(23, 94, 60));
+        pnlLogDonation.add(btnPaymentQr, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 384, 302, 28));
+
+        btnSaveDonation.setBackground(new java.awt.Color(23, 94, 60));
+        btnSaveDonation.setForeground(new java.awt.Color(255, 255, 255));
+        btnSaveDonation.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnSaveDonation.setText("Save Donation");
+        btnSaveDonation.setFocusPainted(false);
+        btnSaveDonation.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(23, 94, 60)));
+        pnlLogDonation.add(btnSaveDonation, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 418, 204, 40));
+
+        btnClearDonation.setForeground(new java.awt.Color(23, 94, 60));
+        btnClearDonation.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnClearDonation.setText("Clear");
+        btnClearDonation.setFocusPainted(false);
+        btnClearDonation.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(222, 228, 222)));
+        pnlLogDonation.add(btnClearDonation, new org.netbeans.lib.awtextra.AbsoluteConstraints(232, 418, 86, 40));
+
+        pnlContent.add(pnlLogDonation, new org.netbeans.lib.awtextra.AbsoluteConstraints(694, 194, 334, 483));
+
+        getContentPane().add(pnlContent, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 60, 1054, 740));
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnVolunteer1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolunteer1ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_btnVolunteer1ActionPerformed
 
-    private void btnAvatorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAvatorActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnAvatorActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Donation().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAidrequest1;
+    private javax.swing.JButton btnAllocateDonation;
     private javax.swing.JButton btnAllocation;
     private javax.swing.JButton btnAvator;
+    private javax.swing.JButton btnClearDonation;
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnDashboard2;
     private javax.swing.JButton btnDonation1;
+    private javax.swing.JButton btnDonationCalendar;
     private javax.swing.JButton btnFilter;
     private javax.swing.JButton btnInventory;
+    private javax.swing.JButton btnMarkDistributed;
+    private javax.swing.JButton btnPaymentQr;
+    private javax.swing.JButton btnRefreshDonations;
     private javax.swing.JButton btnReport;
+    private javax.swing.JButton btnSaveDonation;
     private javax.swing.JButton btnShelers;
     private javax.swing.JButton btnVolunteer1;
-    private javax.swing.JButton btnbadge;
+    private javax.swing.JComboBox<String> cmbAllocatedTo;
+    private javax.swing.JComboBox<String> cmbDonationType;
+    private javax.swing.JComboBox<String> cmbFilterStatus;
+    private javax.swing.JComboBox<String> cmbFilterType;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel lblAllocatedTo;
     private javax.swing.JLabel lblBell;
+    private javax.swing.JLabel lblDistributedIcon;
+    private javax.swing.JLabel lblDonationDate;
+    private javax.swing.JLabel lblDonationType;
+    private javax.swing.JLabel lblDonorContact;
+    private javax.swing.JLabel lblDonorList;
+    private javax.swing.JLabel lblDonorListFooter;
+    private javax.swing.JLabel lblDonorName;
     private javax.swing.JLabel lblFilter;
+    private javax.swing.JLabel lblItemAmount;
+    private javax.swing.JLabel lblLogDonation;
+    private javax.swing.JLabel lblNotes;
+    private javax.swing.JLabel lblNotificationBadge;
+    private javax.swing.JLabel lblRemaining;
+    private javax.swing.JLabel lblRemainingIcon;
+    private javax.swing.JLabel lblRemainingTitle;
     private javax.swing.JLabel lblRool;
     private javax.swing.JLabel lblSearchicon;
     private javax.swing.JLabel lblSubtitle;
     private javax.swing.JLabel lblTitle;
+    private javax.swing.JLabel lblTotalDistributed;
+    private javax.swing.JLabel lblTotalDistributedTitle;
+    private javax.swing.JLabel lblTotalReceived;
+    private javax.swing.JLabel lblTotalReceivedTitle;
     private javax.swing.JLabel lblTotalRecivedIcon;
     private javax.swing.JLabel lblUsername;
     private javax.swing.JPanel pnlContent;
+    private javax.swing.JPanel pnlDonorFilters;
+    private javax.swing.JPanel pnlLogDonation;
     private javax.swing.JPanel pnlRecentDonation;
     private javax.swing.JPanel pnlRemaing;
     private javax.swing.JPanel pnlTotaDistributed;
     private javax.swing.JPanel pnlTotalReived1;
     private javax.swing.JPanel pnl_Sidebar;
     private javax.swing.JPanel pnltopbar;
+    private javax.swing.JSeparator sepSidebarBottom;
+    private javax.swing.JSeparator sepSidebarReports;
+    private javax.swing.JSeparator sepSidebarTop;
+    private javax.swing.JScrollPane spDonationNotes;
+    private javax.swing.JScrollPane spDonations;
+    private javax.swing.JTable tblDonations;
     private javax.swing.JButton tnProfile;
     private javax.swing.JButton tnProfile1;
+    private javax.swing.JTextField txtAmount;
+    private javax.swing.JTextField txtDonationDate;
+    private javax.swing.JTextField txtDonorContact;
+    private javax.swing.JTextField txtDonorName;
+    private javax.swing.JTextField txtItemName;
+    private javax.swing.JTextArea txtNotes;
+    private javax.swing.JTextField txtSearchDonation;
     private javax.swing.JTextField txtSerch;
+    private javax.swing.JTextField txtUnit;
     // End of variables declaration//GEN-END:variables
+
+    // MVC View methods: expose components and register listeners only.
+    public void addSaveListener(java.awt.event.ActionListener listener) { btnSaveDonation.addActionListener(listener); }
+    public void addClearListener(java.awt.event.ActionListener listener) { btnClearDonation.addActionListener(listener); }
+    public void addAllocateListener(java.awt.event.ActionListener listener) { btnAllocateDonation.addActionListener(listener); }
+    public void addDistributedListener(java.awt.event.ActionListener listener) { btnMarkDistributed.addActionListener(listener); }
+    public void addRefreshListener(java.awt.event.ActionListener listener) { btnRefreshDonations.addActionListener(listener); }
+    public void addTypeListener(java.awt.event.ActionListener listener) { cmbDonationType.addActionListener(listener); }
+    public void addFilterListener(java.awt.event.ActionListener listener) {
+        cmbFilterType.addActionListener(listener);
+        cmbFilterStatus.addActionListener(listener);
+    }
+    public void addSearchListener(javax.swing.event.DocumentListener listener) {
+        txtSearchDonation.getDocument().addDocumentListener(listener);
+    }
+
+    public javax.swing.JTextField getDonorNameField() { return txtDonorName; }
+    public javax.swing.JComboBox<String> getDonationTypeBox() { return cmbDonationType; }
+    public javax.swing.JTextField getItemNameField() { return txtItemName; }
+    public javax.swing.JTextField getUnitField() { return txtUnit; }
+    public javax.swing.JTextField getAmountField() { return txtAmount; }
+    public javax.swing.JTextField getDonationDateField() { return txtDonationDate; }
+    public javax.swing.JComboBox<String> getAllocatedToBox() { return cmbAllocatedTo; }
+    public javax.swing.JTextArea getNotesArea() { return txtNotes; }
+    public javax.swing.JTextField getSearchDonationField() { return txtSearchDonation; }
+    public javax.swing.JComboBox<String> getFilterTypeBox() { return cmbFilterType; }
+    public javax.swing.JComboBox<String> getFilterStatusBox() { return cmbFilterStatus; }
+    public javax.swing.JTable getDonationsTable() { return tblDonations; }
+    public javax.swing.JLabel getReceivedLabel() { return lblTotalReceived; }
+    public javax.swing.JLabel getDistributedLabel() { return lblTotalDistributed; }
+    public javax.swing.JLabel getRemainingLabel() { return lblRemaining; }
+    public javax.swing.JLabel getTableFooter() { return lblDonorListFooter; }
+    public javax.swing.JButton getSaveButton() { return btnSaveDonation; }
+    public javax.swing.JButton getAllocateButton() { return btnAllocateDonation; }
+    public javax.swing.JButton getDistributedButton() { return btnMarkDistributed; }
+    public javax.swing.JButton getRefreshButton() { return btnRefreshDonations; }
+
+    public void addHeaderSearchListener(javax.swing.event.DocumentListener listener) {
+        txtSerch.getDocument().addDocumentListener(listener);
+    }
+    public void addHeaderFilterListener(java.awt.event.ActionListener listener) { btnFilter.addActionListener(listener); }
+    public void addDonationNavigationListener(java.awt.event.ActionListener listener) { btnDonation1.addActionListener(listener); }
+    public javax.swing.JTextField getHeaderSearchField() { return txtSerch; }
+    public void addCalendarListener(java.awt.event.ActionListener listener) { btnDonationCalendar.addActionListener(listener); }
+
+    public javax.swing.JTextField getDonorContactField() { return txtDonorContact; }
+    public javax.swing.JButton getPaymentQrButton() { return btnPaymentQr; }
+    public void addPaymentQrListener(java.awt.event.ActionListener listener) { btnPaymentQr.addActionListener(listener); }
 }
