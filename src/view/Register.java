@@ -1,103 +1,12 @@
 package view;
 
-import controller.RegisterController;
-import dao.UserDAO;
-
 public class Register extends javax.swing.JFrame {
-public javax.swing.JTextField getTxtFullName() {
-    return txtFullName;
-}
-
-public javax.swing.JTextField getTxtEmail() {
-    return txtEmail;
-}
-
-public javax.swing.JPasswordField getTxtPassword() {
-    return txtPassword;
-}
-
-public javax.swing.JPasswordField getTxtConfirmPassword() {
-    return txtConfirmPassword;
-}
-
-public javax.swing.JButton getBtnShowPassword() {
-    return btnShowPassword;
-}
-
-public javax.swing.JButton getBtnShowConfirmPassword() {
-    return btnShowConfirmPassword;
-}
-
-private void loadIcons() {
-
-    System.out.println("Checking registration image resources...");
-
-    String[] paths = {
-        "/images/User_icon.png",
-        "/images/Email_icon.png",
-        "/images/Lock_icon.png",
-        "/images/eye_icon.png"
-    };
-
-    for (String path : paths) {
-        java.net.URL resource = getClass().getResource(path);
-
-        System.out.println(
-            path + " : " +
-            (resource == null ? "NOT FOUND" : "FOUND")
-        );
-    }
-
-    lblUserIcon.setIcon(new javax.swing.ImageIcon(
-        getClass().getResource("/images/User_icon.png")
-    ));
-
-    lblEmailIcon.setIcon(new javax.swing.ImageIcon(
-        getClass().getResource("/images/Email_icon.png")
-    ));
-
-    lblPasswordIcon.setIcon(new javax.swing.ImageIcon(
-        getClass().getResource("/images/Lock_icon.png")
-    ));
-
-    lblConfirmPasswordIcon.setIcon(new javax.swing.ImageIcon(
-        getClass().getResource("/images/Lock_icon.png")
-    ));
-
-    btnShowPassword.setIcon(new javax.swing.ImageIcon(
-        getClass().getResource("/images/eye_icon.png")
-    ));
-
-    btnShowConfirmPassword.setIcon(new javax.swing.ImageIcon(
-        getClass().getResource("/images/eye_icon.png")
-    ));
-
-    System.out.println("Registration icons assigned.");
-}
     /**
      * Creates new form Register
      */
     public Register() {
     initComponents();
-    loadIcons();
-    
-    System.out.println("REGISTER CONSTRUCTOR CALLED");
-System.out.println("REGISTER ICON LOADING COMPLETED");
-
-    RegisterController controller =
-            new RegisterController(this, new UserDAO());
-
-    btnSignUp.addActionListener(e -> controller.register());
-
-    btnCitizen.addActionListener(e -> controller.selectCitizen());
-
-    btnVolunteer.addActionListener(e -> controller.selectVolunteer());
-
-    btnShowPassword.addActionListener(
-            e -> controller.togglePassword());
-
-    btnShowConfirmPassword.addActionListener(
-            e -> controller.toggleConfirmPassword());
+    new controller.RegisterController(this, new dao.UserDAO());
 }
     
 
@@ -135,6 +44,8 @@ System.out.println("REGISTER ICON LOADING COMPLETED");
         jLabel9 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
         btnSignIn = new javax.swing.JButton();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
@@ -300,7 +211,16 @@ System.out.println("REGISTER ICON LOADING COMPLETED");
         btnSignIn.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         jPanel3.add(btnSignIn, new org.netbeans.lib.awtextra.AbsoluteConstraints(840, 620, 60, -1));
 
-        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 70, -1, -1));
+        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 100, -1, -1));
+
+        jPanel2.setBackground(new java.awt.Color(0, 0, 0));
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("ResQDesk - Disaster Relief Resource Management");
+        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
+
+        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1280, 30));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1280, -1));
 
@@ -385,6 +305,7 @@ System.out.println("REGISTER ICON LOADING COMPLETED");
     private javax.swing.JButton btnSignIn;
     private javax.swing.JButton btnSignUp;
     private javax.swing.JToggleButton btnVolunteer;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -394,6 +315,7 @@ System.out.println("REGISTER ICON LOADING COMPLETED");
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JLabel lblConfirmPasswordIcon;
     private javax.swing.JLabel lblEmailIcon;
@@ -405,4 +327,40 @@ System.out.println("REGISTER ICON LOADING COMPLETED");
     private javax.swing.JTextField txtFullName;
     private javax.swing.JPasswordField txtPassword;
     // End of variables declaration//GEN-END:variables
+
+public javax.swing.JTextField getTxtFullName() {
+    return txtFullName;
+}
+
+public javax.swing.JTextField getTxtEmail() {
+    return txtEmail;
+}
+
+public javax.swing.JPasswordField getTxtPassword() {
+    return txtPassword;
+}
+
+public javax.swing.JPasswordField getTxtConfirmPassword() {
+    return txtConfirmPassword;
+}
+
+public javax.swing.JButton getBtnSignUp() {
+    return btnSignUp;
+}
+
+public javax.swing.JToggleButton getBtnCitizen() {
+    return btnCitizen;
+}
+
+public javax.swing.JToggleButton getBtnVolunteer() {
+    return btnVolunteer;
+}
+
+public javax.swing.JButton getBtnShowPassword() {
+    return btnShowPassword;
+}
+
+public javax.swing.JButton getBtnShowConfirmPassword() {
+    return btnShowConfirmPassword;
+}
 }

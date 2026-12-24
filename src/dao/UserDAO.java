@@ -7,6 +7,7 @@ import model.UserData;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+
 import org.mindrot.jbcrypt.BCrypt;
 
 public class UserDAO {
@@ -37,7 +38,6 @@ public class UserDAO {
 
             try (PreparedStatement pst = con.prepareStatement(sql)) {
 
-                // Hash the password before saving
                 String hashedPassword = BCrypt.hashpw(
                         user.getPassword(),
                         BCrypt.gensalt(12)
@@ -66,7 +66,3 @@ public class UserDAO {
         }
     }
 }
-
-
-
-
