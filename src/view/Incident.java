@@ -31,7 +31,7 @@ public class Incident extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jLabel24 = new javax.swing.JLabel();
-        btnsearch = new javax.swing.JButton();
+        textsearch = new javax.swing.JTextField();
         jLabel25 = new javax.swing.JLabel();
         btnfilter = new javax.swing.JButton();
         name = new javax.swing.JLabel();
@@ -41,7 +41,8 @@ public class Incident extends javax.swing.JFrame {
         jLabel23 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblincidents = new javax.swing.JTable();
+        lblIncidentCount = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jLabel16 = new javax.swing.JLabel();
         jLabel17 = new javax.swing.JLabel();
@@ -56,7 +57,7 @@ public class Incident extends javax.swing.JFrame {
         textnumberofpeople = new javax.swing.JTextField();
         jLabel22 = new javax.swing.JLabel();
         comboboxseverity = new javax.swing.JComboBox<>();
-        jButton1 = new javax.swing.JButton();
+        btnsave = new javax.swing.JButton();
         jLabel14 = new javax.swing.JLabel();
         jLabel15 = new javax.swing.JLabel();
         jPanel6 = new javax.swing.JPanel();
@@ -67,7 +68,7 @@ public class Incident extends javax.swing.JFrame {
         btnprofilensettings = new javax.swing.JButton();
         jLabel20 = new javax.swing.JLabel();
         btndashboard = new javax.swing.JButton();
-        jLabel4 = new javax.swing.JLabel();
+        jLabel37 = new javax.swing.JLabel();
         btnincident = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         btnaidrequests = new javax.swing.JButton();
@@ -83,26 +84,31 @@ public class Incident extends javax.swing.JFrame {
         btndonation = new javax.swing.JButton();
         jLabel36 = new javax.swing.JLabel();
         btnreports = new javax.swing.JButton();
-        jLabel37 = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
+        jSeparator2 = new javax.swing.JSeparator();
+        jSeparator3 = new javax.swing.JSeparator();
 
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Gemini_Generated_Image_p3i7q2p3i7q2p3i7.png"))); // NOI18N
         jLabel3.setText("jLabel3");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1280, 800));
-        setPreferredSize(new java.awt.Dimension(1280, 800));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel24.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/akar-icons_search.png"))); // NOI18N
-        jPanel2.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 20, 40, 30));
-        jPanel2.add(btnsearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, 430, 30));
+        jPanel2.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 10, 20, 40));
+
+        textsearch.setText("            Search...");
+        jPanel2.add(textsearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, 330, 40));
 
         jLabel25.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector.png"))); // NOI18N
-        jPanel2.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 20, 30, 30));
-        jPanel2.add(btnfilter, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 20, 120, 30));
+        jPanel2.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 10, 30, 30));
+
+        btnfilter.setText("Filter");
+        jPanel2.add(btnfilter, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 10, 120, 40));
 
         name.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         name.setText("Kiran Adhikari");
@@ -128,22 +134,34 @@ public class Incident extends javax.swing.JFrame {
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblincidents.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "ID", "Incident", "Area ", "People", "Severity"
             }
-        ));
-        jScrollPane1.setViewportView(jTable1);
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
 
-        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 37, 460, 450));
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblincidents.setPreferredSize(new java.awt.Dimension(460, 450));
+        jScrollPane1.setViewportView(tblincidents);
 
-        getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 145, 610, 620));
+        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 40, 590, 465));
+
+        lblIncidentCount.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblIncidentCount.setForeground(new java.awt.Color(0, 102, 0));
+        lblIncidentCount.setText("0 Incidents");
+        lblIncidentCount.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        jPanel3.add(lblIncidentCount, new org.netbeans.lib.awtextra.AbsoluteConstraints(455, 10, 135, 22));
+
+        getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 145, 610, 520));
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -155,26 +173,21 @@ public class Incident extends javax.swing.JFrame {
         jLabel17.setText("Incident Type *");
         jPanel4.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 50, 240, 20));
 
-        comboboxincidenttype.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select type", "Item 2", "Item 3", "Item 4" }));
-        comboboxincidenttype.addActionListener(this::comboboxincidenttypeActionPerformed);
+        comboboxincidenttype.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select type", "Flood", "Landslide", "Fire", "Earthquake" }));
         jPanel4.add(comboboxincidenttype, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 70, 240, 38));
 
         jLabel18.setText("Date *");
         jPanel4.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 240, 20));
-
-        textdate.addActionListener(this::textdateActionPerformed);
         jPanel4.add(textdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 140, 240, 38));
 
         jLabel19.setText("Area / Ward *");
         jPanel4.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 190, 240, 20));
 
-        comboboxareaward.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select ward", "Item 2", "Item 3", "Item 4" }));
+        comboboxareaward.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select ward", "Ward 1", "Ward 2", "Ward 3", "Ward 4", "Ward 5", "Ward 6", "Ward 7" }));
         jPanel4.add(comboboxareaward, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 210, 240, 38));
 
         jLabel13.setText("Affected Families *");
         jPanel4.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 260, 240, 30));
-
-        textnumberoffamilies.addActionListener(this::textnumberoffamiliesActionPerformed);
         jPanel4.add(textnumberoffamilies, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 290, 240, 38));
 
         jLabel21.setText("People Affected");
@@ -184,18 +197,17 @@ public class Incident extends javax.swing.JFrame {
         jLabel22.setText("Severity *");
         jPanel4.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 410, 240, 20));
 
-        comboboxseverity.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select severity", "Item 2", "Item 3", "Item 4" }));
-        comboboxseverity.addActionListener(this::comboboxseverityActionPerformed);
+        comboboxseverity.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select severity", "Low", "Medium", "High", "Critical" }));
         jPanel4.add(comboboxseverity, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 430, 240, 38));
 
-        jButton1.setBackground(new java.awt.Color(0, 102, 0));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Save Incident");
-        jButton1.setOpaque(true);
-        jPanel4.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 480, 240, 44));
+        btnsave.setBackground(new java.awt.Color(0, 102, 0));
+        btnsave.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnsave.setForeground(new java.awt.Color(255, 255, 255));
+        btnsave.setText("Save Incident");
+        btnsave.setOpaque(true);
+        jPanel4.add(btnsave, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 480, 240, 36));
 
-        getContentPane().add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(900, 150, 300, 610));
+        getContentPane().add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(900, 150, 300, 550));
 
         jLabel14.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
         jLabel14.setForeground(new java.awt.Color(0, 102, 0));
@@ -218,7 +230,6 @@ public class Incident extends javax.swing.JFrame {
         btnlogout.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnlogout.setText("Log Out");
         btnlogout.setBorder(null);
-        btnlogout.addActionListener(this::btnlogoutActionPerformed);
         jPanel6.add(btnlogout, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 615, 190, 32));
 
         jLabel29.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/material-symbols_manage-accounts-outline.png"))); // NOI18N
@@ -226,7 +237,6 @@ public class Incident extends javax.swing.JFrame {
 
         btnprofilensettings.setText("Profile & Settings");
         btnprofilensettings.setBorder(null);
-        btnprofilensettings.addActionListener(this::btnprofilensettingsActionPerformed);
         jPanel6.add(btnprofilensettings, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 518, 190, 32));
 
         jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/mdi_view-dashboard-outline.png"))); // NOI18N
@@ -236,12 +246,16 @@ public class Incident extends javax.swing.JFrame {
         btndashboard.setBorder(null);
         jPanel6.add(btndashboard, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 175, 190, 32));
 
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/mdi_alert-outline (1).png"))); // NOI18N
-        jPanel6.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 224, 18, 18));
+        jLabel37.setBackground(new java.awt.Color(0, 102, 0));
+        jLabel37.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/material-symbols-light_shield-person-outline.png"))); // NOI18N
+        jPanel6.add(jLabel37, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 225, 20, 20));
 
+        btnincident.setBackground(new java.awt.Color(0, 102, 0));
+        btnincident.setForeground(new java.awt.Color(255, 255, 255));
         btnincident.setText("Incident");
-        btnincident.setBorder(null);
-        btnincident.addActionListener(this::btnincidentActionPerformed);
+        btnincident.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        btnincident.setBorderPainted(false);
+        btnincident.setFocusPainted(false);
         jPanel6.add(btnincident, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 217, 190, 32));
 
         jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/material-symbols-light_volunteer-activism-outline-rounded.png"))); // NOI18N
@@ -263,7 +277,6 @@ public class Incident extends javax.swing.JFrame {
 
         btnallocations.setText("Allocation");
         btnallocations.setBorder(null);
-        btnallocations.addActionListener(this::btnallocationsActionPerformed);
         jPanel6.add(btnallocations, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 325, 190, 32));
 
         jLabel33.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/andrsrxn_tent.png"))); // NOI18N
@@ -278,7 +291,6 @@ public class Incident extends javax.swing.JFrame {
 
         btnvolunteers.setText("Voluneers");
         btnvolunteers.setBorder(null);
-        btnvolunteers.addActionListener(this::btnvolunteersActionPerformed);
         jPanel6.add(btnvolunteers, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 397, 190, 32));
 
         jLabel35.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/ant-design_gift-outlined.png"))); // NOI18N
@@ -294,51 +306,14 @@ public class Incident extends javax.swing.JFrame {
         btnreports.setText("Reports");
         btnreports.setBorder(null);
         jPanel6.add(btnreports, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 469, 190, 32));
+        jPanel6.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 220, 2));
+        jPanel6.add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 510, 220, 2));
+        jPanel6.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 600, 220, 2));
 
-        jLabel37.setBackground(new java.awt.Color(0, 102, 0));
-        jLabel37.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/material-symbols-light_shield-person-outline.png"))); // NOI18N
-        jPanel6.add(jLabel37, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 208, 20, 20));
-
-        getContentPane().add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 220, 710));
+        getContentPane().add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 220, 780));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void comboboxincidenttypeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboboxincidenttypeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_comboboxincidenttypeActionPerformed
-
-    private void textdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textdateActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_textdateActionPerformed
-
-    private void textnumberoffamiliesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textnumberoffamiliesActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_textnumberoffamiliesActionPerformed
-
-    private void comboboxseverityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboboxseverityActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_comboboxseverityActionPerformed
-
-    private void btnlogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnlogoutActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnlogoutActionPerformed
-
-    private void btnprofilensettingsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnprofilensettingsActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnprofilensettingsActionPerformed
-
-    private void btnincidentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnincidentActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnincidentActionPerformed
-
-    private void btnallocationsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnallocationsActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnallocationsActionPerformed
-
-    private void btnvolunteersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnvolunteersActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnvolunteersActionPerformed
 
     /**
      * @param args the command line arguments
@@ -376,14 +351,13 @@ public class Incident extends javax.swing.JFrame {
     private javax.swing.JButton btnlogout;
     private javax.swing.JButton btnprofilensettings;
     private javax.swing.JButton btnreports;
-    private javax.swing.JButton btnsearch;
+    private javax.swing.JButton btnsave;
     private javax.swing.JButton btnshelters;
     private javax.swing.JButton btnvolunteers;
     private javax.swing.JComboBox<String> comboboxareaward;
     private javax.swing.JComboBox<String> comboboxincidenttype;
     private javax.swing.JComboBox<String> comboboxseverity;
     private javax.swing.JLabel coordinator;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
@@ -409,7 +383,6 @@ public class Incident extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel35;
     private javax.swing.JLabel jLabel36;
     private javax.swing.JLabel jLabel37;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel2;
@@ -417,10 +390,84 @@ public class Incident extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JSeparator jSeparator2;
+    private javax.swing.JSeparator jSeparator3;
+    private javax.swing.JLabel lblIncidentCount;
     private javax.swing.JLabel name;
+    private javax.swing.JTable tblincidents;
     private javax.swing.JTextField textdate;
     private javax.swing.JTextField textnumberoffamilies;
     private javax.swing.JTextField textnumberofpeople;
+    private javax.swing.JTextField textsearch;
     // End of variables declaration//GEN-END:variables
+    public void addSaveListener(java.awt.event.ActionListener listener) {
+        btnsave.addActionListener(listener);
+    }
+
+    public void addTableListener(java.awt.event.MouseListener listener) {
+        tblincidents.addMouseListener(listener);
+    }
+
+    public javax.swing.JComboBox<String> getTypeBox() {
+        return comboboxincidenttype;
+    }
+
+    public javax.swing.JTextField getDateField() {
+        return textdate;
+    }
+
+    public javax.swing.JComboBox<String> getWardBox() {
+        return comboboxareaward;
+    }
+
+    public javax.swing.JTextField getFamiliesField() {
+        return textnumberoffamilies;
+    }
+
+    public javax.swing.JTextField getPeopleField() {
+        return textnumberofpeople;
+    }
+
+    public javax.swing.JComboBox<String> getSeverityBox() {
+        return comboboxseverity;
+    }
+
+    public javax.swing.JButton getSaveButton() {
+        return btnsave;
+    }
+
+    public javax.swing.JTable getIncidentTable() {
+        return tblincidents;
+    }
+ // Search Field Getter
+public javax.swing.JTextField getSearchField() {
+    return textsearch;
+}
+
+// Search Listener
+public void addSearchListener(java.awt.event.ActionListener listener) {
+    textsearch.addActionListener(listener);
+}
+
+// Search Focus Listener
+public void addSearchFocusListener(java.awt.event.FocusListener listener) {
+    textsearch.addFocusListener(listener);
+}
+
+// Filter Listener
+public void addFilterListener(java.awt.event.ActionListener listener) {
+    btnfilter.addActionListener(listener);
+}
+// Search Document Listener
+public void addSearchDocumentListener(
+        javax.swing.event.DocumentListener listener) {
+
+    textsearch.getDocument().addDocumentListener(listener);
+}
+
+// Incident Count Getter
+public javax.swing.JLabel getIncidentCountLabel() {
+    return lblIncidentCount;
+}
 }

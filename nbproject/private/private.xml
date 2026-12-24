@@ -4,6 +4,15 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
             <file>file:/D:/JavaProjects/Group3_ResQDesk/src/view/profile_and_settings.java</file>
+            <file>file:/D:/JavaProjects/Group3_ResQDesk/src/model/Incident.java</file>
+            <file>file:/D:/JavaProjects/Group3_ResQDesk/src/dao/IncidentDao.java</file>
+            <file>file:/D:/JavaProjects/Group3_ResQDesk/src/database/MySqlConnection.java</file>
+            <file>file:/D:/JavaProjects/Group3_ResQDesk/src/dao/IncidentDaoImpl.java</file>
+            <file>file:/D:/JavaProjects/Group3_ResQDesk/src/view/Incident.java</file>
+            <file>file:/D:/JavaProjects/Group3_ResQDesk/src/view/Role_Based_Access_control.java</file>
+            <file>file:/D:/JavaProjects/Group3_ResQDesk/src/controller/IncidentController.java</file>
+            <file>file:/D:/JavaProjects/Group3_ResQDesk/src/group_test_main/MainMethod.java</file>
+            <file>file:/D:/JavaProjects/Group3_ResQDesk/src/group_test_main/IncidentTest.java</file>
         </group>
     </open-files>
 </project-private>

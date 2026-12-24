@@ -3,15 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-import dao.UserDAO;
-import java.awt.Image;
-import java.io.File;
-import java.util.Arrays;
-import javax.swing.ImageIcon;
-import javax.swing.JFileChooser;
-import javax.swing.JOptionPane;
-import javax.swing.filechooser.FileNameExtensionFilter;
-import model.User;
 
 /**
  *
@@ -19,297 +10,12 @@ import model.User;
  */
 public class profile_and_settings extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(profile_and_settings.class.getName());
-private final UserDAO userDAO = new UserDAO();
-    private User currentUser;
-    private boolean syncingPreferences = false;
-    /**
-     * Creates new form profile_and_settings
-     */
-    public profile_and_settings() {
-        this(1);
+private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(profile_and_settings.class.getName());
+
+public profile_and_settings() {
+ initComponents();
     }
-    
-public profile_and_settings(int userId) {
-        initComponents();
-        setLocationRelativeTo(null);
-        initCustomActions();
-        loadUserProfile(userId);
-    }
-private void initCustomActions() {
-    btnupdatedetails.addActionListener(evt -> handleUpdateDetails());
-        btnupdatepassword.addActionListener(evt -> handleUpdatePassword());
-        btndelete.addActionListener(evt -> handleDeleteAccount());
-        jButton3.addActionListener(evt -> handleChangePhoto());
-btnlogout.addActionListener(evt -> handleLogout());
-        btnonoff.addActionListener(evt -> handlePreferencesChanged());
-        btnonoff1.addActionListener(evt -> handlePreferencesChanged());
-        btnonoff2.addActionListener(evt -> handlePreferencesChanged());
-    }
-
-    private void loadUserProfile(int userId) {
-        User user = userDAO.getUserById(userId);
-        if (user == null) {
-            JOptionPane.showMessageDialog(this,
-                    "No user record found for ID " + userId + ". Check resqdesk_db.users.",
-                    "Profile Not Found",
-                    JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-
-        this.currentUser = user;
-
-        btnfirstname.setText(user.getFirstName());
-        btnlastname.setText(user.getLastName());
-        btnemailaddress.setText(user.getEmail());
-        btnlocation.setText(user.getLocation() == null ? "" : user.getLocation());
-
-        String fullName = user.getFullName();
-        String roleText = formatRoleLabel(user);
-        String initials = computeInitials(fullName);
-
-        jTextField2.setText(fullName);
-        jLabel31.setText(initials);
-        jButton10.setText(roleText);
-
-        jLabel25.setText(fullName);
-        jLabel26.setText(roleText);
-        jLabel29.setText(initials);
-
-        btnnewpassword.setText("");
-        btnconfirmpassword.setText("");
-
-        syncingPreferences = true;
-        try {
-            btnonoff.setSelected(user.isNotificationsEnabled());
-            btnonoff1.setSelected(user.isEmailAlerts());
-            btnonoff2.setSelected(user.isSmsAlerts());
-            updateToggleLabels();
-        } finally {
-            syncingPreferences = false;
-        }
-
-        applyProfilePhoto(user.getProfilePhoto());
-    }
-
-    private void updateToggleLabels() {
-        btnonoff.setText(btnonoff.isSelected() ? "ON" : "OFF");
-        btnonoff1.setText(btnonoff1.isSelected() ? "ON" : "OFF");
-        btnonoff2.setText(btnonoff2.isSelected() ? "ON" : "OFF");
-    }
-
-    private String formatRoleLabel(User user) {
-        if (user == null || user.getRole() == null) {
-            return "User";
-        }
-        String raw = user.getRole().name().toLowerCase().replace('_', ' ');
-        String[] words = raw.split("\\s+");
-        StringBuilder sb = new StringBuilder();
-        for (String w : words) {
-            if (!w.isEmpty()) {
-                if (sb.length() > 0) sb.append(' ');
-                sb.append(Character.toUpperCase(w.charAt(0))).append(w.substring(1));
-            }
-        }
-        return sb.toString();
-    }
-
-    private String computeInitials(String fullName) {
-        if (fullName == null || fullName.trim().isEmpty()) {
-            return "U";
-        }
-        String[] parts = fullName.trim().split("\\s+");
-        if (parts.length == 1) {
-            return parts[0].substring(0, 1).toUpperCase();
-        }
-        return (parts[0].substring(0, 1) + parts[parts.length - 1].substring(0, 1)).toUpperCase();
-    }
-
-    private void applyProfilePhoto(String photoPath) {
-        if (photoPath == null || photoPath.trim().isEmpty()) {
-            jLabel31.setVisible(true);
-            return;
-        }
-        File file = new File(photoPath.trim());
-        if (!file.exists() || !file.isFile()) {
-            jLabel31.setVisible(true);
-            return;
-        }
-
-        ImageIcon rawIcon = new ImageIcon(file.getAbsolutePath());
-        if (rawIcon.getIconWidth() > 0) {
-            Image scaled = rawIcon.getImage().getScaledInstance(78, 78, Image.SCALE_SMOOTH);
-            jLabel28.setIcon(new ImageIcon(scaled));
-            jLabel31.setVisible(false);
-
-            Image smallScaled = rawIcon.getImage().getScaledInstance(34, 34, Image.SCALE_SMOOTH);
-            jLabel27.setIcon(new ImageIcon(smallScaled));
-            jLabel29.setVisible(false);
-        }
-    }
-
-    private void handleChangePhoto() {
-        if (currentUser == null) return;
-
-        JFileChooser chooser = new JFileChooser();
-        chooser.setDialogTitle("Select Profile Photo");
-        chooser.setFileFilter(new FileNameExtensionFilter(
-                "Image Files (JPG, JPEG, PNG)", "jpg", "jpeg", "png"));
-
-        int result = chooser.showOpenDialog(this);
-        if (result == JFileChooser.APPROVE_OPTION) {
-            File selected = chooser.getSelectedFile();
-            try {
-                boolean updated = userDAO.updateProfilePhoto(currentUser.getId(), selected.getAbsolutePath());
-                if (updated) {
-                    currentUser.setProfilePhoto(selected.getAbsolutePath());
-                    applyProfilePhoto(selected.getAbsolutePath());
-                    JOptionPane.showMessageDialog(this,
-                            "Profile photo updated.",
-                            "Success",
-                            JOptionPane.INFORMATION_MESSAGE);
-                }
-            } catch (RuntimeException ex) {
-                JOptionPane.showMessageDialog(this,
-                        ex.getMessage(),
-                        "Photo Update Failed",
-                        JOptionPane.ERROR_MESSAGE);
-            }
-        }
-    }
-private void handleUpdateDetails() {
-        if (currentUser == null) return;
-
-        String firstName = btnfirstname.getText().trim();
-        String lastName = btnlastname.getText().trim();
-        String fullName = (firstName + " " + lastName).trim();
-        String email = btnemailaddress.getText().trim();
-        String location = btnlocation.getText().trim();
-
-        try {
-            boolean updated = userDAO.updateProfileDetails(currentUser.getId(), fullName, email, location);
-            if (updated) {
-                currentUser.setFullName(fullName);
-                currentUser.setEmail(email);
-                currentUser.setLocation(location.isEmpty() ? null : location);
-
-                String updatedFullName = currentUser.getFullName();
-                String updatedInitials = computeInitials(updatedFullName);
-
-                jTextField2.setText(updatedFullName);
-                jLabel25.setText(updatedFullName);
-                jLabel31.setText(updatedInitials);
-                jLabel29.setText(updatedInitials);
-
-                JOptionPane.showMessageDialog(this,
-                        "Profile details updated successfully.",
-                        "Success",
-                        JOptionPane.INFORMATION_MESSAGE);
-            }
-        } catch (RuntimeException ex) {
-            JOptionPane.showMessageDialog(this,
-                    ex.getMessage(),
-                    "Update Failed",
-                    JOptionPane.ERROR_MESSAGE);
-        }
-    }
-    private void handleUpdatePassword() {
-        if (currentUser == null) return;
-
-        char[] newPass = btnnewpassword.getPassword();
-        char[] confirmPass = btnconfirmpassword.getPassword();
-
-        try {
-            if (newPass.length < 8) {
-                JOptionPane.showMessageDialog(this,
-                        "New password must be at least 8 characters long.",
-                        "Validation Error",
-                        JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-            if (!Arrays.equals(newPass, confirmPass)) {
-                JOptionPane.showMessageDialog(this,
-                        "New password and confirm password do not match.",
-                        "Validation Error",
-                        JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-
-            boolean updated = userDAO.updatePasswordById(currentUser.getId(), newPass);
-            if (updated) {
-                btnnewpassword.setText("");
-                btnconfirmpassword.setText("");
-                JOptionPane.showMessageDialog(this,
-                        "Password updated successfully.",
-                        "Success",
-                        JOptionPane.INFORMATION_MESSAGE);
-            }
-     } catch (RuntimeException ex) {
-            JOptionPane.showMessageDialog(this,
-                    ex.getMessage(),
-                    "Password Update Failed",
-                    JOptionPane.ERROR_MESSAGE);
-        } finally {
-            Arrays.fill(newPass, '\0');
-            Arrays.fill(confirmPass, '\0');
-        }
-    }
-
-    private void handlePreferencesChanged() {
-        updateToggleLabels();
-        if (syncingPreferences || currentUser == null) return;
-
-        boolean notifications = btnonoff.isSelected();
-        boolean emailAlerts = btnonoff1.isSelected();
-        boolean smsAlerts = btnonoff2.isSelected();
-
-        try {
-            userDAO.updatePreferences(currentUser.getId(), notifications, emailAlerts, smsAlerts);
-            currentUser.setNotificationsEnabled(notifications);
-            currentUser.setEmailAlerts(emailAlerts);
-            currentUser.setSmsAlerts(smsAlerts);
-        } catch (RuntimeException ex) {
-            JOptionPane.showMessageDialog(this,
-                    ex.getMessage(),
-                    "Preferences Error",
-                    JOptionPane.ERROR_MESSAGE);
-        }
-    }
-
-    private void handleDeleteAccount() {
-        if (currentUser == null) return;
-
-        int choice = JOptionPane.showConfirmDialog(this,
-                "Are you sure you want to permanently delete this account?",
-                "Confirm Delete Account",
-                JOptionPane.YES_NO_OPTION,
-                JOptionPane.WARNING_MESSAGE);
-        if (choice != JOptionPane.YES_OPTION) return;
-
-        try {
-            if (userDAO.deleteUserById(currentUser.getId())) {
-                currentUser = null;
-                JOptionPane.showMessageDialog(this,
-                        "Account deleted successfully.",
-                        "Account Deleted",
-                        JOptionPane.INFORMATION_MESSAGE);
-                this.dispose();
-                new SignIn().setVisible(true);
-            }
-        } catch (RuntimeException ex) {
-            JOptionPane.showMessageDialog(this,
-                    ex.getMessage(),
-                    "Delete Failed",
-                    JOptionPane.ERROR_MESSAGE);
-        }
-    }
-    private void handleLogout() {
-        currentUser = null;
-        this.dispose();
-        LandingPage landingPage = new LandingPage();
-        landingPage.setLocationRelativeTo(null);
-        landingPage.setVisible(true);
-    }
+ 
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -396,10 +102,12 @@ private void handleUpdateDetails() {
         jLabel20 = new javax.swing.JLabel();
         btnreports = new javax.swing.JButton();
         jLabel35 = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
+        jSeparator2 = new javax.swing.JSeparator();
+        jSeparator3 = new javax.swing.JSeparator();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(204, 204, 204));
-        setPreferredSize(new java.awt.Dimension(1200, 800));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
@@ -459,7 +167,6 @@ private void handleUpdateDetails() {
         btnupdatedetails.setFont(new java.awt.Font("Segoe UI Black", 1, 12)); // NOI18N
         btnupdatedetails.setForeground(new java.awt.Color(255, 255, 255));
         btnupdatedetails.setText("Update Details");
-        btnupdatedetails.addActionListener(this::btnupdatedetailsActionPerformed);
         jPanel1.add(btnupdatedetails, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 410, 462, 42));
 
         jLabel30.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/ep_delete.png"))); // NOI18N
@@ -474,7 +181,6 @@ private void handleUpdateDetails() {
         jTextField2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jTextField2.setText("Kiran Adhikari");
         jTextField2.setBorder(null);
-        jTextField2.addActionListener(this::jTextField2ActionPerformed);
         jPanel1.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 70, -1, -1));
 
         jLabel31.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
@@ -529,25 +235,21 @@ private void handleUpdateDetails() {
         jTextField26.setFont(new java.awt.Font("Segoe UI Black", 1, 12)); // NOI18N
         jTextField26.setText("Enable Notifications");
         jTextField26.setBorder(null);
-        jTextField26.addActionListener(this::jTextField26ActionPerformed);
         jPanel3.add(jTextField26, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 74, 240, 22));
 
         jTextField27.setFont(new java.awt.Font("Segoe UI Black", 1, 12)); // NOI18N
         jTextField27.setText("Email Alerts");
         jTextField27.setBorder(null);
-        jTextField27.addActionListener(this::jTextField27ActionPerformed);
         jPanel3.add(jTextField27, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 172, 240, 22));
 
         jTextField28.setFont(new java.awt.Font("Segoe UI Black", 1, 12)); // NOI18N
         jTextField28.setText("SMS Alerts");
         jTextField28.setBorder(null);
-        jTextField28.addActionListener(this::jTextField28ActionPerformed);
         jPanel3.add(jTextField28, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 270, 240, 22));
 
         jTextField29.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         jTextField29.setText("Turn app notifications app and alert on or off");
         jTextField29.setBorder(null);
-        jTextField29.addActionListener(this::jTextField29ActionPerformed);
         jPanel3.add(jTextField29, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 98, 310, 18));
 
         jTextField30.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
@@ -579,7 +281,6 @@ private void handleUpdateDetails() {
         jPanel5.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 20, 20, 20));
 
         btnsearch.setText("        Search");
-        btnsearch.addActionListener(this::btnsearchActionPerformed);
         jPanel5.add(btnsearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 15, 340, 35));
 
         jLabel24.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector.png"))); // NOI18N
@@ -633,15 +334,15 @@ private void handleUpdateDetails() {
         btnlogout.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnlogout.setText("Log Out");
         btnlogout.setBorder(null);
-        btnlogout.addActionListener(this::btnlogoutActionPerformed);
         jPanel6.add(btnlogout, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 615, 190, 32));
 
-        jLabel22.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/material-symbols_manage-accounts-outline.png"))); // NOI18N
-        jPanel6.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 525, 18, 18));
+        jLabel22.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/material-symbols-light_shield-person-outline.png"))); // NOI18N
+        jPanel6.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 525, 20, 18));
 
+        btnprofilensettings.setBackground(new java.awt.Color(0, 102, 0));
+        btnprofilensettings.setForeground(new java.awt.Color(255, 255, 255));
         btnprofilensettings.setText("Profile & Settings");
         btnprofilensettings.setBorder(null);
-        btnprofilensettings.addActionListener(this::btnprofilensettingsActionPerformed);
         jPanel6.add(btnprofilensettings, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 518, 190, 32));
 
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/mdi_view-dashboard-outline.png"))); // NOI18N
@@ -656,7 +357,6 @@ private void handleUpdateDetails() {
 
         btnincident.setText("Incident");
         btnincident.setBorder(null);
-        btnincident.addActionListener(this::btnincidentActionPerformed);
         jPanel6.add(btnincident, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 217, 190, 32));
 
         jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/material-symbols-light_volunteer-activism-outline-rounded.png"))); // NOI18N
@@ -678,7 +378,6 @@ private void handleUpdateDetails() {
 
         btnallocations.setText("Allocation");
         btnallocations.setBorder(null);
-        btnallocations.addActionListener(this::btnallocationsActionPerformed);
         jPanel6.add(btnallocations, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 325, 190, 32));
 
         jLabel17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/andrsrxn_tent.png"))); // NOI18N
@@ -693,7 +392,6 @@ private void handleUpdateDetails() {
 
         btnvolunteers.setText("Voluneers");
         btnvolunteers.setBorder(null);
-        btnvolunteers.addActionListener(this::btnvolunteersActionPerformed);
         jPanel6.add(btnvolunteers, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 397, 190, 32));
 
         jLabel19.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/ant-design_gift-outlined.png"))); // NOI18N
@@ -713,59 +411,14 @@ private void handleUpdateDetails() {
         jLabel35.setBackground(new java.awt.Color(0, 102, 0));
         jLabel35.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/material-symbols-light_shield-person-outline.png"))); // NOI18N
         jPanel6.add(jLabel35, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 208, 20, 20));
+        jPanel6.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 150, 220, 2));
+        jPanel6.add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 510, 220, 2));
+        jPanel6.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 610, 220, 2));
 
         getContentPane().add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 220, 710));
 
         setBounds(0, 0, 1296, 722);
     }// </editor-fold>//GEN-END:initComponents
-
-    private void jTextField26ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField26ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField26ActionPerformed
-
-    private void jTextField27ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField27ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField27ActionPerformed
-
-    private void jTextField28ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField28ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField28ActionPerformed
-
-    private void jTextField29ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField29ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField29ActionPerformed
-
-    private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField2ActionPerformed
-
-    private void btnsearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsearchActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnsearchActionPerformed
-
-    private void btnupdatedetailsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnupdatedetailsActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnupdatedetailsActionPerformed
-
-    private void btnlogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnlogoutActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnlogoutActionPerformed
-
-    private void btnprofilensettingsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnprofilensettingsActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnprofilensettingsActionPerformed
-
-    private void btnincidentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnincidentActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnincidentActionPerformed
-
-    private void btnallocationsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnallocationsActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnallocationsActionPerformed
-
-    private void btnvolunteersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnvolunteersActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnvolunteersActionPerformed
 
     /**
      * @param args the command line arguments
@@ -861,6 +514,9 @@ private void handleUpdateDetails() {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JSeparator jSeparator2;
+    private javax.swing.JSeparator jSeparator3;
     private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField25;
     private javax.swing.JTextField jTextField26;
@@ -871,4 +527,5 @@ private void handleUpdateDetails() {
     private javax.swing.JTextField jTextField31;
     private javax.swing.JTextField jTextField42;
     // End of variables declaration//GEN-END:variables
+
 }
