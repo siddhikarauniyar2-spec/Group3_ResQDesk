@@ -55,29 +55,7 @@ public class DonationController {
         view.getAllocatedToBox().setEditable(false);
         clearForm();
         view.setVisible(true);
-        String password = System.getenv("DB_PASSWORD");
-        String user = System.getenv().getOrDefault("DB_USER", "root");
-        if (password == null) {
-            JTextField username = new JTextField(user);
-            JPasswordField passwordField = new JPasswordField();
-            JPanel panel = new JPanel(new java.awt.GridLayout(0, 1, 4, 4));
-            panel.add(new JLabel("MySQL username"));
-            panel.add(username);
-            panel.add(new JLabel("MySQL password (not saved)"));
-            panel.add(passwordField);
-            int choice = JOptionPane.showConfirmDialog(view, panel,
-                    "Connect to resqdesk_db", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-            if (choice != JOptionPane.OK_OPTION) {
-                close();
-                return;
-            }
-            user = username.getText().trim();
-            char[] entered = passwordField.getPassword();
-            password = new String(entered);
-            Arrays.fill(entered, '\0');
-            passwordField.setText("");
-        }
-        dao = new DonationDaoImpl(new MySqlConnection(user, password));
+        dao = new DonationDaoImpl(new MySqlConnection());
         refresh();
     }
 
