@@ -16,13 +16,19 @@ public class ForgotPassword extends javax.swing.JFrame {
     public ForgotPassword() {
     initComponents();
     setLocationRelativeTo(null);
-    pnlMessage.setVisible(false);   // hidden until Send is clicked
+    pnlMessage.setVisible(false);
 
-    // make Back to Sign In look like plain text (as in the design)
+    // make Back to Sign In look like plain text
     btnBackToSignIn.setBorderPainted(false);
     btnBackToSignIn.setContentAreaFilled(false);
     btnBackToSignIn.setFocusPainted(false);
     btnBackToSignIn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+    // Connect controller
+    new controller.ForgotPasswordController(
+            this,
+            new dao.PasswordResetDAO()
+    );
 }
     
         // ----- Getter used by controller -----
@@ -90,6 +96,8 @@ public class ForgotPassword extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         btnBackToSignIn = new javax.swing.JButton();
+        jPanel3 = new javax.swing.JPanel();
+        jLabel4 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setSize(new java.awt.Dimension(1280, 800));
@@ -142,17 +150,18 @@ public class ForgotPassword extends javax.swing.JFrame {
         jLabel13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/check_icon.png"))); // NOI18N
         pnlMessage.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(17, 22, -1, -1));
 
-        jPanel2.add(pnlMessage, new org.netbeans.lib.awtextra.AbsoluteConstraints(605, 504, 300, -1));
+        jPanel2.add(pnlMessage, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 490, 350, 70));
 
         jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Email_icon.png"))); // NOI18N
-        jPanel2.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 370, -1, -1));
+        jPanel2.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(615, 372, 20, 20));
 
+        txtEmail.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 214, 210), 1, true), javax.swing.BorderFactory.createEmptyBorder(1, 34, 1, 8)));
         txtEmail.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtEmailActionPerformed(evt);
             }
         });
-        jPanel2.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(605, 360, 360, 30));
+        jPanel2.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(605, 360, 360, 40));
 
         jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/green_lock_icon.png"))); // NOI18N
         jLabel8.setPreferredSize(new java.awt.Dimension(24, 24));
@@ -168,7 +177,16 @@ public class ForgotPassword extends javax.swing.JFrame {
         btnBackToSignIn.setBorder(null);
         jPanel2.add(btnBackToSignIn, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 580, -1, -1));
 
-        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 80, -1, -1));
+        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 120, -1, -1));
+
+        jPanel3.setBackground(new java.awt.Color(0, 0, 0));
+        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel4.setText("ResQDesk - Disaster Relief Resource Management");
+        jPanel3.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
+
+        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1280, 30));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1280, 840));
 
@@ -226,10 +244,12 @@ public class ForgotPassword extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
     private javax.swing.JLabel lblMessageBody;
     private javax.swing.JLabel lblMessageTitle;
     private javax.swing.JPanel pnlMessage;

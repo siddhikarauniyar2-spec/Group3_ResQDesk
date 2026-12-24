@@ -12,10 +12,15 @@ import javax.mail.internet.MimeMessage;
 
 public class EmailSender {
 
-    private static final String FROM = "yourproject@gmail.com";
-    private static final String APP_PASSWORD = "your_16_letter_app_password";
+    private static final String FROM = System.getenv("RESQDESK_EMAIL");
+    private static final String APP_PASSWORD = System.getenv("RESQDESK_APP_PASSWORD");
 
     public static void sendResetEmail(String to, String token) throws MessagingException {
+        if (FROM == null || APP_PASSWORD == null) {
+    throw new IllegalStateException(
+        "Email credentials are missing. Check Windows environment variables."
+    );
+}
         Properties props = new Properties();
         props.put("mail.smtp.auth", "true");
         props.put("mail.smtp.starttls.enable", "true");
