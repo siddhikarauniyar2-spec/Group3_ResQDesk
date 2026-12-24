@@ -1,13 +1,24 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package group_test_main;
 
-/**
- *
- * @author siddh
- */
+import controller.DonationController;
+import view.Donation;
+import javax.swing.UIManager;
+
+/** Application entry point; starts the current feature through its controller. */
 public class MainMethod {
-    
+    public static void main(String[] args) {
+        java.awt.EventQueue.invokeLater(() -> {
+            try {
+                for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+                    if ("Nimbus".equals(info.getName())) {
+                        UIManager.setLookAndFeel(info.getClassName());
+                        break;
+                    }
+                }
+            } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ignored) {
+                // Swing's default look and feel remains available.
+            }
+            new DonationController(new Donation()).open();
+        });
+    }
 }
