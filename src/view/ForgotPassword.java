@@ -27,7 +27,7 @@ public class ForgotPassword extends javax.swing.JFrame {
     // Connect controller
     new controller.ForgotPasswordController(
             this,
-            new dao.PasswordResetDAO()
+            new dao.ForgotPasswordDAO()
     );
 }
     
@@ -83,7 +83,6 @@ public class ForgotPassword extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         email = new javax.swing.JLabel();
         btnSendLink = new javax.swing.JButton();
@@ -96,6 +95,7 @@ public class ForgotPassword extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         btnBackToSignIn = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
 
@@ -114,11 +114,6 @@ public class ForgotPassword extends javax.swing.JFrame {
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Illustration.png"))); // NOI18N
         jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 6, 498, 642));
 
-        jLabel2.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(24, 94, 60));
-        jLabel2.setText("Forgot Password");
-        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(597, 182, -1, -1));
-
         jLabel3.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(100, 112, 105));
         jLabel3.setText("Enter your registered email and we will send you a verification link");
@@ -131,7 +126,7 @@ public class ForgotPassword extends javax.swing.JFrame {
         btnSendLink.setBackground(new java.awt.Color(24, 94, 60));
         btnSendLink.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         btnSendLink.setForeground(new java.awt.Color(255, 255, 255));
-        btnSendLink.setText("Send Verification Link");
+        btnSendLink.setText("Send Verification Code");
         jPanel2.add(btnSendLink, new org.netbeans.lib.awtextra.AbsoluteConstraints(605, 420, 360, 50));
 
         pnlMessage.setBackground(new java.awt.Color(232, 244, 222));
@@ -140,11 +135,11 @@ public class ForgotPassword extends javax.swing.JFrame {
         lblMessageTitle.setBackground(new java.awt.Color(232, 244, 222));
         lblMessageTitle.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lblMessageTitle.setForeground(new java.awt.Color(24, 94, 60));
-        lblMessageTitle.setText("Link sent. Check your email");
+        lblMessageTitle.setText("Verification Code sent. Check your email");
         pnlMessage.add(lblMessageTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(41, 14, -1, -1));
 
         lblMessageBody.setForeground(new java.awt.Color(100, 112, 105));
-        lblMessageBody.setText("Open the link to set a new password.");
+        lblMessageBody.setText("Enter the code to reset your password.");
         pnlMessage.add(lblMessageBody, new org.netbeans.lib.awtextra.AbsoluteConstraints(41, 34, -1, -1));
 
         jLabel13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/check_icon.png"))); // NOI18N
@@ -175,7 +170,12 @@ public class ForgotPassword extends javax.swing.JFrame {
         btnBackToSignIn.setForeground(new java.awt.Color(24, 94, 60));
         btnBackToSignIn.setText("Back to Sign In");
         btnBackToSignIn.setBorder(null);
-        jPanel2.add(btnBackToSignIn, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 580, -1, -1));
+        jPanel2.add(btnBackToSignIn, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 580, 110, 20));
+
+        jLabel5.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(24, 94, 60));
+        jLabel5.setText("Forgot Password");
+        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(597, 182, -1, -1));
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 120, -1, -1));
 
@@ -242,9 +242,9 @@ public class ForgotPassword extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;

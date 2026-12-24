@@ -2,7 +2,7 @@ package model;
 
 import java.time.LocalDateTime;
 
-public class PasswordResetData {
+public class ForgotPasswordData {
 
     private int id;
     private String email;
@@ -10,10 +10,10 @@ public class PasswordResetData {
     private LocalDateTime expiry;
     private boolean used;
 
-    public PasswordResetData() {
+    public ForgotPasswordData() {
     }
 
-    public PasswordResetData(String email, String token, LocalDateTime expiry) {
+    public ForgotPasswordData(String email, String token, LocalDateTime expiry) {
         this.email = email;
         this.token = token;
         this.expiry = expiry;

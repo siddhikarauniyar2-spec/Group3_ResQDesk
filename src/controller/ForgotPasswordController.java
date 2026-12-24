@@ -1,19 +1,19 @@
 package controller;
 
-import dao.PasswordResetDAO;
+import dao.ForgotPasswordDAO;
 import database.EmailSender;
 import java.time.LocalDateTime;
 import java.util.UUID;
 import javax.swing.SwingWorker;
-import model.PasswordResetData;
+import model.ForgotPasswordData;
 import view.ForgotPassword;
 
 public class ForgotPasswordController {
 
     private final ForgotPassword view;
-    private final PasswordResetDAO dao;
+    private final ForgotPasswordDAO dao;
 
-    public ForgotPasswordController(ForgotPassword view, PasswordResetDAO dao) {
+    public ForgotPasswordController(ForgotPassword view, ForgotPasswordDAO dao) {
         this.view = view;
         this.dao = dao;
 
@@ -45,7 +45,7 @@ public class ForgotPasswordController {
                 }
 
                 String token = UUID.randomUUID().toString();
-                PasswordResetData data = new PasswordResetData(
+                ForgotPasswordData data = new ForgotPasswordData(
                         email, token, LocalDateTime.now().plusMinutes(15));
 
                 if (!dao.saveToken(data)) {

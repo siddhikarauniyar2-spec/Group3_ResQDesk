@@ -6,9 +6,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Timestamp;
-import model.PasswordResetData;
+import model.ForgotPasswordData;
 
-public class PasswordResetDAO {
+public class ForgotPasswordDAO {
 
     private final DatabaseConnection db = new MySqlConnection();
 
@@ -30,7 +30,7 @@ public class PasswordResetDAO {
     }
 
     // Saves the reset token for the email
-    public boolean saveToken(PasswordResetData data) {
+    public boolean saveToken(ForgotPasswordData data) {
         String sql = "INSERT INTO password_resets (email, token, expiry, used) VALUES (?, ?, ?, ?)";
         try (Connection conn = db.openConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
