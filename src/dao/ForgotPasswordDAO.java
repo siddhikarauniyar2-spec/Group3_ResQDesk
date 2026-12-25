@@ -30,20 +30,54 @@ public class ForgotPasswordDAO {
     }
 
     // Saves the reset token for the email
-    public boolean saveToken(ForgotPasswordData data) {
-        String sql = "INSERT INTO password_resets (email, token, expiry, used) VALUES (?, ?, ?, ?)";
-        try (Connection conn = db.openConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+    // Saves a new reset token and invalidates previous unused tokens
+public boolean saveToken(ForgotPasswordData data) {
 
-            ps.setString(1, data.getEmail());
-            ps.setString(2, data.getToken());
-            ps.setTimestamp(3, Timestamp.valueOf(data.getExpiry()));
-            ps.setBoolean(4, data.isUsed());
-            return ps.executeUpdate() > 0;
+    String invalidateSql =
+            "UPDATE password_resets SET used = 1 "
+            + "WHERE email = ? AND used = 0";
+
+    String insertSql =
+            "INSERT INTO password_resets "
+            + "(email, token, expiry, used) VALUES (?, ?, ?, ?)";
+
+    try (Connection conn = db.openConnection()) {
+
+        conn.setAutoCommit(false);
+
+        try {
+            // Invalidate previous unused codes
+            try (PreparedStatement ps =
+                    conn.prepareStatement(invalidateSql)) {
+
+                ps.setString(1, data.getEmail());
+                ps.executeUpdate();
+            }
+
+            // Save the new code
+            try (PreparedStatement ps =
+                    conn.prepareStatement(insertSql)) {
+
+                ps.setString(1, data.getEmail());
+                ps.setString(2, data.getToken());
+                ps.setTimestamp(3,
+                        Timestamp.valueOf(data.getExpiry()));
+                ps.setBoolean(4, data.isUsed());
+
+                ps.executeUpdate();
+            }
+
+            conn.commit();
+            return true;
 
         } catch (Exception e) {
-            e.printStackTrace();
-            return false;
+            conn.rollback();
+            throw e;
         }
+
+    } catch (Exception e) {
+        e.printStackTrace();
+        return false;
     }
+}
 }
