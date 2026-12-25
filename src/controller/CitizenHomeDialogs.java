@@ -14,7 +14,6 @@ import model.*;
 final class CitizenHomeDialogs {
     private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("dd MMM yyyy, HH:mm");
     static final String[] TYPES = {"Food Aid", "Water", "Shelter", "Medical Aid", "Clothing", "Other"};
-    record ProfileInput(String fullName, String contactNumber, String email, Integer wardNo) {}
     record Filters(String status, String urgency, String type) {
         static Filters all() { return new Filters("All", "All", "All"); }
     }
@@ -29,33 +28,6 @@ final class CitizenHomeDialogs {
     private void row(JPanel panel, String label, Component field) {
         panel.add(new JLabel(label)); panel.add(field);
     }
-    ProfileInput profile(Citizen citizen) {
-        JTextField name = new JTextField(citizen.fullName(), 25);
-        JTextField phone = new JTextField(citizen.contactNumber() == null ? "" : citizen.contactNumber(), 25);
-        JTextField email = new JTextField(citizen.email() == null ? "" : citizen.email(), 25);
-        JComboBox<String> ward = new JComboBox<>();
-        ward.addItem("Not set");
-        for (int n = 1; n <= 13; n++) ward.addItem("Ward " + n);
-        ward.setSelectedIndex(citizen.wardNo() == null ? 0 : citizen.wardNo());
-        JPanel fields = form();
-        row(fields, "Full name", name); row(fields, "Mobile (optional)", phone);
-        row(fields, "Email (optional)", email); row(fields, "Ward", ward);
-        while (JOptionPane.showConfirmDialog(parent, fields, "Profile & Settings",
-                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) == JOptionPane.OK_OPTION) {
-            String n = name.getText().trim(), p = phone.getText().trim(), e = email.getText().trim();
-            if (n.isBlank() || n.length() > 150) { error("Enter a valid name (1 to 150 characters)."); continue; }
-            if (!p.isBlank() && !p.matches("(97|98)[0-9]{8}")) {
-                error("Mobile number must be 10 digits and begin with 97 or 98."); continue;
-            }
-            if (!e.isBlank() && (e.length() > 150 || !e.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+"))) {
-                error("Enter a valid email address."); continue;
-            }
-            return new ProfileInput(n, p.isBlank() ? null : p, e.isBlank() ? null : e,
-                    ward.getSelectedIndex() == 0 ? null : ward.getSelectedIndex());
-        }
-        return null;
-    }
-
     Filters filters(Filters current) {
         JComboBox<String> status = new JComboBox<>(new String[]{"All", "PENDING", "APPROVED", "IN_PROGRESS", "COMPLETED"});
         JComboBox<String> urgency = new JComboBox<>(new String[]{"All", "NORMAL", "URGENT"});

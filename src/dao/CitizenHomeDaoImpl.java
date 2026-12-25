@@ -186,19 +186,4 @@ public class CitizenHomeDaoImpl implements CitizenHomeDao {
         }
         return contacts;
     }
-
-    @Override
-    public void updateProfile(int citizenId, String fullName, String contactNumber,
-                              String email, Integer wardNo) throws SQLException {
-        String sql = "UPDATE citizens SET full_name = ?, contact_number = ?, email = ?, ward_no = ? "
-                + "WHERE citizen_id = ?";
-        try (Connection con = open(); PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, fullName);
-            ps.setString(2, contactNumber);
-            ps.setString(3, email);
-            if (wardNo == null) ps.setNull(4, Types.TINYINT); else ps.setInt(4, wardNo);
-            ps.setInt(5, citizenId);
-            if (ps.executeUpdate() != 1) throw new SQLException("Citizen profile was not found.");
-        }
-    }
 }

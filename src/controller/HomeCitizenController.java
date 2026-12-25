@@ -435,15 +435,8 @@ public class HomeCitizenController {
     }
 
     private void editProfile() {
-        if (!ready()) return;
-        CitizenHomeDialogs.ProfileInput input = dialogs.profile(citizen);
-        if (input == null) return;
-        work(() -> {
-            dao.updateProfile(citizen.citizenId(), input.fullName(), input.contactNumber(), input.email(), input.wardNo());
-            return null;
-        }, ignored -> { dialogs.info("Profile updated."); refresh(); });
+        navigate(CitizenNavigation.Destination.PROFILE_SETTINGS);
     }
-
     private void showEmergencyContacts() {
         if (!ready()) return;
         work(() -> dao.findEmergencyContacts(citizen.wardNo()), dialogs::emergencyContacts);
