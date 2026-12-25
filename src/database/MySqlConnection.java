@@ -12,7 +12,7 @@ public class MySqlConnection implements DatabaseConnection {
         String username = "root";
         String password = System.getenv("DB_PASSWORD");
         String url = "jdbc:mysql://localhost:3306/" + database
-                + "?useSSL=false&serverTimezone=Asia/Kathmandu";
+                + "?sslMode=REQUIRED&serverTimezone=Asia/Kathmandu";
 
         if (password == null) {
             throw new IllegalStateException(
