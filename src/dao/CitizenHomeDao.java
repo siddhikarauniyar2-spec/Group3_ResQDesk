@@ -18,5 +18,6 @@ public interface CitizenHomeDao {
     List<CitizenAlert> findAlerts(Citizen citizen) throws SQLException;
     List<CitizenNotification> findNotifications(Citizen citizen) throws SQLException;
     int markNotificationsRead(Citizen citizen) throws SQLException;
+    int markNotificationRead(Citizen citizen, int alertId) throws SQLException;
     List<EmergencyContact> findEmergencyContacts(Integer wardNo) throws SQLException;
 }

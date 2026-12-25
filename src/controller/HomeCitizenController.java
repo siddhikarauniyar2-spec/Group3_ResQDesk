@@ -428,8 +428,12 @@ public class HomeCitizenController {
         work(() -> dao.findNotifications(citizen), data -> {
             notifications = List.copyOf(data);
             showBadge(notifications.stream().filter(n -> n.readAt() == null).count());
-            if (dialogs.notifications(notifications)) {
-                work(() -> dao.markNotificationsRead(citizen), count -> refresh());
+            CitizenHomeDialogs.NotificationAction action = dialogs.notifications(notifications);
+            Citizen owner = citizen;
+            if (action.markAll()) {
+                work(() -> dao.markNotificationsRead(owner), count -> refresh());
+            } else if (action.alertId() != null) {
+                work(() -> dao.markNotificationRead(owner, action.alertId()), count -> refresh());
             }
         });
     }

@@ -171,8 +171,12 @@ final class CitizenHomeDialogs {
         if (choice == 0 && table.getSelectedRow() >= 0) alertDetails(alerts.get(table.getSelectedRow()));
     }
 
-    boolean notifications(List<CitizenNotification> notifications) {
-        if (notifications.isEmpty()) { info("No notifications."); return false; }
+    record NotificationAction(boolean markAll, Integer alertId) {
+        static NotificationAction close() { return new NotificationAction(false, null); }
+    }
+
+    NotificationAction notifications(List<CitizenNotification> notifications) {
+        if (notifications.isEmpty()) { info("No notifications."); return NotificationAction.close(); }
         Object[][] rows = notifications.stream().map(n -> new Object[]{n.readAt() == null ? "Unread" : "Read",
             n.alert().title(), n.createdAt().format(DATE_TIME)}).toArray(Object[][]::new);
         JTable table = table(new String[]{"Status", "Notification", "Time"}, rows);
@@ -180,8 +184,13 @@ final class CitizenHomeDialogs {
         int choice = JOptionPane.showOptionDialog(parent, scroll(table, 720, 260), "Notifications",
                 JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null,
                 new Object[]{"View selected", "Mark all as read", "Close"}, "View selected");
-        if (choice == 0 && table.getSelectedRow() >= 0) alertDetails(notifications.get(table.getSelectedRow()).alert());
-        return choice == 1;
+        if (choice == 0 && table.getSelectedRow() >= 0) {
+            CitizenNotification selected = notifications.get(table.getSelectedRow());
+            alertDetails(selected.alert());
+            return selected.readAt() == null ? new NotificationAction(false, selected.alertId())
+                    : NotificationAction.close();
+        }
+        return choice == 1 ? new NotificationAction(true, null) : NotificationAction.close();
     }
 
     void search(List<AidRequest> requests, List<CitizenAlert> alerts, Consumer<AidRequest> openDetails) {

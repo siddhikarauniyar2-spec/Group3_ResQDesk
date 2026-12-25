@@ -170,6 +170,19 @@ public class CitizenHomeDaoImpl implements CitizenHomeDao {
     }
 
     @Override
+    public int markNotificationRead(Citizen citizen, int alertId) throws SQLException {
+        String sql = "UPDATE citizen_notifications n JOIN alerts a ON n.alert_id = a.alert_id "
+                + "SET n.read_at = CURRENT_TIMESTAMP WHERE n.citizen_id = ? AND n.alert_id = ? "
+                + "AND n.read_at IS NULL AND " + ELIGIBLE_ALERT;
+        try (Connection con = open(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, citizen.citizenId());
+            ps.setInt(2, alertId);
+            bindAlertScope(ps, 3, citizen);
+            return ps.executeUpdate();
+        }
+    }
+
+    @Override
     public List<EmergencyContact> findEmergencyContacts(Integer wardNo) throws SQLException {
         String sql = "SELECT * FROM emergency_contacts WHERE is_active = TRUE AND verified_at IS NOT NULL "
                 + "AND (ward_no IS NULL OR ward_no = ?) ORDER BY COALESCE(display_order, 65535), category, service_name";
