@@ -134,7 +134,7 @@ public class HomeCitizenController {
         for (String name : ACTION_BUTTONS) ui.button(name).setEnabled(enabled);
         ui.button("btnViewDetails").setEnabled(enabled && !requests.isEmpty());
         ui.button("btnHome").setEnabled(!busy);
-        ui.button("btnLogout").setEnabled(!busy);
+        ui.button("btnLogout").setEnabled(enabled);
         ui.field("txtSearch").setEnabled(enabled);
         view.setCursor(busy ? java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.WAIT_CURSOR)
                 : java.awt.Cursor.getDefaultCursor());
@@ -443,7 +443,6 @@ public class HomeCitizenController {
     }
 
     private void logout() {
-        if (busy) return;
-        if (dialogs.confirmLogout()) view.dispose();
+        navigate(CitizenNavigation.Destination.LOGOUT);
     }
 }

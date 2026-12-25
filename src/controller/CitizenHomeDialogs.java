@@ -252,11 +252,6 @@ final class CitizenHomeDialogs {
         }
     }
 
-    boolean confirmLogout() {
-        return JOptionPane.showConfirmDialog(parent, "Log out of Citizen Homepage?", "Log Out",
-                JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
-    }
-
     static String reference(int id) { return String.format("AR-%03d", id); }
     static String status(String value) {
         if (value == null || value.isBlank()) return "";
