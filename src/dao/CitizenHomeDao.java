@@ -15,8 +15,6 @@ public interface CitizenHomeDao {
     Optional<Citizen> findCitizen(int citizenId) throws SQLException;
     List<AidRequest> findRequests(int citizenId) throws SQLException;
     List<AidRequestHistory> findRequestHistory(int citizenId, int requestId) throws SQLException;
-    int createRequest(int citizenId, String requestType, int wardNo, int peopleCount,
-                      String description, String urgency) throws SQLException;
     List<CitizenAlert> findAlerts(Citizen citizen) throws SQLException;
     List<CitizenNotification> findNotifications(Citizen citizen) throws SQLException;
     int markNotificationsRead(Citizen citizen) throws SQLException;

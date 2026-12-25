@@ -37,6 +37,7 @@ public class HomeCitizenController {
     private final CitizenHomeComponents ui;
     private final CitizenHomeDialogs dialogs;
     private final Integer authenticatedCitizenId;
+    private final CitizenNavigation navigation;
     private Citizen citizen;
     private List<AidRequest> requests = List.of();
     private List<CitizenAlert> alerts = List.of();
@@ -55,9 +56,16 @@ public class HomeCitizenController {
 
     /** Future login integration passes the authenticated citizen's ID, not an arbitrary UI input. */
     public HomeCitizenController(HomeCitizen view, CitizenHomeDao dao, Integer authenticatedCitizenId) {
+        this(view, dao, authenticatedCitizenId, null);
+    }
+
+    /** Team login supplies the authenticated ID and navigation to the other modules. */
+    public HomeCitizenController(HomeCitizen view, CitizenHomeDao dao, Integer authenticatedCitizenId,
+                                 CitizenNavigation navigation) {
         this.view = view;
         this.dao = dao;
         this.authenticatedCitizenId = authenticatedCitizenId;
+        this.navigation = navigation;
         this.ui = new CitizenHomeComponents(view);
         this.dialogs = new CitizenHomeDialogs(view);
         registerListeners();
@@ -319,20 +327,18 @@ public class HomeCitizenController {
         return days + (days == 1 ? " day ago" : " days ago");
     }
 
-    private void requestAid() {
+    private void navigate(CitizenNavigation.Destination destination) {
         if (!ready()) return;
-        CitizenHomeDialogs.RequestInput input = dialogs.request(citizen);
-        if (input == null) return;
-        int citizenId = citizen.citizenId();
-        boolean demo = citizen.demo();
-        work(() -> dao.createRequest(citizenId, input.type(), input.wardNo(),
-                input.peopleCount(), input.description(), input.urgency()), id -> {
-            dialogs.info("Request " + CitizenHomeDialogs.reference(id) + " saved successfully."
-                    + (demo ? "\nDemo only: no real emergency team was contacted." : ""));
-            refresh();
-        });
+        if (navigation == null) {
+            dialogs.info(destination.label() + " will be available after the team module is connected.");
+            return;
+        }
+        navigation.open(destination, citizen);
     }
 
+    private void requestAid() {
+        navigate(CitizenNavigation.Destination.REQUEST_AID);
+    }
     private boolean matchesFilters(AidRequest request) {
         return ("All".equals(filters.status()) || request.status().equals(filters.status()))
                 && ("All".equals(filters.urgency()) || request.urgency().equals(filters.urgency()))

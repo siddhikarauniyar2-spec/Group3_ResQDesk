@@ -14,7 +14,6 @@ import model.*;
 final class CitizenHomeDialogs {
     private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("dd MMM yyyy, HH:mm");
     static final String[] TYPES = {"Food Aid", "Water", "Shelter", "Medical Aid", "Clothing", "Other"};
-    record RequestInput(String type, int wardNo, int peopleCount, String description, String urgency) {}
     record ProfileInput(String fullName, String contactNumber, String email, Integer wardNo) {}
     record Filters(String status, String urgency, String type) {
         static Filters all() { return new Filters("All", "All", "All"); }
@@ -30,40 +29,6 @@ final class CitizenHomeDialogs {
     private void row(JPanel panel, String label, Component field) {
         panel.add(new JLabel(label)); panel.add(field);
     }
-    private JComboBox<Integer> wards(Integer selected) {
-        JComboBox<Integer> box = new JComboBox<>();
-        for (int ward = 1; ward <= 13; ward++) box.addItem(ward);
-        box.setSelectedItem(selected == null ? 1 : selected);
-        return box;
-    }
-
-    RequestInput request(Citizen citizen) {
-        JComboBox<String> type = new JComboBox<>(TYPES);
-        JComboBox<Integer> ward = wards(citizen.wardNo());
-        JSpinner people = new JSpinner(new SpinnerNumberModel(1, 1, 1000000, 1));
-        JComboBox<String> urgency = new JComboBox<>(new String[]{"Normal", "Urgent"});
-        JTextArea description = new JTextArea(4, 24);
-        description.setLineWrap(true); description.setWrapStyleWord(true);
-        JPanel fields = form();
-        row(fields, "Aid type", type); row(fields, "Ward", ward);
-        row(fields, "People affected", people); row(fields, "Urgency", urgency);
-        row(fields, "Description (optional)", new JScrollPane(description));
-        JPanel body = new JPanel(new BorderLayout(0, 8)); body.add(fields, BorderLayout.CENTER);
-        body.add(new JLabel(citizen.demo() ? "Demo mode: this is a classroom test only."
-                : "Your request will be saved for review."), BorderLayout.NORTH);
-        while (JOptionPane.showConfirmDialog(parent, body, "Request Aid",
-                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) == JOptionPane.OK_OPTION) {
-            try { people.commitEdit(); } catch (java.text.ParseException e) { error("Enter a valid whole number of people."); continue; }
-            String notes = description.getText().trim();
-            int count = ((Number) people.getValue()).intValue();
-            if (count < 1 || count > 1000000) { error("People affected must be between 1 and 1,000,000."); continue; }
-            if (notes.length() > 500) { error("Description must be at most 500 characters."); continue; }
-            return new RequestInput((String) type.getSelectedItem(), (Integer) ward.getSelectedItem(), count,
-                    notes.isEmpty() ? null : notes, urgency.getSelectedIndex() == 1 ? "URGENT" : "NORMAL");
-        }
-        return null;
-    }
-
     ProfileInput profile(Citizen citizen) {
         JTextField name = new JTextField(citizen.fullName(), 25);
         JTextField phone = new JTextField(citizen.contactNumber() == null ? "" : citizen.contactNumber(), 25);
