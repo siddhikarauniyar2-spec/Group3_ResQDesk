@@ -56,9 +56,9 @@ public class ResourceManagement extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jButton1 = new javax.swing.JButton();
+        jButton16 = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
         jButton15 = new javax.swing.JButton();
         jLabel9 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
@@ -208,6 +208,9 @@ public class ResourceManagement extends javax.swing.JFrame {
         jButton1.addActionListener(this::jButton1ActionPerformed);
         jPanel3.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 16, -1, 20));
 
+        jButton16.setText("Filters");
+        jPanel3.add(jButton16, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 13, 110, 30));
+
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/akar-icons_search.png"))); // NOI18N
         jPanel3.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 20, -1, -1));
 
@@ -215,11 +218,6 @@ public class ResourceManagement extends javax.swing.JFrame {
         jTextField1.setText("         Search...");
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
         jPanel3.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, 305, 36));
-
-        jTextField2.setForeground(new java.awt.Color(100, 112, 105));
-        jTextField2.setText("         Filters");
-        jTextField2.addActionListener(this::jTextField2ActionPerformed);
-        jPanel3.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 10, 85, 36));
 
         jButton15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Notification.png"))); // NOI18N
         jButton15.setBorderPainted(false);
@@ -419,10 +417,6 @@ public class ResourceManagement extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField1ActionPerformed
 
-    private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField2ActionPerformed
-
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
@@ -512,6 +506,7 @@ public class ResourceManagement extends javax.swing.JFrame {
     private javax.swing.JButton jButton13;
     private javax.swing.JButton jButton14;
     private javax.swing.JButton jButton15;
+    private javax.swing.JButton jButton16;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
@@ -567,7 +562,6 @@ public class ResourceManagement extends javax.swing.JFrame {
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField12;
-    private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField9;
     // End of variables declaration//GEN-END:variables
 }

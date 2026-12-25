@@ -379,6 +379,9 @@ public class InventoryController {
         if (table == null || !(table.getModel() instanceof DefaultTableModel)) return;
         sorter = new TableRowSorter<>((DefaultTableModel) table.getModel());
         table.setRowSorter(sorter);
+        if (table.getColumnCount() > 4) {
+        table.getColumnModel().getColumn(4).setCellRenderer(model.StatusPillRenderer.forStock());
+}
         updateCount();
         if (searchField != null) {
             searchField.getDocument().addDocumentListener(new DocumentListener() {

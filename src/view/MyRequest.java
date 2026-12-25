@@ -203,7 +203,8 @@ public class MyRequest extends javax.swing.JFrame {
         jLabel46.setFont(new java.awt.Font("Helvetica Neue", 1, 10)); // NOI18N
         jLabel46.setForeground(new java.awt.Color(255, 255, 255));
         jLabel46.setText("3");
-        jPanel2.add(jLabel46, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 13, 20, 10));
+        jLabel46.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        jPanel2.add(jLabel46, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 10, 10, 10));
 
         jLabel44.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/RedCircle.png"))); // NOI18N
         jPanel2.add(jLabel44, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 10, 30, 20));
