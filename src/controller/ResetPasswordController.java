@@ -1,19 +1,29 @@
 package controller;
 
 import dao.ResetPasswordDAO;
+import dao.ForgotPasswordDAO;
+import database.EmailSender;
 import java.awt.Cursor;
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.time.LocalDateTime;
+import java.util.UUID;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
+import javax.swing.SwingWorker;
+import javax.swing.Timer;
+import model.ForgotPasswordData;
 import view.ResetPassword;
 
 public class ResetPasswordController {
 
     private final ResetPassword view;
     private final ResetPasswordDAO resetPasswordDAO;
+    private final ForgotPasswordDAO forgotPasswordDAO;
+
+    private final String email;
 
     private final char newPasswordEchoChar;
     private final char confirmPasswordEchoChar;
@@ -21,12 +31,19 @@ public class ResetPasswordController {
     private boolean newPasswordVisible = false;
     private boolean confirmPasswordVisible = false;
 
+    private Timer resendTimer;
+    private int resendSeconds = 60;
+
     public ResetPasswordController(
             ResetPassword view,
-            ResetPasswordDAO resetPasswordDAO) {
+            ResetPasswordDAO resetPasswordDAO,
+            String email) {
 
         this.view = view;
         this.resetPasswordDAO = resetPasswordDAO;
+        this.email = email;
+
+        this.forgotPasswordDAO = new ForgotPasswordDAO();
 
         newPasswordEchoChar =
                 view.getNewPasswordField().getEchoChar();
@@ -36,6 +53,7 @@ public class ResetPasswordController {
 
         setupListeners();
         setupPasswordVisibility();
+        startResendCooldown();
     }
 
     private void setupListeners() {
@@ -44,8 +62,16 @@ public class ResetPasswordController {
                 (ActionEvent e) -> resetPassword()
         );
 
+        view.getResendCodeButton().addActionListener(
+                e -> resendVerificationCode()
+        );
+
         view.getBackToSignInButton().addActionListener(
                 (ActionEvent e) -> {
+                    if (resendTimer != null) {
+                        resendTimer.stop();
+                    }
+
                     view.dispose();
                     new view.Register().setVisible(true);
                 }
@@ -118,6 +144,129 @@ public class ResetPasswordController {
         }
     }
 
+    // 60-second resend cooldown
+    private void startResendCooldown() {
+
+        javax.swing.JButton button = view.getResendCodeButton();
+
+        resendSeconds = 60;
+
+        button.setEnabled(false);
+        button.setText("Resend (" + resendSeconds + "s)");
+
+        if (resendTimer != null && resendTimer.isRunning()) {
+            resendTimer.stop();
+        }
+
+        resendTimer = new Timer(1000, e -> {
+
+            resendSeconds--;
+
+            if (resendSeconds > 0) {
+                button.setText("Resend (" + resendSeconds + "s)");
+            } else {
+                resendTimer.stop();
+                button.setEnabled(true);
+                button.setText("Resend Code");
+            }
+        });
+
+        resendTimer.start();
+    }
+
+    // Sends a new verification code
+    private void resendVerificationCode() {
+
+        if (email == null || email.trim().isEmpty()) {
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Email information is missing. Please start again.",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        javax.swing.JButton button = view.getResendCodeButton();
+
+        button.setEnabled(false);
+        button.setText("Sending...");
+
+        new SwingWorker<Boolean, Void>() {
+
+            @Override
+            protected Boolean doInBackground() throws Exception {
+
+                String token = UUID.randomUUID().toString();
+
+                ForgotPasswordData data = new ForgotPasswordData(
+                        email,
+                        token,
+                        LocalDateTime.now().plusMinutes(15)
+                );
+
+                if (!forgotPasswordDAO.saveToken(data)) {
+                    return false;
+                }
+
+                EmailSender.sendResetEmail(email, token);
+
+                return true;
+            }
+
+            @Override
+            protected void done() {
+
+                try {
+
+                    if (get()) {
+
+                        JOptionPane.showMessageDialog(
+                                view,
+                                "A new verification code has been sent "
+                                + "to your email.",
+                                "Code Sent",
+                                JOptionPane.INFORMATION_MESSAGE
+                        );
+
+                        startResendCooldown();
+
+                    } else {
+
+                        button.setEnabled(true);
+                        button.setText("Resend Code");
+
+                        JOptionPane.showMessageDialog(
+                                view,
+                                "Could not generate a new code. "
+                                + "Please try again.",
+                                "Error",
+                                JOptionPane.ERROR_MESSAGE
+                        );
+                    }
+
+                } catch (Exception ex) {
+
+                    ex.printStackTrace();
+
+                    button.setEnabled(true);
+                    button.setText("Resend Code");
+
+                    JOptionPane.showMessageDialog(
+                            view,
+                            "Could not send the verification code. "
+                            + "Please check your connection and try again.",
+                            "Email Error",
+                            JOptionPane.ERROR_MESSAGE
+                    );
+                }
+            }
+
+        }.execute();
+    }
+
+    // Reset password
     private void resetPassword() {
 
         String token = view.getVerificationCodeField()
@@ -176,6 +325,11 @@ public class ResetPasswordController {
         switch (result) {
 
             case SUCCESS:
+
+                if (resendTimer != null) {
+                    resendTimer.stop();
+                }
+
                 JOptionPane.showMessageDialog(
                         view,
                         "Your password has been reset successfully.",
@@ -188,6 +342,7 @@ public class ResetPasswordController {
                 break;
 
             case INVALID_OR_EXPIRED:
+
                 JOptionPane.showMessageDialog(
                         view,
                         "Invalid or expired verification code. "
@@ -198,6 +353,7 @@ public class ResetPasswordController {
                 break;
 
             case ACCOUNT_NOT_FOUND:
+
                 JOptionPane.showMessageDialog(
                         view,
                         "The account associated with this code was not found.",
@@ -207,6 +363,7 @@ public class ResetPasswordController {
                 break;
 
             case FAILED:
+
                 JOptionPane.showMessageDialog(
                         view,
                         "Unable to reset password. Please try again.",

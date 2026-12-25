@@ -71,9 +71,20 @@ public class ForgotPasswordController {
                                     "Could not process your request. Try again.");
                             break;
                         default:
-                            view.showSuccess("Link sent. Check your email",
-                                    "Open the link to set a new password.");
-                            view.clearFields();
+                            view.showSuccess("Verification code sent",
+                                    "Enter the code to reset your password.");
+                            
+                            javax.swing.JOptionPane.showMessageDialog(
+                            view,
+                            "A verification code has been sent to your email.",
+                            "Verification Code Sent",
+            javax.swing.JOptionPane.INFORMATION_MESSAGE
+    );
+
+    view.dispose();
+
+    new view.ResetPassword(email).setVisible(true);
+    break;
                     }
                 } catch (Exception ex) {
                     ex.printStackTrace();

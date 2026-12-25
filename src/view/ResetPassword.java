@@ -14,11 +14,16 @@ public class ResetPassword extends javax.swing.JFrame {
      * Creates new form ResetPassword
      */
     public ResetPassword() {
+    this("");
+}
+
+public ResetPassword(String email) {
     initComponents();
 
     new controller.ResetPasswordController(
             this,
-            new dao.ResetPasswordDAO()
+            new dao.ResetPasswordDAO(),
+            email
     );
 }
 
@@ -42,6 +47,7 @@ public class ResetPassword extends javax.swing.JFrame {
         btnBacktoSignIn = new javax.swing.JButton();
         txtConfirmPassword = new javax.swing.JPasswordField();
         txtNewPassword = new javax.swing.JPasswordField();
+        btnBacktoSignIn1 = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
@@ -62,42 +68,54 @@ public class ResetPassword extends javax.swing.JFrame {
 
         lblNewPassword.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lblNewPassword.setText("New Password");
-        jPanel1.add(lblNewPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 360, 140, -1));
+        jPanel1.add(lblNewPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 390, 140, -1));
 
         lblConfirmPassword.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lblConfirmPassword.setText("Confirm Password");
-        jPanel1.add(lblConfirmPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 440, 160, -1));
+        jPanel1.add(lblConfirmPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 470, 160, -1));
 
         lblVerificationCode.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         lblVerificationCode.setText("Verification Code");
         jPanel1.add(lblVerificationCode, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 270, 140, -1));
 
         EyeIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/eye_icon.png"))); // NOI18N
-        jPanel1.add(EyeIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 400, -1, -1));
+        jPanel1.add(EyeIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 430, -1, -1));
 
         EyeIcon1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/eye_icon.png"))); // NOI18N
-        jPanel1.add(EyeIcon1, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 480, -1, -1));
+        jPanel1.add(EyeIcon1, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 510, -1, -1));
         jPanel1.add(txtVerificationCode, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 302, 420, 40));
 
         btnResetPassword.setBackground(new java.awt.Color(24, 94, 60));
         btnResetPassword.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnResetPassword.setForeground(new java.awt.Color(255, 255, 255));
         btnResetPassword.setText("Reset Password");
-        jPanel1.add(btnResetPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 553, 440, 50));
+        jPanel1.add(btnResetPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 560, 440, 50));
 
         btnBacktoSignIn.setBackground(new java.awt.Color(253, 240, 205));
         btnBacktoSignIn.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnBacktoSignIn.setForeground(new java.awt.Color(24, 94, 60));
-        btnBacktoSignIn.setText("Back to Sign In ");
+        btnBacktoSignIn.setText("Resend Code ");
         btnBacktoSignIn.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         btnBacktoSignIn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnBacktoSignInActionPerformed(evt);
             }
         });
-        jPanel1.add(btnBacktoSignIn, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 620, 110, -1));
-        jPanel1.add(txtConfirmPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 470, 420, 40));
-        jPanel1.add(txtNewPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 392, 420, 40));
+        jPanel1.add(btnBacktoSignIn, new org.netbeans.lib.awtextra.AbsoluteConstraints(990, 360, 110, -1));
+        jPanel1.add(txtConfirmPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 500, 420, 40));
+        jPanel1.add(txtNewPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 420, 420, 40));
+
+        btnBacktoSignIn1.setBackground(new java.awt.Color(253, 240, 205));
+        btnBacktoSignIn1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnBacktoSignIn1.setForeground(new java.awt.Color(24, 94, 60));
+        btnBacktoSignIn1.setText("Back to Sign In ");
+        btnBacktoSignIn1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        btnBacktoSignIn1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBacktoSignIn1ActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btnBacktoSignIn1, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 620, 110, -1));
 
         jLabel5.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(100, 112, 105));
@@ -133,6 +151,10 @@ public class ResetPassword extends javax.swing.JFrame {
     private void btnBacktoSignInActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBacktoSignInActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnBacktoSignInActionPerformed
+
+    private void btnBacktoSignIn1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBacktoSignIn1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBacktoSignIn1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -173,6 +195,7 @@ public class ResetPassword extends javax.swing.JFrame {
     private javax.swing.JLabel EyeIcon;
     private javax.swing.JLabel EyeIcon1;
     private javax.swing.JButton btnBacktoSignIn;
+    private javax.swing.JButton btnBacktoSignIn1;
     private javax.swing.JButton btnResetPassword;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -214,6 +237,10 @@ public javax.swing.JButton getResetPasswordButton() {
 }
 
 public javax.swing.JButton getBackToSignInButton() {
+    return btnBacktoSignIn1;
+}
+
+public javax.swing.JButton getResendCodeButton() {
     return btnBacktoSignIn;
 }
 }
