@@ -62,7 +62,7 @@ final class CitizenHomeDialogs {
         JComboBox<String> type = new JComboBox<>(); type.addItem("All"); for (String value : TYPES) type.addItem(value);
         status.setSelectedItem(current.status()); urgency.setSelectedItem(current.urgency()); type.setSelectedItem(current.type());
         JPanel fields = form(); row(fields, "Status", status); row(fields, "Urgency", urgency); row(fields, "Aid type", type);
-        int choice = JOptionPane.showConfirmDialog(parent, fields, "Filter My Requests", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        int choice = JOptionPane.showConfirmDialog(parent, fields, "Filter Aid Requests", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
         return choice == JOptionPane.OK_OPTION ? new Filters((String) status.getSelectedItem(),
                 (String) urgency.getSelectedItem(), (String) type.getSelectedItem()) : null;
     }
@@ -164,7 +164,7 @@ final class CitizenHomeDialogs {
     void requests(List<AidRequest> requests, Consumer<AidRequest> openDetails) {
         if (requests.isEmpty()) { info("No matching requests."); return; }
         JTable table = requestsTable(requests);
-        int choice = JOptionPane.showOptionDialog(parent, scroll(table, 800, 280), "My Requests",
+        int choice = JOptionPane.showOptionDialog(parent, scroll(table, 800, 280), "Filtered Aid Requests",
                 JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, new Object[]{"View selected", "Close"}, "View selected");
         if (choice == 0 && table.getSelectedRow() >= 0) openDetails.accept(requests.get(table.getSelectedRow()));
     }

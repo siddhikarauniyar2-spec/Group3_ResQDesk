@@ -83,15 +83,15 @@ public class HomeCitizenController {
         ui.action("btnHome", this::goHome);
         ui.action("btnNavRequestAid", this::requestAid);
         ui.action("btnRequestAid", this::requestAid);
-        ui.action("btnNavMyRequests", this::showRequests);
-        ui.action("btnMyRequests", this::showRequests);
+        ui.action("btnNavMyRequests", this::openMyRequests);
+        ui.action("btnMyRequests", this::openMyRequests);
         ui.action("btnNotifications", this::showNotifications);
         ui.action("btnProfileSettings", this::editProfile);
         ui.action("btnLogout", this::logout);
         ui.action("btnFilter", this::showFilters);
         ui.action("btnViewDetails", this::latestDetails);
         ui.click("pnlRequestAidCard", this::requestAid);
-        ui.click("pnlMyRequestsCard", this::showRequests);
+        ui.click("pnlMyRequestsCard", this::openMyRequests);
         ui.click("pnlAlertsCard", this::showAlerts);
         ui.click("pnlEmergencyContactsCard", this::showEmergencyContacts);
         ui.click("lblBellIcon", this::showNotifications);
@@ -345,7 +345,11 @@ public class HomeCitizenController {
                 && ("All".equals(filters.type()) || request.requestType().equalsIgnoreCase(filters.type()));
     }
 
-    private void showRequests() {
+    private void openMyRequests() {
+        navigate(CitizenNavigation.Destination.MY_REQUESTS);
+    }
+
+    private void showFilteredRequests() {
         if (!ready()) return;
         work(() -> dao.findRequests(citizen.citizenId()), data -> {
             requests = List.copyOf(data); renderLatest(requests.isEmpty() ? null : requests.get(0));
@@ -383,7 +387,7 @@ public class HomeCitizenController {
     private void showFilters() {
         if (!ready()) return;
         CitizenHomeDialogs.Filters selected = dialogs.filters(filters);
-        if (selected != null) { filters = selected; showRequests(); }
+        if (selected != null) { filters = selected; showFilteredRequests(); }
     }
 
     private boolean contains(String content, String term) {
