@@ -1,180 +1,375 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package controller;
+
 import dao.ReportDao;
 import dao.ReportDaoImpl;
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.print.PrinterException;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.text.MessageFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.util.List;
+import java.util.regex.Pattern;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
-import javax.swing.JTable;
+import javax.swing.RowFilter;
+import javax.swing.SwingWorker;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 import model.ReportRow;
 import view.Report_Nawaraj;
-/**
- * Connects the reports screen to the aid requests in the database.
- *
- * @author Nawaraj
- */
+
 public class ReportController {
+
     private static final DateTimeFormatter DATE_FORMAT =
-            DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
-    private final ReportDao reportDao = new ReportDaoImpl();
+            DateTimeFormatter.ofPattern("dd/MM/uuuu")
+                    .withResolverStyle(ResolverStyle.STRICT);
+
+    private final ReportDao reportDao;
     private final Report_Nawaraj reportView;
+
+    private TableRowSorter<DefaultTableModel> sorter;
+
     public ReportController(Report_Nawaraj reportView) {
         this.reportView = reportView;
-        reportView.addGenerateListener(new GenerateListener());
-        reportView.addPrintListener(new PrintListener());
-        reportView.addDownloadListener(new DownloadListener());
+        this.reportDao = new ReportDaoImpl();
+
+        setupTable();
+        setupListeners();
+
         clearReport("Choose the details and click Generate Report.");
     }
-    public void open() {
-        this.reportView.setVisible(true);
+
+    private void setupTable() {
+        DefaultTableModel model = (DefaultTableModel) reportView
+                .getReportTable().getModel();
+
+        model.setColumnIdentifiers(new String[]{
+            "Aid Type", "Request", "Completed", "Pending"
+        });
+
+        model.setRowCount(0);
+
+        sorter = new TableRowSorter<>(model);
+        reportView.getReportTable().setRowSorter(sorter);
     }
-    public void close() {
-        this.reportView.dispose();
+
+    private void setupListeners() {
+        reportView.getGenerateReportButton()
+                .addActionListener(this::generateReport);
+
+        reportView.getFilterButton()
+                .addActionListener(this::generateReport);
+
+        reportView.getPrintButton()
+                .addActionListener(this::printReport);
+
+        reportView.getDownloadButton()
+                .addActionListener(this::downloadReport);
+
+        reportView.getSearchField().getDocument().addDocumentListener(
+                new javax.swing.event.DocumentListener() {
+            @Override
+            public void insertUpdate(javax.swing.event.DocumentEvent e) {
+                searchTable();
+            }
+
+            @Override
+            public void removeUpdate(javax.swing.event.DocumentEvent e) {
+                searchTable();
+            }
+
+            @Override
+            public void changedUpdate(javax.swing.event.DocumentEvent e) {
+                searchTable();
+            }
+        });
     }
-    class GenerateListener implements ActionListener {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            String type = reportView.getReportTypeBox().getSelectedItem().toString().trim();
-            LocalDate from = readDate(reportView.getFromDateField().getText());
-            LocalDate to = readDate(reportView.getToDateField().getText());
-            if (reportView.getReportTypeBox().getSelectedIndex() <= 0) {
-                JOptionPane.showMessageDialog(reportView, "Please select a report type.");
+
+    private void generateReport(ActionEvent event) {
+        String type = reportView.getReportTypeBox()
+                .getSelectedItem().toString().trim();
+
+        if (reportView.getReportTypeBox().getSelectedIndex() <= 0) {
+            JOptionPane.showMessageDialog(
+                    reportView, "Please select a report type.");
+            return;
+        }
+
+        if (!type.equalsIgnoreCase("Aid Requests")) {
+            JOptionPane.showMessageDialog(
+                    reportView,
+                    "This report type is not implemented yet. "
+                    + "Please select Aid Requests.");
+            return;
+        }
+
+        LocalDate from = readDate(
+                reportView.getFromDateField().getText());
+
+        LocalDate to = readDate(
+                reportView.getToDateField().getText());
+
+        if (from == null || to == null) {
+            JOptionPane.showMessageDialog(
+                    reportView,
+                    "Please enter both dates in DD/MM/YYYY format.");
+            return;
+        }
+
+        if (from.isAfter(to)) {
+            JOptionPane.showMessageDialog(
+                    reportView,
+                    "From date must not be after To date.");
+            return;
+        }
+
+        String area = selectedArea();
+
+        reportView.getGenerateReportButton().setEnabled(false);
+        clearReport("Generating report...");
+
+        SwingWorker<List<ReportRow>, Void> worker =
+                new SwingWorker<List<ReportRow>, Void>() {
+
+            @Override
+            protected List<ReportRow> doInBackground() {
+                return reportDao.getAidRequestReport(
+                        from.toString(), to.toString(), area);
             }
-                return;
-            if (!type.equals("Aid Requests")) {
-                JOptionPane.showMessageDialog(reportView, "This report is not ready yet. Please choose Aid Requests.");
-                return;
+
+            @Override
+            protected void done() {
+                reportView.getGenerateReportButton().setEnabled(true);
+
+                try {
+                    List<ReportRow> rows = get();
+
+                    if (rows == null) {
+                        clearReport("Report could not be generated.");
+                        JOptionPane.showMessageDialog(
+                                reportView,
+                                "Database error. Please try again.");
+                        return;
+                    }
+
+                    if (rows.isEmpty()) {
+                        clearReport("No records found.");
+                        JOptionPane.showMessageDialog(
+                                reportView,
+                                "No records found for the selected filters.");
+                        return;
+                    }
+
+                    showReport(rows);
+
+                    reportView.getPreviewLabel().setText(
+                            "Aid Requests Summary: "
+                            + from.format(DATE_FORMAT)
+                            + " - "
+                            + to.format(DATE_FORMAT));
+
+                } catch (Exception ex) {
+                    clearReport("Report could not be generated.");
+                    JOptionPane.showMessageDialog(
+                            reportView,
+                            "An error occurred while generating the report.");
+                    ex.printStackTrace();
+                }
             }
-            if (from == null || to == null) {
-                JOptionPane.showMessageDialog(reportView, "Please enter both dates as DD/MM/YYYY.");
-                return;
-            }
-            if (from.isAfter(to)) {
-                JOptionPane.showMessageDialog(reportView, "From date must be before To date.");
-                return;
-            }
-            List<ReportRow> rows = reportDao.getAidRequestReport(from.toString(), to.toString(), selectedArea());
-            if (rows == null) {
-                clearReport("Report not generated.");
-                JOptionPane.showMessageDialog(reportView, "Could not generate the report. Please try again.");
-            } else if (rows.isEmpty()) {
-                clearReport("No records found.");
-                JOptionPane.showMessageDialog(reportView, "No records found for these details.");
-            } else {
-                showReport(rows);
-                reportView.getPreviewLabel().setText("Aid Requests: " + from.format(DATE_FORMAT)
-                        + " - " + to.format(DATE_FORMAT));
-            }
+        };
+
+        worker.execute();
+    }
+
+    private void searchTable() {
+        String search = reportView.getSearchField().getText().trim();
+
+        if (search.isEmpty()) {
+            sorter.setRowFilter(null);
+        } else {
+            sorter.setRowFilter(
+                    RowFilter.regexFilter(
+                            "(?i)" + Pattern.quote(search)));
         }
     }
-    class PrintListener implements ActionListener {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            if (!hasReport()) {
-                return;
-            }
-            try {
-                MessageFormat title = new MessageFormat(reportView.getPreviewLabel().getText());
-                reportView.getReportTable().print(JTable.PrintMode.FIT_WIDTH, title, null);
-            } catch (PrinterException ex) {
-                JOptionPane.showMessageDialog(reportView, "Could not print the report.");
-            }
+
+    private void printReport(ActionEvent event) {
+        if (!hasReport()) {
+            return;
         }
-    }
-    class DownloadListener implements ActionListener {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            if (!hasReport()) {
-                return;
-            }
-            JFileChooser chooser = new JFileChooser();
-            chooser.setSelectedFile(new File("aid_requests_report.csv"));
-            if (chooser.showSaveDialog(reportView) != JFileChooser.APPROVE_OPTION) {
-                return;
-            }
-            File file = chooser.getSelectedFile();
-            if (file.exists() && JOptionPane.showConfirmDialog(reportView, "This file already exists. Replace it?",
-                    "Download", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
-                return;
-            }
-            try {
-                Files.write(file.toPath(), reportText().getBytes(StandardCharsets.UTF_8));
-                JOptionPane.showMessageDialog(reportView, "Report downloaded.");
-            } catch (IOException ex) {
-                JOptionPane.showMessageDialog(reportView, "Could not download the report.");
-            }
-        }
-    }
-    private LocalDate readDate(String text) {
+
         try {
-            return LocalDate.parse(text.trim(), DATE_FORMAT);
-        } catch (DateTimeParseException ex) {
-    }
+            reportView.getReportTable().print(
+                    javax.swing.JTable.PrintMode.FIT_WIDTH,
+                    new java.text.MessageFormat(
+                            reportView.getPreviewLabel().getText()),
+                    null);
+
+        } catch (PrinterException ex) {
+            JOptionPane.showMessageDialog(
+                    reportView, "Could not print the report.");
         }
+    }
+
+    private void downloadReport(ActionEvent event) {
+        if (!hasReport()) {
+            return;
+        }
+
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle("Save Report");
+        chooser.setSelectedFile(
+                new File("aid_requests_report.csv"));
+
+        if (chooser.showSaveDialog(reportView)
+                != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+
+        File file = chooser.getSelectedFile();
+
+        if (file.exists()) {
+            int choice = JOptionPane.showConfirmDialog(
+                    reportView,
+                    "This file already exists. Replace it?",
+                    "Confirm Download",
+                    JOptionPane.YES_NO_OPTION);
+
+            if (choice != JOptionPane.YES_OPTION) {
+                return;
+            }
+        }
+
+        try {
+            Files.write(
+                    file.toPath(),
+                    reportText().getBytes(StandardCharsets.UTF_8));
+
+            JOptionPane.showMessageDialog(
+                    reportView, "Report downloaded successfully.");
+
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(
+                    reportView, "Could not download the report.");
+            ex.printStackTrace();
+        }
+    }
+
+    private LocalDate readDate(String value) {
+        try {
+            return LocalDate.parse(value.trim(), DATE_FORMAT);
+        } catch (DateTimeParseException ex) {
             return null;
+        }
+    }
+
     private String selectedArea() {
-        String area = reportView.getAreaBox().getSelectedItem().toString().trim();
+        Object selected = reportView.getAreaBox().getSelectedItem();
+
+        if (selected == null) {
+            return "";
+        }
+
+        String area = selected.toString().trim();
+
         if (area.isEmpty() || area.startsWith("All area")) {
             return "";
         }
-        return area.startsWith("- ") ? area.substring(2) : area;
+
+        return area.startsWith("- ")
+                ? area.substring(2).trim()
+                : area;
     }
+
     private void showReport(List<ReportRow> rows) {
-        DefaultTableModel model = reportModel();
+        DefaultTableModel model =
+                (DefaultTableModel) reportView
+                        .getReportTable().getModel();
+
         model.setRowCount(0);
-        int requests = 0;
-        int completed = 0;
-        int pending = 0;
+
+        int totalRequests = 0;
+        int totalCompleted = 0;
+        int totalPending = 0;
+
         for (ReportRow row : rows) {
-            model.addRow(new Object[]{row.getAidType(), String.valueOf(row.getRequests()),
-                String.valueOf(row.getCompleted()), String.valueOf(row.getPending())});
-            requests += row.getRequests();
-            completed += row.getCompleted();
-            pending += row.getPending();
+            model.addRow(new Object[]{
+                row.getAidType(),
+                row.getRequests(),
+                row.getCompleted(),
+                row.getPending()
+            });
+
+            totalRequests += row.getRequests();
+            totalCompleted += row.getCompleted();
+            totalPending += row.getPending();
         }
-        model.addRow(new Object[]{"Total", String.valueOf(requests),
-            String.valueOf(completed), String.valueOf(pending)});
+
+        model.addRow(new Object[]{
+            "Total",
+            totalRequests,
+            totalCompleted,
+            totalPending
+        });
     }
+
     private void clearReport(String message) {
-        reportModel().setRowCount(0);
+        DefaultTableModel model =
+                (DefaultTableModel) reportView
+                        .getReportTable().getModel();
+
+        model.setRowCount(0);
         reportView.getPreviewLabel().setText(message);
     }
+
     private boolean hasReport() {
-        if (reportModel().getRowCount() == 0) {
-            JOptionPane.showMessageDialog(reportView, "Please generate a report first.");
+        DefaultTableModel model =
+                (DefaultTableModel) reportView
+                        .getReportTable().getModel();
+
+        if (model.getRowCount() == 0) {
+            JOptionPane.showMessageDialog(
+                    reportView,
+                    "Please generate a report first.");
             return false;
         }
+
         return true;
     }
+
     private String reportText() {
-        DefaultTableModel model = reportModel();
-        StringBuilder text = new StringBuilder("Aid Type,Requests,Completed,Pending\r\n");
+        DefaultTableModel model =
+                (DefaultTableModel) reportView
+                        .getReportTable().getModel();
+
+        StringBuilder csv = new StringBuilder();
+
+        csv.append("Aid Type,Request,Completed,Pending\r\n");
+
         for (int row = 0; row < model.getRowCount(); row++) {
-            text.append('"').append(model.getValueAt(row, 0).toString().replace("\"", "\"\"")).append('"');
-            for (int column = 1; column < model.getColumnCount(); column++) {
-                text.append(',').append(model.getValueAt(row, column));
+            for (int column = 0;
+                    column < model.getColumnCount(); column++) {
+
+                if (column > 0) {
+                    csv.append(",");
+                }
+
+                String value = String.valueOf(
+                        model.getValueAt(row, column));
+
+                csv.append("\"")
+                        .append(value.replace("\"", "\"\""))
+                        .append("\"");
             }
-            text.append("\r\n");
+
+            csv.append("\r\n");
         }
-        return text.toString();
-    }
-    private DefaultTableModel reportModel() {
-        return (DefaultTableModel) reportView.getReportTable().getModel();
+
+        return csv.toString();
     }
 }
