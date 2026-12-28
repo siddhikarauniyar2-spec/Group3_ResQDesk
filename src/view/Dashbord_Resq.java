@@ -31,22 +31,22 @@ public class Dashbord_Resq extends javax.swing.JFrame {
         pnlSidebar = new javax.swing.JPanel();
         lblLogo = new javax.swing.JLabel();
         sepTop = new javax.swing.JSeparator();
-        btnDashbord1 = new javax.swing.JButton();
+        btnDashboard = new javax.swing.JButton();
         btnIncident = new javax.swing.JButton();
-        btnAidREquest1 = new javax.swing.JButton();
+        btnAidRequests = new javax.swing.JButton();
         btnInventory = new javax.swing.JButton();
         btnAllocation = new javax.swing.JButton();
         btnShelters = new javax.swing.JButton();
-        btnVolunteer1 = new javax.swing.JButton();
-        btnDonation = new javax.swing.JButton();
-        btnReport1 = new javax.swing.JButton();
+        btnVolunteers = new javax.swing.JButton();
+        btnDonations = new javax.swing.JButton();
+        btnReports = new javax.swing.JButton();
         lblDashboardActiveBackground = new javax.swing.JLabel();
-        sepmiddle = new javax.swing.JSeparator();
-        btnProfile1 = new javax.swing.JButton();
-        sepbottom = new javax.swing.JSeparator();
+        sepMiddle = new javax.swing.JSeparator();
         btnProfile = new javax.swing.JButton();
+        sepBottom = new javax.swing.JSeparator();
+        btnLogout = new javax.swing.JButton();
         pnlTopBar = new javax.swing.JPanel();
-        lblSEarchicon = new javax.swing.JLabel();
+        lblSearchIcon = new javax.swing.JLabel();
         txtSearch = new javax.swing.JTextField();
         lblSearchBackground = new javax.swing.JLabel();
         btnFilters = new javax.swing.JButton();
@@ -58,48 +58,48 @@ public class Dashbord_Resq extends javax.swing.JFrame {
         lblUserRole = new javax.swing.JLabel();
         pnlContent = new javax.swing.JPanel();
         lblTitle = new javax.swing.JLabel();
-        lblSubTitle = new javax.swing.JLabel();
-        pnlINcident = new javax.swing.JPanel();
-        lblIncidentIcon1 = new javax.swing.JLabel();
-        lblIncidentValue1 = new javax.swing.JLabel();
-        lblincidentText1 = new javax.swing.JLabel();
+        lblSubtitle = new javax.swing.JLabel();
+        pnlCardIncidents = new javax.swing.JPanel();
+        lblIncidentsIcon = new javax.swing.JLabel();
+        lblIncidentsValue = new javax.swing.JLabel();
+        lblIncidentsText = new javax.swing.JLabel();
         lblIncidentsBackground = new javax.swing.JLabel();
-        pnlIncident2 = new javax.swing.JPanel();
-        lblrRequestIcon1 = new javax.swing.JLabel();
-        lblRequestValue1 = new javax.swing.JLabel();
-        lblRequestText1 = new javax.swing.JLabel();
+        pnlCardRequests = new javax.swing.JPanel();
+        lblRequestsIcon = new javax.swing.JLabel();
+        lblRequestsValue = new javax.swing.JLabel();
+        lblRequestsText = new javax.swing.JLabel();
         lblRequestsBackground = new javax.swing.JLabel();
-        pnlLowStock1 = new javax.swing.JPanel();
-        lblLowStockIcon1 = new javax.swing.JLabel();
-        lblLowStockValue1 = new javax.swing.JLabel();
-        lblLowStockText1 = new javax.swing.JLabel();
+        pnlCardLowStock = new javax.swing.JPanel();
+        lblLowStockIcon = new javax.swing.JLabel();
+        lblLowStockValue = new javax.swing.JLabel();
+        lblLowStockText = new javax.swing.JLabel();
         lblLowStockBackground = new javax.swing.JLabel();
-        pnlShelter1 = new javax.swing.JPanel();
-        lblshelterIcon = new javax.swing.JLabel();
-        lblShelterValue1 = new javax.swing.JLabel();
-        lblShelterText1 = new javax.swing.JLabel();
+        pnlCardShelter = new javax.swing.JPanel();
+        lblShelterIcon = new javax.swing.JLabel();
+        lblShelterValue = new javax.swing.JLabel();
+        lblShelterText = new javax.swing.JLabel();
         lblShelterBackground = new javax.swing.JLabel();
-        pnlVolunteer1 = new javax.swing.JPanel();
-        lblolunteerIcon1 = new javax.swing.JLabel();
-        lblVolunteerValue1 = new javax.swing.JLabel();
-        lblVoluneerText1 = new javax.swing.JLabel();
-        lblVolunteerBackground = new javax.swing.JLabel();
-        pnlDistribut = new javax.swing.JPanel();
-        lblDistribute = new javax.swing.JLabel();
-        lblDistributeValue = new javax.swing.JLabel();
-        lblDistributeText = new javax.swing.JLabel();
+        pnlCardVolunteers = new javax.swing.JPanel();
+        lblVolunteersIcon = new javax.swing.JLabel();
+        lblVolunteersValue = new javax.swing.JLabel();
+        lblVolunteersText = new javax.swing.JLabel();
+        lblVolunteersBackground = new javax.swing.JLabel();
+        pnlCardDistributed = new javax.swing.JPanel();
+        lblDistributedIcon = new javax.swing.JLabel();
+        lblDistributedValue = new javax.swing.JLabel();
+        lblDistributedText = new javax.swing.JLabel();
         lblDistributedBackground = new javax.swing.JLabel();
-        pnlUrgentRequest1 = new javax.swing.JPanel();
-        lblTitleUrgentrequest1 = new javax.swing.JLabel();
-        lblViewAllRequest1 = new javax.swing.JLabel();
-        jScrollPane10 = new javax.swing.JScrollPane();
-        tblUrgentRequest1 = new javax.swing.JTable();
+        pnlUrgentRequests = new javax.swing.JPanel();
+        lblUrgentTitle = new javax.swing.JLabel();
+        lblViewAllRequests = new javax.swing.JLabel();
+        scrUrgentRequests = new javax.swing.JScrollPane();
+        tblUrgentRequests = new javax.swing.JTable();
         lblUrgentBackground = new javax.swing.JLabel();
         pnlShelterOccupancy = new javax.swing.JPanel();
-        lblTitleShelterOccupancy = new javax.swing.JLabel();
-        lblViewAllShelterOccupancy = new javax.swing.JLabel();
-        jScrollPane9 = new javax.swing.JScrollPane();
-        tblShelterOccupancy = new javax.swing.JTable();
+        lblShelterTitle = new javax.swing.JLabel();
+        lblViewAllShelters = new javax.swing.JLabel();
+        scrShelters = new javax.swing.JScrollPane();
+        tblShelters = new javax.swing.JTable();
         lblOccupancyBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -123,21 +123,21 @@ public class Dashbord_Resq extends javax.swing.JFrame {
         sepTop.setName("sepTop");
         pnlSidebar.add(sepTop, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 108, 184, 2));
 
-        btnDashbord1.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        btnDashbord1.setForeground(new java.awt.Color(255, 255, 255));
-        btnDashbord1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_menu_dashboard.png")));
-        btnDashbord1.setText("Dashboard");
-        btnDashbord1.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 11, 0, 0));
-        btnDashbord1.setBorderPainted(false);
-        btnDashbord1.setContentAreaFilled(false);
-        btnDashbord1.setFocusPainted(false);
-        btnDashbord1.setOpaque(false);
-        btnDashbord1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnDashbord1.setIconTextGap(9);
-        btnDashbord1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnDashbord1.setName("btnDashbord1");
-        btnDashbord1.addActionListener(this::btnDashbord1ActionPerformed);
-        pnlSidebar.add(btnDashbord1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 119, 184, 36));
+        btnDashboard.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        btnDashboard.setForeground(new java.awt.Color(255, 255, 255));
+        btnDashboard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_menu_dashboard.png")));
+        btnDashboard.setText("Dashboard");
+        btnDashboard.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 11, 0, 0));
+        btnDashboard.setBorderPainted(false);
+        btnDashboard.setContentAreaFilled(false);
+        btnDashboard.setFocusPainted(false);
+        btnDashboard.setOpaque(false);
+        btnDashboard.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnDashboard.setIconTextGap(9);
+        btnDashboard.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnDashboard.setName("btnDashboard");
+        btnDashboard.addActionListener(this::btnDashboardActionPerformed);
+        pnlSidebar.add(btnDashboard, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 119, 184, 36));
 
         btnIncident.setFont(new java.awt.Font("Segoe UI", 0, 14));
         btnIncident.setForeground(new java.awt.Color(33, 40, 41));
@@ -155,21 +155,21 @@ public class Dashbord_Resq extends javax.swing.JFrame {
         btnIncident.addActionListener(this::btnIncidentActionPerformed);
         pnlSidebar.add(btnIncident, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 165, 184, 36));
 
-        btnAidREquest1.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        btnAidREquest1.setForeground(new java.awt.Color(33, 40, 41));
-        btnAidREquest1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_menu_aid_requests.png")));
-        btnAidREquest1.setText("Aid Requests");
-        btnAidREquest1.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 11, 0, 0));
-        btnAidREquest1.setBorderPainted(false);
-        btnAidREquest1.setContentAreaFilled(false);
-        btnAidREquest1.setFocusPainted(false);
-        btnAidREquest1.setOpaque(false);
-        btnAidREquest1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnAidREquest1.setIconTextGap(9);
-        btnAidREquest1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnAidREquest1.setName("btnAidREquest1");
-        btnAidREquest1.addActionListener(this::btnAidREquest1ActionPerformed);
-        pnlSidebar.add(btnAidREquest1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 211, 184, 36));
+        btnAidRequests.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        btnAidRequests.setForeground(new java.awt.Color(33, 40, 41));
+        btnAidRequests.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_menu_aid_requests.png")));
+        btnAidRequests.setText("Aid Requests");
+        btnAidRequests.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 11, 0, 0));
+        btnAidRequests.setBorderPainted(false);
+        btnAidRequests.setContentAreaFilled(false);
+        btnAidRequests.setFocusPainted(false);
+        btnAidRequests.setOpaque(false);
+        btnAidRequests.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnAidRequests.setIconTextGap(9);
+        btnAidRequests.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnAidRequests.setName("btnAidRequests");
+        btnAidRequests.addActionListener(this::btnAidRequestsActionPerformed);
+        pnlSidebar.add(btnAidRequests, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 211, 184, 36));
 
         btnInventory.setFont(new java.awt.Font("Segoe UI", 0, 14));
         btnInventory.setForeground(new java.awt.Color(33, 40, 41));
@@ -219,91 +219,69 @@ public class Dashbord_Resq extends javax.swing.JFrame {
         btnShelters.addActionListener(this::btnSheltersActionPerformed);
         pnlSidebar.add(btnShelters, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 349, 184, 36));
 
-        btnVolunteer1.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        btnVolunteer1.setForeground(new java.awt.Color(33, 40, 41));
-        btnVolunteer1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_menu_volunteers.png")));
-        btnVolunteer1.setText("Volunteers");
-        btnVolunteer1.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 11, 0, 0));
-        btnVolunteer1.setBorderPainted(false);
-        btnVolunteer1.setContentAreaFilled(false);
-        btnVolunteer1.setFocusPainted(false);
-        btnVolunteer1.setOpaque(false);
-        btnVolunteer1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnVolunteer1.setIconTextGap(9);
-        btnVolunteer1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnVolunteer1.setName("btnVolunteer1");
-        btnVolunteer1.addActionListener(this::btnVolunteer1ActionPerformed);
-        pnlSidebar.add(btnVolunteer1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 395, 184, 36));
+        btnVolunteers.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        btnVolunteers.setForeground(new java.awt.Color(33, 40, 41));
+        btnVolunteers.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_menu_volunteers.png")));
+        btnVolunteers.setText("Volunteers");
+        btnVolunteers.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 11, 0, 0));
+        btnVolunteers.setBorderPainted(false);
+        btnVolunteers.setContentAreaFilled(false);
+        btnVolunteers.setFocusPainted(false);
+        btnVolunteers.setOpaque(false);
+        btnVolunteers.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnVolunteers.setIconTextGap(9);
+        btnVolunteers.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnVolunteers.setName("btnVolunteers");
+        btnVolunteers.addActionListener(this::btnVolunteersActionPerformed);
+        pnlSidebar.add(btnVolunteers, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 395, 184, 36));
 
-        btnDonation.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        btnDonation.setForeground(new java.awt.Color(33, 40, 41));
-        btnDonation.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_menu_donations.png")));
-        btnDonation.setText("Donations");
-        btnDonation.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 11, 0, 0));
-        btnDonation.setBorderPainted(false);
-        btnDonation.setContentAreaFilled(false);
-        btnDonation.setFocusPainted(false);
-        btnDonation.setOpaque(false);
-        btnDonation.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnDonation.setIconTextGap(9);
-        btnDonation.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnDonation.setName("btnDonation");
-        btnDonation.addActionListener(this::btnDonationActionPerformed);
-        pnlSidebar.add(btnDonation, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 441, 184, 36));
+        btnDonations.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        btnDonations.setForeground(new java.awt.Color(33, 40, 41));
+        btnDonations.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_menu_donations.png")));
+        btnDonations.setText("Donations");
+        btnDonations.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 11, 0, 0));
+        btnDonations.setBorderPainted(false);
+        btnDonations.setContentAreaFilled(false);
+        btnDonations.setFocusPainted(false);
+        btnDonations.setOpaque(false);
+        btnDonations.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnDonations.setIconTextGap(9);
+        btnDonations.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnDonations.setName("btnDonations");
+        btnDonations.addActionListener(this::btnDonationsActionPerformed);
+        pnlSidebar.add(btnDonations, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 441, 184, 36));
 
-        btnReport1.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        btnReport1.setForeground(new java.awt.Color(33, 40, 41));
-        btnReport1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_menu_reports.png")));
-        btnReport1.setText("Reports");
-        btnReport1.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 11, 0, 0));
-        btnReport1.setBorderPainted(false);
-        btnReport1.setContentAreaFilled(false);
-        btnReport1.setFocusPainted(false);
-        btnReport1.setOpaque(false);
-        btnReport1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnReport1.setIconTextGap(9);
-        btnReport1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnReport1.setName("btnReport1");
-        btnReport1.addActionListener(this::btnReport1ActionPerformed);
-        pnlSidebar.add(btnReport1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 487, 184, 36));
+        btnReports.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        btnReports.setForeground(new java.awt.Color(33, 40, 41));
+        btnReports.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_menu_reports.png")));
+        btnReports.setText("Reports");
+        btnReports.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 11, 0, 0));
+        btnReports.setBorderPainted(false);
+        btnReports.setContentAreaFilled(false);
+        btnReports.setFocusPainted(false);
+        btnReports.setOpaque(false);
+        btnReports.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnReports.setIconTextGap(9);
+        btnReports.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnReports.setName("btnReports");
+        btnReports.addActionListener(this::btnReportsActionPerformed);
+        pnlSidebar.add(btnReports, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 487, 184, 36));
 
         lblDashboardActiveBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_figma_active.png")));
         lblDashboardActiveBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblDashboardActiveBackground.setName("lblDashboardActiveBackground");
         pnlSidebar.add(lblDashboardActiveBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 119, 184, 36));
 
-        sepmiddle.setForeground(new java.awt.Color(220, 228, 219));
-        sepmiddle.setBackground(new java.awt.Color(220, 228, 219));
-        sepmiddle.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 0, 0, 0, new java.awt.Color(220, 228, 219)));
-        sepmiddle.setName("sepmiddle");
-        pnlSidebar.add(sepmiddle, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 527, 184, 2));
-
-        btnProfile1.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        btnProfile1.setForeground(new java.awt.Color(33, 40, 41));
-        btnProfile1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_menu_profile.png")));
-        btnProfile1.setText("Profile & Settings");
-        btnProfile1.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 11, 0, 0));
-        btnProfile1.setBorderPainted(false);
-        btnProfile1.setContentAreaFilled(false);
-        btnProfile1.setFocusPainted(false);
-        btnProfile1.setOpaque(false);
-        btnProfile1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnProfile1.setIconTextGap(9);
-        btnProfile1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnProfile1.setName("btnProfile1");
-        btnProfile1.addActionListener(this::btnProfile1ActionPerformed);
-        pnlSidebar.add(btnProfile1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 535, 184, 36));
-
-        sepbottom.setForeground(new java.awt.Color(220, 228, 219));
-        sepbottom.setBackground(new java.awt.Color(220, 228, 219));
-        sepbottom.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 0, 0, 0, new java.awt.Color(220, 228, 219)));
-        sepbottom.setName("sepbottom");
-        pnlSidebar.add(sepbottom, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 690, 184, 2));
+        sepMiddle.setForeground(new java.awt.Color(220, 228, 219));
+        sepMiddle.setBackground(new java.awt.Color(220, 228, 219));
+        sepMiddle.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 0, 0, 0, new java.awt.Color(220, 228, 219)));
+        sepMiddle.setName("sepMiddle");
+        pnlSidebar.add(sepMiddle, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 527, 184, 2));
 
         btnProfile.setFont(new java.awt.Font("Segoe UI", 0, 14));
         btnProfile.setForeground(new java.awt.Color(33, 40, 41));
-        btnProfile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_menu_logout.png")));
-        btnProfile.setText("Log Out");
+        btnProfile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_menu_profile.png")));
+        btnProfile.setText("Profile & Settings");
         btnProfile.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 11, 0, 0));
         btnProfile.setBorderPainted(false);
         btnProfile.setContentAreaFilled(false);
@@ -314,7 +292,29 @@ public class Dashbord_Resq extends javax.swing.JFrame {
         btnProfile.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnProfile.setName("btnProfile");
         btnProfile.addActionListener(this::btnProfileActionPerformed);
-        pnlSidebar.add(btnProfile, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 703, 184, 36));
+        pnlSidebar.add(btnProfile, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 535, 184, 36));
+
+        sepBottom.setForeground(new java.awt.Color(220, 228, 219));
+        sepBottom.setBackground(new java.awt.Color(220, 228, 219));
+        sepBottom.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 0, 0, 0, new java.awt.Color(220, 228, 219)));
+        sepBottom.setName("sepBottom");
+        pnlSidebar.add(sepBottom, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 690, 184, 2));
+
+        btnLogout.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        btnLogout.setForeground(new java.awt.Color(33, 40, 41));
+        btnLogout.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_menu_logout.png")));
+        btnLogout.setText("Log Out");
+        btnLogout.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 11, 0, 0));
+        btnLogout.setBorderPainted(false);
+        btnLogout.setContentAreaFilled(false);
+        btnLogout.setFocusPainted(false);
+        btnLogout.setOpaque(false);
+        btnLogout.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnLogout.setIconTextGap(9);
+        btnLogout.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnLogout.setName("btnLogout");
+        btnLogout.addActionListener(this::btnLogoutActionPerformed);
+        pnlSidebar.add(btnLogout, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 703, 184, 36));
         getContentPane().add(pnlSidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 207, 754));
 
         pnlTopBar.setBackground(new java.awt.Color(255, 255, 255));
@@ -322,10 +322,10 @@ public class Dashbord_Resq extends javax.swing.JFrame {
         pnlTopBar.setName("pnlTopBar");
         pnlTopBar.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblSEarchicon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_search.png")));
-        lblSEarchicon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblSEarchicon.setName("lblSEarchicon");
-        pnlTopBar.add(lblSEarchicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(43, 20, 16, 16));
+        lblSearchIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_search.png")));
+        lblSearchIcon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblSearchIcon.setName("lblSearchIcon");
+        pnlTopBar.add(lblSearchIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(43, 20, 16, 16));
 
         txtSearch.setFont(new java.awt.Font("Segoe UI", 0, 13));
         txtSearch.setForeground(new java.awt.Color(102, 114, 107));
@@ -414,263 +414,263 @@ public class Dashbord_Resq extends javax.swing.JFrame {
         lblTitle.setName("lblTitle");
         pnlContent.add(lblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 25, 400, 32));
 
-        lblSubTitle.setFont(new java.awt.Font("Segoe UI", 0, 15));
-        lblSubTitle.setForeground(new java.awt.Color(102, 114, 107));
-        lblSubTitle.setText("Overview of relief operations");
-        lblSubTitle.setName("lblSubTitle");
-        pnlContent.add(lblSubTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 57, 400, 22));
+        lblSubtitle.setFont(new java.awt.Font("Segoe UI", 0, 15));
+        lblSubtitle.setForeground(new java.awt.Color(102, 114, 107));
+        lblSubtitle.setText("Overview of relief operations");
+        lblSubtitle.setName("lblSubtitle");
+        pnlContent.add(lblSubtitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 57, 400, 22));
 
-        pnlINcident.setOpaque(false);
-        pnlINcident.setName("pnlINcident");
-        pnlINcident.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlCardIncidents.setOpaque(false);
+        pnlCardIncidents.setName("pnlCardIncidents");
+        pnlCardIncidents.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblIncidentIcon1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_card_incidents.png")));
-        lblIncidentIcon1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblIncidentIcon1.setName("lblIncidentIcon1");
-        pnlINcident.add(lblIncidentIcon1, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 21, 42, 42));
+        lblIncidentsIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_card_incidents.png")));
+        lblIncidentsIcon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblIncidentsIcon.setName("lblIncidentsIcon");
+        pnlCardIncidents.add(lblIncidentsIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 21, 42, 42));
 
-        lblIncidentValue1.setFont(new java.awt.Font("Segoe UI", 1, 26));
-        lblIncidentValue1.setForeground(new java.awt.Color(207, 48, 40));
-        lblIncidentValue1.setText("5");
-        lblIncidentValue1.setName("lblIncidentValue1");
-        pnlINcident.add(lblIncidentValue1, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 10, 232, 34));
+        lblIncidentsValue.setFont(new java.awt.Font("Segoe UI", 1, 26));
+        lblIncidentsValue.setForeground(new java.awt.Color(207, 48, 40));
+        lblIncidentsValue.setText("5");
+        lblIncidentsValue.setName("lblIncidentsValue");
+        pnlCardIncidents.add(lblIncidentsValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 10, 232, 34));
 
-        lblincidentText1.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        lblincidentText1.setForeground(new java.awt.Color(102, 114, 107));
-        lblincidentText1.setText("Active Incidents");
-        lblincidentText1.setName("lblincidentText1");
-        pnlINcident.add(lblincidentText1, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 48, 240, 20));
+        lblIncidentsText.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        lblIncidentsText.setForeground(new java.awt.Color(102, 114, 107));
+        lblIncidentsText.setText("Active Incidents");
+        lblIncidentsText.setName("lblIncidentsText");
+        pnlCardIncidents.add(lblIncidentsText, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 48, 240, 20));
 
         lblIncidentsBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_figma_card.png")));
         lblIncidentsBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblIncidentsBackground.setName("lblIncidentsBackground");
-        pnlINcident.add(lblIncidentsBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 324, 83));
-        pnlContent.add(pnlINcident, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 107, 324, 83));
+        pnlCardIncidents.add(lblIncidentsBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 324, 83));
+        pnlContent.add(pnlCardIncidents, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 107, 324, 83));
 
-        pnlIncident2.setOpaque(false);
-        pnlIncident2.setName("pnlIncident2");
-        pnlIncident2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlCardRequests.setOpaque(false);
+        pnlCardRequests.setName("pnlCardRequests");
+        pnlCardRequests.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblrRequestIcon1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_card_requests.png")));
-        lblrRequestIcon1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblrRequestIcon1.setName("lblrRequestIcon1");
-        pnlIncident2.add(lblrRequestIcon1, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 21, 42, 42));
+        lblRequestsIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_card_requests.png")));
+        lblRequestsIcon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblRequestsIcon.setName("lblRequestsIcon");
+        pnlCardRequests.add(lblRequestsIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 21, 42, 42));
 
-        lblRequestValue1.setFont(new java.awt.Font("Segoe UI", 1, 26));
-        lblRequestValue1.setForeground(new java.awt.Color(0, 84, 168));
-        lblRequestValue1.setText("12");
-        lblRequestValue1.setName("lblRequestValue1");
-        pnlIncident2.add(lblRequestValue1, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 10, 232, 34));
+        lblRequestsValue.setFont(new java.awt.Font("Segoe UI", 1, 26));
+        lblRequestsValue.setForeground(new java.awt.Color(0, 84, 168));
+        lblRequestsValue.setText("12");
+        lblRequestsValue.setName("lblRequestsValue");
+        pnlCardRequests.add(lblRequestsValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 10, 232, 34));
 
-        lblRequestText1.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        lblRequestText1.setForeground(new java.awt.Color(102, 114, 107));
-        lblRequestText1.setText("Pending Requests");
-        lblRequestText1.setName("lblRequestText1");
-        pnlIncident2.add(lblRequestText1, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 48, 240, 20));
+        lblRequestsText.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        lblRequestsText.setForeground(new java.awt.Color(102, 114, 107));
+        lblRequestsText.setText("Pending Requests");
+        lblRequestsText.setName("lblRequestsText");
+        pnlCardRequests.add(lblRequestsText, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 48, 240, 20));
 
         lblRequestsBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_figma_card.png")));
         lblRequestsBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblRequestsBackground.setName("lblRequestsBackground");
-        pnlIncident2.add(lblRequestsBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 324, 83));
-        pnlContent.add(pnlIncident2, new org.netbeans.lib.awtextra.AbsoluteConstraints(375, 107, 324, 83));
+        pnlCardRequests.add(lblRequestsBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 324, 83));
+        pnlContent.add(pnlCardRequests, new org.netbeans.lib.awtextra.AbsoluteConstraints(375, 107, 324, 83));
 
-        pnlLowStock1.setOpaque(false);
-        pnlLowStock1.setName("pnlLowStock1");
-        pnlLowStock1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlCardLowStock.setOpaque(false);
+        pnlCardLowStock.setName("pnlCardLowStock");
+        pnlCardLowStock.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblLowStockIcon1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_card_lowstock.png")));
-        lblLowStockIcon1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblLowStockIcon1.setName("lblLowStockIcon1");
-        pnlLowStock1.add(lblLowStockIcon1, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 21, 42, 42));
+        lblLowStockIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_card_lowstock.png")));
+        lblLowStockIcon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblLowStockIcon.setName("lblLowStockIcon");
+        pnlCardLowStock.add(lblLowStockIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 21, 42, 42));
 
-        lblLowStockValue1.setFont(new java.awt.Font("Segoe UI", 1, 26));
-        lblLowStockValue1.setForeground(new java.awt.Color(153, 92, 0));
-        lblLowStockValue1.setText("3");
-        lblLowStockValue1.setName("lblLowStockValue1");
-        pnlLowStock1.add(lblLowStockValue1, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 10, 232, 34));
+        lblLowStockValue.setFont(new java.awt.Font("Segoe UI", 1, 26));
+        lblLowStockValue.setForeground(new java.awt.Color(153, 92, 0));
+        lblLowStockValue.setText("3");
+        lblLowStockValue.setName("lblLowStockValue");
+        pnlCardLowStock.add(lblLowStockValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 10, 232, 34));
 
-        lblLowStockText1.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        lblLowStockText1.setForeground(new java.awt.Color(102, 114, 107));
-        lblLowStockText1.setText("Low-Stock Items");
-        lblLowStockText1.setName("lblLowStockText1");
-        pnlLowStock1.add(lblLowStockText1, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 48, 240, 20));
+        lblLowStockText.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        lblLowStockText.setForeground(new java.awt.Color(102, 114, 107));
+        lblLowStockText.setText("Low-Stock Items");
+        lblLowStockText.setName("lblLowStockText");
+        pnlCardLowStock.add(lblLowStockText, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 48, 240, 20));
 
         lblLowStockBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_figma_card.png")));
         lblLowStockBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblLowStockBackground.setName("lblLowStockBackground");
-        pnlLowStock1.add(lblLowStockBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 324, 83));
-        pnlContent.add(pnlLowStock1, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 107, 324, 83));
+        pnlCardLowStock.add(lblLowStockBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 324, 83));
+        pnlContent.add(pnlCardLowStock, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 107, 324, 83));
 
-        pnlShelter1.setOpaque(false);
-        pnlShelter1.setName("pnlShelter1");
-        pnlShelter1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlCardShelter.setOpaque(false);
+        pnlCardShelter.setName("pnlCardShelter");
+        pnlCardShelter.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblshelterIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_card_shelter.png")));
-        lblshelterIcon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblshelterIcon.setName("lblshelterIcon");
-        pnlShelter1.add(lblshelterIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 21, 42, 42));
+        lblShelterIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_card_shelter.png")));
+        lblShelterIcon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblShelterIcon.setName("lblShelterIcon");
+        pnlCardShelter.add(lblShelterIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 21, 42, 42));
 
-        lblShelterValue1.setFont(new java.awt.Font("Segoe UI", 1, 26));
-        lblShelterValue1.setForeground(new java.awt.Color(24, 94, 60));
-        lblShelterValue1.setText("65");
-        lblShelterValue1.setName("lblShelterValue1");
-        pnlShelter1.add(lblShelterValue1, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 10, 232, 34));
+        lblShelterValue.setFont(new java.awt.Font("Segoe UI", 1, 26));
+        lblShelterValue.setForeground(new java.awt.Color(24, 94, 60));
+        lblShelterValue.setText("65");
+        lblShelterValue.setName("lblShelterValue");
+        pnlCardShelter.add(lblShelterValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 10, 232, 34));
 
-        lblShelterText1.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        lblShelterText1.setForeground(new java.awt.Color(102, 114, 107));
-        lblShelterText1.setText("Shelter Space Left");
-        lblShelterText1.setName("lblShelterText1");
-        pnlShelter1.add(lblShelterText1, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 48, 240, 20));
+        lblShelterText.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        lblShelterText.setForeground(new java.awt.Color(102, 114, 107));
+        lblShelterText.setText("Shelter Space Left");
+        lblShelterText.setName("lblShelterText");
+        pnlCardShelter.add(lblShelterText, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 48, 240, 20));
 
         lblShelterBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_figma_card.png")));
         lblShelterBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblShelterBackground.setName("lblShelterBackground");
-        pnlShelter1.add(lblShelterBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 324, 83));
-        pnlContent.add(pnlShelter1, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 213, 324, 83));
+        pnlCardShelter.add(lblShelterBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 324, 83));
+        pnlContent.add(pnlCardShelter, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 213, 324, 83));
 
-        pnlVolunteer1.setOpaque(false);
-        pnlVolunteer1.setName("pnlVolunteer1");
-        pnlVolunteer1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlCardVolunteers.setOpaque(false);
+        pnlCardVolunteers.setName("pnlCardVolunteers");
+        pnlCardVolunteers.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblolunteerIcon1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_card_volunteers.png")));
-        lblolunteerIcon1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblolunteerIcon1.setName("lblolunteerIcon1");
-        pnlVolunteer1.add(lblolunteerIcon1, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 21, 42, 42));
+        lblVolunteersIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_card_volunteers.png")));
+        lblVolunteersIcon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblVolunteersIcon.setName("lblVolunteersIcon");
+        pnlCardVolunteers.add(lblVolunteersIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 21, 42, 42));
 
-        lblVolunteerValue1.setFont(new java.awt.Font("Segoe UI", 1, 26));
-        lblVolunteerValue1.setForeground(new java.awt.Color(0, 84, 168));
-        lblVolunteerValue1.setText("18");
-        lblVolunteerValue1.setName("lblVolunteerValue1");
-        pnlVolunteer1.add(lblVolunteerValue1, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 10, 232, 34));
+        lblVolunteersValue.setFont(new java.awt.Font("Segoe UI", 1, 26));
+        lblVolunteersValue.setForeground(new java.awt.Color(0, 84, 168));
+        lblVolunteersValue.setText("18");
+        lblVolunteersValue.setName("lblVolunteersValue");
+        pnlCardVolunteers.add(lblVolunteersValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 10, 232, 34));
 
-        lblVoluneerText1.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        lblVoluneerText1.setForeground(new java.awt.Color(102, 114, 107));
-        lblVoluneerText1.setText("Volunteers Assigned");
-        lblVoluneerText1.setName("lblVoluneerText1");
-        pnlVolunteer1.add(lblVoluneerText1, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 48, 240, 20));
+        lblVolunteersText.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        lblVolunteersText.setForeground(new java.awt.Color(102, 114, 107));
+        lblVolunteersText.setText("Volunteers Assigned");
+        lblVolunteersText.setName("lblVolunteersText");
+        pnlCardVolunteers.add(lblVolunteersText, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 48, 240, 20));
 
-        lblVolunteerBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_figma_card.png")));
-        lblVolunteerBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblVolunteerBackground.setName("lblVolunteerBackground");
-        pnlVolunteer1.add(lblVolunteerBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 324, 83));
-        pnlContent.add(pnlVolunteer1, new org.netbeans.lib.awtextra.AbsoluteConstraints(375, 213, 324, 83));
+        lblVolunteersBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_figma_card.png")));
+        lblVolunteersBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblVolunteersBackground.setName("lblVolunteersBackground");
+        pnlCardVolunteers.add(lblVolunteersBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 324, 83));
+        pnlContent.add(pnlCardVolunteers, new org.netbeans.lib.awtextra.AbsoluteConstraints(375, 213, 324, 83));
 
-        pnlDistribut.setOpaque(false);
-        pnlDistribut.setName("pnlDistribut");
-        pnlDistribut.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlCardDistributed.setOpaque(false);
+        pnlCardDistributed.setName("pnlCardDistributed");
+        pnlCardDistributed.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblDistribute.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_card_distributed.png")));
-        lblDistribute.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblDistribute.setName("lblDistribute");
-        pnlDistribut.add(lblDistribute, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 21, 42, 42));
+        lblDistributedIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_card_distributed.png")));
+        lblDistributedIcon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblDistributedIcon.setName("lblDistributedIcon");
+        pnlCardDistributed.add(lblDistributedIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 21, 42, 42));
 
-        lblDistributeValue.setFont(new java.awt.Font("Segoe UI", 1, 26));
-        lblDistributeValue.setForeground(new java.awt.Color(24, 94, 60));
-        lblDistributeValue.setText("280");
-        lblDistributeValue.setName("lblDistributeValue");
-        pnlDistribut.add(lblDistributeValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 10, 232, 34));
+        lblDistributedValue.setFont(new java.awt.Font("Segoe UI", 1, 26));
+        lblDistributedValue.setForeground(new java.awt.Color(24, 94, 60));
+        lblDistributedValue.setText("280");
+        lblDistributedValue.setName("lblDistributedValue");
+        pnlCardDistributed.add(lblDistributedValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 10, 232, 34));
 
-        lblDistributeText.setFont(new java.awt.Font("Segoe UI", 0, 14));
-        lblDistributeText.setForeground(new java.awt.Color(102, 114, 107));
-        lblDistributeText.setText("Items Distributed");
-        lblDistributeText.setName("lblDistributeText");
-        pnlDistribut.add(lblDistributeText, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 48, 240, 20));
+        lblDistributedText.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        lblDistributedText.setForeground(new java.awt.Color(102, 114, 107));
+        lblDistributedText.setText("Items Distributed");
+        lblDistributedText.setName("lblDistributedText");
+        pnlCardDistributed.add(lblDistributedText, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 48, 240, 20));
 
         lblDistributedBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_figma_card.png")));
         lblDistributedBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblDistributedBackground.setName("lblDistributedBackground");
-        pnlDistribut.add(lblDistributedBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 324, 83));
-        pnlContent.add(pnlDistribut, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 213, 324, 83));
+        pnlCardDistributed.add(lblDistributedBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 324, 83));
+        pnlContent.add(pnlCardDistributed, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 213, 324, 83));
 
-        pnlUrgentRequest1.setOpaque(false);
-        pnlUrgentRequest1.setName("pnlUrgentRequest1");
-        pnlUrgentRequest1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlUrgentRequests.setOpaque(false);
+        pnlUrgentRequests.setName("pnlUrgentRequests");
+        pnlUrgentRequests.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblTitleUrgentrequest1.setFont(new java.awt.Font("Segoe UI", 1, 15));
-        lblTitleUrgentrequest1.setForeground(new java.awt.Color(24, 94, 60));
-        lblTitleUrgentrequest1.setText("Urgent Aid Requests");
-        lblTitleUrgentrequest1.setName("lblTitleUrgentrequest1");
-        pnlUrgentRequest1.add(lblTitleUrgentrequest1, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 23, 320, 27));
+        lblUrgentTitle.setFont(new java.awt.Font("Segoe UI", 1, 15));
+        lblUrgentTitle.setForeground(new java.awt.Color(24, 94, 60));
+        lblUrgentTitle.setText("Urgent Aid Requests");
+        lblUrgentTitle.setName("lblUrgentTitle");
+        pnlUrgentRequests.add(lblUrgentTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 23, 320, 27));
 
-        lblViewAllRequest1.setFont(new java.awt.Font("Segoe UI", 0, 12));
-        lblViewAllRequest1.setForeground(new java.awt.Color(24, 94, 60));
-        lblViewAllRequest1.setText("View all");
-        lblViewAllRequest1.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        lblViewAllRequest1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        lblViewAllRequest1.setName("lblViewAllRequest1");
-        pnlUrgentRequest1.add(lblViewAllRequest1, new org.netbeans.lib.awtextra.AbsoluteConstraints(374, 23, 92, 24));
+        lblViewAllRequests.setFont(new java.awt.Font("Segoe UI", 0, 12));
+        lblViewAllRequests.setForeground(new java.awt.Color(24, 94, 60));
+        lblViewAllRequests.setText("View all");
+        lblViewAllRequests.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblViewAllRequests.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lblViewAllRequests.setName("lblViewAllRequests");
+        pnlUrgentRequests.add(lblViewAllRequests, new org.netbeans.lib.awtextra.AbsoluteConstraints(374, 23, 92, 24));
 
-        jScrollPane10.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        jScrollPane10.setOpaque(true);
-        jScrollPane10.setBackground(new java.awt.Color(255, 255, 255));
-        jScrollPane10.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
-        jScrollPane10.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        jScrollPane10.setName("jScrollPane10");
+        scrUrgentRequests.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        scrUrgentRequests.setOpaque(true);
+        scrUrgentRequests.setBackground(new java.awt.Color(255, 255, 255));
+        scrUrgentRequests.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
+        scrUrgentRequests.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        scrUrgentRequests.setName("scrUrgentRequests");
 
-        tblUrgentRequest1.setBackground(new java.awt.Color(255, 255, 255));
-        tblUrgentRequest1.setFont(new java.awt.Font("Segoe UI", 0, 13));
-        tblUrgentRequest1.setForeground(new java.awt.Color(33, 40, 41));
-        tblUrgentRequest1.setModel(new javax.swing.table.DefaultTableModel(new Object[][] {{"AR-001", "Sita Rai", "Food", "Urgent"}, {"AR-002", "Hari Gurung", "Medicine", "Urgent"}, {"AR-003", "Gita Magar", "Water", "Urgent"}, {"AR-004", "Rina Lama", "Shelter", "Urgent"}}, new String[] {"ID", "Requester", "Aid Type", "Priority"}) {
+        tblUrgentRequests.setBackground(new java.awt.Color(255, 255, 255));
+        tblUrgentRequests.setFont(new java.awt.Font("Segoe UI", 0, 13));
+        tblUrgentRequests.setForeground(new java.awt.Color(33, 40, 41));
+        tblUrgentRequests.setModel(new javax.swing.table.DefaultTableModel(new Object[][] {{"AR-001", "Sita Rai", "Food", "Urgent"}, {"AR-002", "Hari Gurung", "Medicine", "Urgent"}, {"AR-003", "Gita Magar", "Water", "Urgent"}, {"AR-004", "Rina Lama", "Shelter", "Urgent"}}, new String[] {"ID", "Requester", "Aid Type", "Priority"}) {
             boolean[] canEdit = new boolean[] {false, false, false, false};
             public boolean isCellEditable(int rowIndex, int columnIndex) { return canEdit[columnIndex]; }
         });
-        tblUrgentRequest1.setFillsViewportHeight(true);
-        tblUrgentRequest1.setGridColor(new java.awt.Color(220, 228, 219));
-        tblUrgentRequest1.setRowHeight(50);
-        tblUrgentRequest1.setShowHorizontalLines(true);
-        tblUrgentRequest1.setShowVerticalLines(false);
-        tblUrgentRequest1.setName("tblUrgentRequest1");
-        view.DashboardTableStyle.apply(tblUrgentRequest1, 96, 115, 97, 183);
-        jScrollPane10.setViewportView(tblUrgentRequest1);
-        pnlUrgentRequest1.add(jScrollPane10, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 58, 491, 234));
+        tblUrgentRequests.setFillsViewportHeight(true);
+        tblUrgentRequests.setGridColor(new java.awt.Color(220, 228, 219));
+        tblUrgentRequests.setRowHeight(50);
+        tblUrgentRequests.setShowHorizontalLines(true);
+        tblUrgentRequests.setShowVerticalLines(false);
+        tblUrgentRequests.setName("tblUrgentRequests");
+        view.DashboardTableStyle.apply(tblUrgentRequests, 96, 115, 97, 183);
+        scrUrgentRequests.setViewportView(tblUrgentRequests);
+        pnlUrgentRequests.add(scrUrgentRequests, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 58, 491, 234));
 
         lblUrgentBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_figma_table.png")));
         lblUrgentBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblUrgentBackground.setName("lblUrgentBackground");
-        pnlUrgentRequest1.add(lblUrgentBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 493, 331));
-        pnlContent.add(pnlUrgentRequest1, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 321, 493, 331));
+        pnlUrgentRequests.add(lblUrgentBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 493, 331));
+        pnlContent.add(pnlUrgentRequests, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 321, 493, 331));
 
         pnlShelterOccupancy.setOpaque(false);
         pnlShelterOccupancy.setName("pnlShelterOccupancy");
         pnlShelterOccupancy.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblTitleShelterOccupancy.setFont(new java.awt.Font("Segoe UI", 1, 15));
-        lblTitleShelterOccupancy.setForeground(new java.awt.Color(24, 94, 60));
-        lblTitleShelterOccupancy.setText("Shelter Occupancy");
-        lblTitleShelterOccupancy.setName("lblTitleShelterOccupancy");
-        pnlShelterOccupancy.add(lblTitleShelterOccupancy, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 23, 320, 27));
+        lblShelterTitle.setFont(new java.awt.Font("Segoe UI", 1, 15));
+        lblShelterTitle.setForeground(new java.awt.Color(24, 94, 60));
+        lblShelterTitle.setText("Shelter Occupancy");
+        lblShelterTitle.setName("lblShelterTitle");
+        pnlShelterOccupancy.add(lblShelterTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 23, 320, 27));
 
-        lblViewAllShelterOccupancy.setFont(new java.awt.Font("Segoe UI", 0, 12));
-        lblViewAllShelterOccupancy.setForeground(new java.awt.Color(24, 94, 60));
-        lblViewAllShelterOccupancy.setText("View all");
-        lblViewAllShelterOccupancy.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        lblViewAllShelterOccupancy.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        lblViewAllShelterOccupancy.setName("lblViewAllShelterOccupancy");
-        pnlShelterOccupancy.add(lblViewAllShelterOccupancy, new org.netbeans.lib.awtextra.AbsoluteConstraints(374, 23, 92, 24));
+        lblViewAllShelters.setFont(new java.awt.Font("Segoe UI", 0, 12));
+        lblViewAllShelters.setForeground(new java.awt.Color(24, 94, 60));
+        lblViewAllShelters.setText("View all");
+        lblViewAllShelters.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblViewAllShelters.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lblViewAllShelters.setName("lblViewAllShelters");
+        pnlShelterOccupancy.add(lblViewAllShelters, new org.netbeans.lib.awtextra.AbsoluteConstraints(374, 23, 92, 24));
 
-        jScrollPane9.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        jScrollPane9.setOpaque(true);
-        jScrollPane9.setBackground(new java.awt.Color(255, 255, 255));
-        jScrollPane9.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
-        jScrollPane9.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        jScrollPane9.setName("jScrollPane9");
+        scrShelters.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        scrShelters.setOpaque(true);
+        scrShelters.setBackground(new java.awt.Color(255, 255, 255));
+        scrShelters.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
+        scrShelters.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        scrShelters.setName("scrShelters");
 
-        tblShelterOccupancy.setBackground(new java.awt.Color(255, 255, 255));
-        tblShelterOccupancy.setFont(new java.awt.Font("Segoe UI", 0, 13));
-        tblShelterOccupancy.setForeground(new java.awt.Color(33, 40, 41));
-        tblShelterOccupancy.setModel(new javax.swing.table.DefaultTableModel(new Object[][] {{"Community Hall", "58 / 60", "2", "Nearly Full"}, {"Health Post Shelter", "80 / 80", "0", "Full"}, {"Central School Camp", "42 / 60", "18", "Available"}, {"Temple Courtyard", "15 / 50", "35", "Available"}}, new String[] {"Shelter", "Occupied", "Space Left", "Status"}) {
+        tblShelters.setBackground(new java.awt.Color(255, 255, 255));
+        tblShelters.setFont(new java.awt.Font("Segoe UI", 0, 13));
+        tblShelters.setForeground(new java.awt.Color(33, 40, 41));
+        tblShelters.setModel(new javax.swing.table.DefaultTableModel(new Object[][] {{"Community Hall", "58 / 60", "2", "Nearly Full"}, {"Health Post Shelter", "80 / 80", "0", "Full"}, {"Central School Camp", "42 / 60", "18", "Available"}, {"Temple Courtyard", "15 / 50", "35", "Available"}}, new String[] {"Shelter", "Occupied", "Space Left", "Status"}) {
             boolean[] canEdit = new boolean[] {false, false, false, false};
             public boolean isCellEditable(int rowIndex, int columnIndex) { return canEdit[columnIndex]; }
         });
-        tblShelterOccupancy.setFillsViewportHeight(true);
-        tblShelterOccupancy.setGridColor(new java.awt.Color(220, 228, 219));
-        tblShelterOccupancy.setRowHeight(50);
-        tblShelterOccupancy.setShowHorizontalLines(true);
-        tblShelterOccupancy.setShowVerticalLines(false);
-        tblShelterOccupancy.setName("tblShelterOccupancy");
-        view.DashboardTableStyle.apply(tblShelterOccupancy, 187, 88, 87, 129);
-        jScrollPane9.setViewportView(tblShelterOccupancy);
-        pnlShelterOccupancy.add(jScrollPane9, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 58, 491, 234));
+        tblShelters.setFillsViewportHeight(true);
+        tblShelters.setGridColor(new java.awt.Color(220, 228, 219));
+        tblShelters.setRowHeight(50);
+        tblShelters.setShowHorizontalLines(true);
+        tblShelters.setShowVerticalLines(false);
+        tblShelters.setName("tblShelters");
+        view.DashboardTableStyle.apply(tblShelters, 187, 88, 87, 129);
+        scrShelters.setViewportView(tblShelters);
+        pnlShelterOccupancy.add(scrShelters, new org.netbeans.lib.awtextra.AbsoluteConstraints(1, 58, 491, 234));
 
         lblOccupancyBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/dashboard_figma_table.png")));
         lblOccupancyBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -683,21 +683,21 @@ public class Dashbord_Resq extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnProfileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProfileActionPerformed
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnProfileActionPerformed
+    }//GEN-LAST:event_btnLogoutActionPerformed
 
-    private void btnDashbord1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDashbord1ActionPerformed
+    private void btnDashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDashboardActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnDashbord1ActionPerformed
+    }//GEN-LAST:event_btnDashboardActionPerformed
 
     private void btnIncidentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIncidentActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnIncidentActionPerformed
 
-    private void btnAidREquest1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAidREquest1ActionPerformed
+    private void btnAidRequestsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAidRequestsActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnAidREquest1ActionPerformed
+    }//GEN-LAST:event_btnAidRequestsActionPerformed
 
     private void btnInventoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInventoryActionPerformed
         // TODO add your handling code here:
@@ -711,21 +711,21 @@ public class Dashbord_Resq extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnSheltersActionPerformed
 
-    private void btnVolunteer1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolunteer1ActionPerformed
+    private void btnVolunteersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolunteersActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnVolunteer1ActionPerformed
+    }//GEN-LAST:event_btnVolunteersActionPerformed
 
-    private void btnDonationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDonationActionPerformed
+    private void btnDonationsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDonationsActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnDonationActionPerformed
+    }//GEN-LAST:event_btnDonationsActionPerformed
 
-    private void btnReport1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReport1ActionPerformed
+    private void btnReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportsActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnReport1ActionPerformed
+    }//GEN-LAST:event_btnReportsActionPerformed
 
-    private void btnProfile1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProfile1ActionPerformed
+    private void btnProfileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProfileActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnProfile1ActionPerformed
+    }//GEN-LAST:event_btnProfileActionPerformed
 
     private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
         // TODO add your handling code here:
@@ -761,78 +761,78 @@ public class Dashbord_Resq extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAidREquest1;
+    private javax.swing.JButton btnAidRequests;
     private javax.swing.JButton btnAllocation;
     private javax.swing.JButton btnBell;
-    private javax.swing.JButton btnDashbord1;
-    private javax.swing.JButton btnDonation;
+    private javax.swing.JButton btnDashboard;
+    private javax.swing.JButton btnDonations;
     private javax.swing.JButton btnFilters;
     private javax.swing.JButton btnIncident;
     private javax.swing.JButton btnInventory;
+    private javax.swing.JButton btnLogout;
     private javax.swing.JButton btnProfile;
-    private javax.swing.JButton btnProfile1;
-    private javax.swing.JButton btnReport1;
+    private javax.swing.JButton btnReports;
     private javax.swing.JButton btnShelters;
-    private javax.swing.JButton btnVolunteer1;
-    private javax.swing.JScrollPane jScrollPane10;
-    private javax.swing.JScrollPane jScrollPane9;
+    private javax.swing.JButton btnVolunteers;
+    private javax.swing.JScrollPane scrUrgentRequests;
+    private javax.swing.JScrollPane scrShelters;
     private javax.swing.JLabel lblAvatar;
     private javax.swing.JLabel lblBadge;
     private javax.swing.JLabel lblDashboardActiveBackground;
-    private javax.swing.JLabel lblDistribute;
+    private javax.swing.JLabel lblDistributedIcon;
     private javax.swing.JLabel lblDistributedBackground;
-    private javax.swing.JLabel lblDistributeText;
-    private javax.swing.JLabel lblDistributeValue;
+    private javax.swing.JLabel lblDistributedText;
+    private javax.swing.JLabel lblDistributedValue;
     private javax.swing.JLabel lblFiltersBackground;
-    private javax.swing.JLabel lblIncidentIcon1;
+    private javax.swing.JLabel lblIncidentsIcon;
     private javax.swing.JLabel lblIncidentsBackground;
-    private javax.swing.JLabel lblincidentText1;
-    private javax.swing.JLabel lblIncidentValue1;
+    private javax.swing.JLabel lblIncidentsText;
+    private javax.swing.JLabel lblIncidentsValue;
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblLowStockBackground;
-    private javax.swing.JLabel lblLowStockIcon1;
-    private javax.swing.JLabel lblLowStockText1;
-    private javax.swing.JLabel lblLowStockValue1;
+    private javax.swing.JLabel lblLowStockIcon;
+    private javax.swing.JLabel lblLowStockText;
+    private javax.swing.JLabel lblLowStockValue;
     private javax.swing.JLabel lblOccupancyBackground;
-    private javax.swing.JLabel lblolunteerIcon1;
+    private javax.swing.JLabel lblVolunteersIcon;
     private javax.swing.JLabel lblRequestsBackground;
-    private javax.swing.JLabel lblRequestText1;
-    private javax.swing.JLabel lblRequestValue1;
-    private javax.swing.JLabel lblrRequestIcon1;
+    private javax.swing.JLabel lblRequestsText;
+    private javax.swing.JLabel lblRequestsValue;
+    private javax.swing.JLabel lblRequestsIcon;
     private javax.swing.JLabel lblSearchBackground;
-    private javax.swing.JLabel lblSEarchicon;
+    private javax.swing.JLabel lblSearchIcon;
     private javax.swing.JLabel lblShelterBackground;
-    private javax.swing.JLabel lblshelterIcon;
-    private javax.swing.JLabel lblShelterText1;
-    private javax.swing.JLabel lblShelterValue1;
-    private javax.swing.JLabel lblSubTitle;
+    private javax.swing.JLabel lblShelterIcon;
+    private javax.swing.JLabel lblShelterText;
+    private javax.swing.JLabel lblShelterValue;
+    private javax.swing.JLabel lblSubtitle;
     private javax.swing.JLabel lblTitle;
-    private javax.swing.JLabel lblTitleShelterOccupancy;
-    private javax.swing.JLabel lblTitleUrgentrequest1;
+    private javax.swing.JLabel lblShelterTitle;
+    private javax.swing.JLabel lblUrgentTitle;
     private javax.swing.JLabel lblUrgentBackground;
     private javax.swing.JLabel lblUserName;
     private javax.swing.JLabel lblUserRole;
-    private javax.swing.JLabel lblViewAllRequest1;
-    private javax.swing.JLabel lblViewAllShelterOccupancy;
-    private javax.swing.JLabel lblVoluneerText1;
-    private javax.swing.JLabel lblVolunteerBackground;
-    private javax.swing.JLabel lblVolunteerValue1;
+    private javax.swing.JLabel lblViewAllRequests;
+    private javax.swing.JLabel lblViewAllShelters;
+    private javax.swing.JLabel lblVolunteersText;
+    private javax.swing.JLabel lblVolunteersBackground;
+    private javax.swing.JLabel lblVolunteersValue;
     private javax.swing.JPanel pnlContent;
-    private javax.swing.JPanel pnlDistribut;
-    private javax.swing.JPanel pnlINcident;
-    private javax.swing.JPanel pnlIncident2;
-    private javax.swing.JPanel pnlLowStock1;
-    private javax.swing.JPanel pnlShelter1;
+    private javax.swing.JPanel pnlCardDistributed;
+    private javax.swing.JPanel pnlCardIncidents;
+    private javax.swing.JPanel pnlCardRequests;
+    private javax.swing.JPanel pnlCardLowStock;
+    private javax.swing.JPanel pnlCardShelter;
     private javax.swing.JPanel pnlShelterOccupancy;
     private javax.swing.JPanel pnlSidebar;
     private javax.swing.JPanel pnlTopBar;
-    private javax.swing.JPanel pnlUrgentRequest1;
-    private javax.swing.JPanel pnlVolunteer1;
-    private javax.swing.JSeparator sepbottom;
-    private javax.swing.JSeparator sepmiddle;
+    private javax.swing.JPanel pnlUrgentRequests;
+    private javax.swing.JPanel pnlCardVolunteers;
+    private javax.swing.JSeparator sepBottom;
+    private javax.swing.JSeparator sepMiddle;
     private javax.swing.JSeparator sepTop;
-    private javax.swing.JTable tblShelterOccupancy;
-    private javax.swing.JTable tblUrgentRequest1;
+    private javax.swing.JTable tblShelters;
+    private javax.swing.JTable tblUrgentRequests;
     private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
 }

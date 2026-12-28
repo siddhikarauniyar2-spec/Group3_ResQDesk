@@ -85,7 +85,7 @@
             </Constraint>
           </Constraints>
         </Component>
-        <Component class="javax.swing.JButton" name="btnDashbord1">
+        <Component class="javax.swing.JButton" name="btnDashboard">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="0" />
@@ -111,10 +111,10 @@
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
               <Color id="Hand Cursor" />
             </Property>
-            <Property name="name" type="java.lang.String" value="btnDashbord1" />
+            <Property name="name" type="java.lang.String" value="btnDashboard" />
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnDashbord1ActionPerformed" />
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnDashboardActionPerformed" />
           </Events>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -159,7 +159,7 @@
             </Constraint>
           </Constraints>
         </Component>
-        <Component class="javax.swing.JButton" name="btnAidREquest1">
+        <Component class="javax.swing.JButton" name="btnAidRequests">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="0" />
@@ -185,10 +185,10 @@
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
               <Color id="Hand Cursor" />
             </Property>
-            <Property name="name" type="java.lang.String" value="btnAidREquest1" />
+            <Property name="name" type="java.lang.String" value="btnAidRequests" />
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAidREquest1ActionPerformed" />
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAidRequestsActionPerformed" />
           </Events>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -307,7 +307,7 @@
             </Constraint>
           </Constraints>
         </Component>
-        <Component class="javax.swing.JButton" name="btnVolunteer1">
+        <Component class="javax.swing.JButton" name="btnVolunteers">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="0" />
@@ -333,10 +333,10 @@
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
               <Color id="Hand Cursor" />
             </Property>
-            <Property name="name" type="java.lang.String" value="btnVolunteer1" />
+            <Property name="name" type="java.lang.String" value="btnVolunteers" />
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnVolunteer1ActionPerformed" />
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnVolunteersActionPerformed" />
           </Events>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -344,7 +344,7 @@
             </Constraint>
           </Constraints>
         </Component>
-        <Component class="javax.swing.JButton" name="btnDonation">
+        <Component class="javax.swing.JButton" name="btnDonations">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="0" />
@@ -370,10 +370,10 @@
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
               <Color id="Hand Cursor" />
             </Property>
-            <Property name="name" type="java.lang.String" value="btnDonation" />
+            <Property name="name" type="java.lang.String" value="btnDonations" />
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnDonationActionPerformed" />
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnDonationsActionPerformed" />
           </Events>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -381,7 +381,7 @@
             </Constraint>
           </Constraints>
         </Component>
-        <Component class="javax.swing.JButton" name="btnReport1">
+        <Component class="javax.swing.JButton" name="btnReports">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="0" />
@@ -407,10 +407,10 @@
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
               <Color id="Hand Cursor" />
             </Property>
-            <Property name="name" type="java.lang.String" value="btnReport1" />
+            <Property name="name" type="java.lang.String" value="btnReports" />
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnReport1ActionPerformed" />
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnReportsActionPerformed" />
           </Events>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -432,7 +432,7 @@
             </Constraint>
           </Constraints>
         </Component>
-        <Component class="javax.swing.JSeparator" name="sepmiddle">
+        <Component class="javax.swing.JSeparator" name="sepMiddle">
           <Properties>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="db" green="e4" red="dc" type="rgb" />
@@ -440,7 +440,7 @@
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="db" green="e4" red="dc" type="rgb" />
             </Property>
-            <Property name="name" type="java.lang.String" value="sepmiddle" />
+            <Property name="name" type="java.lang.String" value="sepMiddle" />
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.MatteColorBorderInfo">
                 <MatteColorBorder top="1" left="0" bottom="0" right="0">
@@ -455,7 +455,7 @@
             </Constraint>
           </Constraints>
         </Component>
-        <Component class="javax.swing.JButton" name="btnProfile1">
+        <Component class="javax.swing.JButton" name="btnProfile">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="0" />
@@ -481,10 +481,10 @@
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
               <Color id="Hand Cursor" />
             </Property>
-            <Property name="name" type="java.lang.String" value="btnProfile1" />
+            <Property name="name" type="java.lang.String" value="btnProfile" />
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnProfile1ActionPerformed" />
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnProfileActionPerformed" />
           </Events>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -492,7 +492,7 @@
             </Constraint>
           </Constraints>
         </Component>
-        <Component class="javax.swing.JSeparator" name="sepbottom">
+        <Component class="javax.swing.JSeparator" name="sepBottom">
           <Properties>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="db" green="e4" red="dc" type="rgb" />
@@ -500,7 +500,7 @@
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="db" green="e4" red="dc" type="rgb" />
             </Property>
-            <Property name="name" type="java.lang.String" value="sepbottom" />
+            <Property name="name" type="java.lang.String" value="sepBottom" />
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.MatteColorBorderInfo">
                 <MatteColorBorder top="1" left="0" bottom="0" right="0">
@@ -515,7 +515,7 @@
             </Constraint>
           </Constraints>
         </Component>
-        <Component class="javax.swing.JButton" name="btnProfile">
+        <Component class="javax.swing.JButton" name="btnLogout">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="0" />
@@ -541,10 +541,10 @@
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
               <Color id="Hand Cursor" />
             </Property>
-            <Property name="name" type="java.lang.String" value="btnProfile" />
+            <Property name="name" type="java.lang.String" value="btnLogout" />
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnProfileActionPerformed" />
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnLogoutActionPerformed" />
           </Events>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -577,13 +577,13 @@
         <Property name="useNullLayout" type="boolean" value="false" />
       </Layout>
       <SubComponents>
-        <Component class="javax.swing.JLabel" name="lblSEarchicon">
+        <Component class="javax.swing.JLabel" name="lblSearchIcon">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/images/dashboard_search.png" />
             </Property>
             <Property name="horizontalAlignment" type="int" value="0" />
-            <Property name="name" type="java.lang.String" value="lblSEarchicon" />
+            <Property name="name" type="java.lang.String" value="lblSearchIcon" />
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -821,7 +821,7 @@
             </Constraint>
           </Constraints>
         </Component>
-        <Component class="javax.swing.JLabel" name="lblSubTitle">
+        <Component class="javax.swing.JLabel" name="lblSubtitle">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="15" style="0" />
@@ -830,7 +830,7 @@
               <Color blue="6b" green="72" red="66" type="rgb" />
             </Property>
             <Property name="text" type="java.lang.String" value="Overview of relief operations" />
-            <Property name="name" type="java.lang.String" value="lblSubTitle" />
+            <Property name="name" type="java.lang.String" value="lblSubtitle" />
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -838,10 +838,10 @@
             </Constraint>
           </Constraints>
         </Component>
-        <Container class="javax.swing.JPanel" name="pnlINcident">
+        <Container class="javax.swing.JPanel" name="pnlCardIncidents">
           <Properties>
             <Property name="opaque" type="boolean" value="false" />
-            <Property name="name" type="java.lang.String" value="pnlINcident" />
+            <Property name="name" type="java.lang.String" value="pnlCardIncidents" />
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -852,13 +852,13 @@
             <Property name="useNullLayout" type="boolean" value="false" />
           </Layout>
           <SubComponents>
-            <Component class="javax.swing.JLabel" name="lblIncidentIcon1">
+            <Component class="javax.swing.JLabel" name="lblIncidentsIcon">
               <Properties>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/images/dashboard_card_incidents.png" />
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="name" type="java.lang.String" value="lblIncidentIcon1" />
+                <Property name="name" type="java.lang.String" value="lblIncidentsIcon" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -866,7 +866,7 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblIncidentValue1">
+            <Component class="javax.swing.JLabel" name="lblIncidentsValue">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="26" style="1" />
@@ -875,7 +875,7 @@
                   <Color blue="28" green="30" red="cf" type="rgb" />
                 </Property>
                 <Property name="text" type="java.lang.String" value="5" />
-                <Property name="name" type="java.lang.String" value="lblIncidentValue1" />
+                <Property name="name" type="java.lang.String" value="lblIncidentsValue" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -883,7 +883,7 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblincidentText1">
+            <Component class="javax.swing.JLabel" name="lblIncidentsText">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="14" style="0" />
@@ -892,7 +892,7 @@
                   <Color blue="6b" green="72" red="66" type="rgb" />
                 </Property>
                 <Property name="text" type="java.lang.String" value="Active Incidents" />
-                <Property name="name" type="java.lang.String" value="lblincidentText1" />
+                <Property name="name" type="java.lang.String" value="lblIncidentsText" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -916,10 +916,10 @@
             </Component>
           </SubComponents>
         </Container>
-        <Container class="javax.swing.JPanel" name="pnlIncident2">
+        <Container class="javax.swing.JPanel" name="pnlCardRequests">
           <Properties>
             <Property name="opaque" type="boolean" value="false" />
-            <Property name="name" type="java.lang.String" value="pnlIncident2" />
+            <Property name="name" type="java.lang.String" value="pnlCardRequests" />
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -930,13 +930,13 @@
             <Property name="useNullLayout" type="boolean" value="false" />
           </Layout>
           <SubComponents>
-            <Component class="javax.swing.JLabel" name="lblrRequestIcon1">
+            <Component class="javax.swing.JLabel" name="lblRequestsIcon">
               <Properties>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/images/dashboard_card_requests.png" />
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="name" type="java.lang.String" value="lblrRequestIcon1" />
+                <Property name="name" type="java.lang.String" value="lblRequestsIcon" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -944,7 +944,7 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblRequestValue1">
+            <Component class="javax.swing.JLabel" name="lblRequestsValue">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="26" style="1" />
@@ -953,7 +953,7 @@
                   <Color blue="a8" green="54" red="00" type="rgb" />
                 </Property>
                 <Property name="text" type="java.lang.String" value="12" />
-                <Property name="name" type="java.lang.String" value="lblRequestValue1" />
+                <Property name="name" type="java.lang.String" value="lblRequestsValue" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -961,7 +961,7 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblRequestText1">
+            <Component class="javax.swing.JLabel" name="lblRequestsText">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="14" style="0" />
@@ -970,7 +970,7 @@
                   <Color blue="6b" green="72" red="66" type="rgb" />
                 </Property>
                 <Property name="text" type="java.lang.String" value="Pending Requests" />
-                <Property name="name" type="java.lang.String" value="lblRequestText1" />
+                <Property name="name" type="java.lang.String" value="lblRequestsText" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -994,10 +994,10 @@
             </Component>
           </SubComponents>
         </Container>
-        <Container class="javax.swing.JPanel" name="pnlLowStock1">
+        <Container class="javax.swing.JPanel" name="pnlCardLowStock">
           <Properties>
             <Property name="opaque" type="boolean" value="false" />
-            <Property name="name" type="java.lang.String" value="pnlLowStock1" />
+            <Property name="name" type="java.lang.String" value="pnlCardLowStock" />
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1008,13 +1008,13 @@
             <Property name="useNullLayout" type="boolean" value="false" />
           </Layout>
           <SubComponents>
-            <Component class="javax.swing.JLabel" name="lblLowStockIcon1">
+            <Component class="javax.swing.JLabel" name="lblLowStockIcon">
               <Properties>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/images/dashboard_card_lowstock.png" />
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="name" type="java.lang.String" value="lblLowStockIcon1" />
+                <Property name="name" type="java.lang.String" value="lblLowStockIcon" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1022,7 +1022,7 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblLowStockValue1">
+            <Component class="javax.swing.JLabel" name="lblLowStockValue">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="26" style="1" />
@@ -1031,7 +1031,7 @@
                   <Color blue="00" green="5c" red="99" type="rgb" />
                 </Property>
                 <Property name="text" type="java.lang.String" value="3" />
-                <Property name="name" type="java.lang.String" value="lblLowStockValue1" />
+                <Property name="name" type="java.lang.String" value="lblLowStockValue" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1039,7 +1039,7 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblLowStockText1">
+            <Component class="javax.swing.JLabel" name="lblLowStockText">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="14" style="0" />
@@ -1048,7 +1048,7 @@
                   <Color blue="6b" green="72" red="66" type="rgb" />
                 </Property>
                 <Property name="text" type="java.lang.String" value="Low-Stock Items" />
-                <Property name="name" type="java.lang.String" value="lblLowStockText1" />
+                <Property name="name" type="java.lang.String" value="lblLowStockText" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1072,10 +1072,10 @@
             </Component>
           </SubComponents>
         </Container>
-        <Container class="javax.swing.JPanel" name="pnlShelter1">
+        <Container class="javax.swing.JPanel" name="pnlCardShelter">
           <Properties>
             <Property name="opaque" type="boolean" value="false" />
-            <Property name="name" type="java.lang.String" value="pnlShelter1" />
+            <Property name="name" type="java.lang.String" value="pnlCardShelter" />
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1086,13 +1086,13 @@
             <Property name="useNullLayout" type="boolean" value="false" />
           </Layout>
           <SubComponents>
-            <Component class="javax.swing.JLabel" name="lblshelterIcon">
+            <Component class="javax.swing.JLabel" name="lblShelterIcon">
               <Properties>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/images/dashboard_card_shelter.png" />
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="name" type="java.lang.String" value="lblshelterIcon" />
+                <Property name="name" type="java.lang.String" value="lblShelterIcon" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1100,7 +1100,7 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblShelterValue1">
+            <Component class="javax.swing.JLabel" name="lblShelterValue">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="26" style="1" />
@@ -1109,7 +1109,7 @@
                   <Color blue="3c" green="5e" red="18" type="rgb" />
                 </Property>
                 <Property name="text" type="java.lang.String" value="65" />
-                <Property name="name" type="java.lang.String" value="lblShelterValue1" />
+                <Property name="name" type="java.lang.String" value="lblShelterValue" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1117,7 +1117,7 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblShelterText1">
+            <Component class="javax.swing.JLabel" name="lblShelterText">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="14" style="0" />
@@ -1126,7 +1126,7 @@
                   <Color blue="6b" green="72" red="66" type="rgb" />
                 </Property>
                 <Property name="text" type="java.lang.String" value="Shelter Space Left" />
-                <Property name="name" type="java.lang.String" value="lblShelterText1" />
+                <Property name="name" type="java.lang.String" value="lblShelterText" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1150,10 +1150,10 @@
             </Component>
           </SubComponents>
         </Container>
-        <Container class="javax.swing.JPanel" name="pnlVolunteer1">
+        <Container class="javax.swing.JPanel" name="pnlCardVolunteers">
           <Properties>
             <Property name="opaque" type="boolean" value="false" />
-            <Property name="name" type="java.lang.String" value="pnlVolunteer1" />
+            <Property name="name" type="java.lang.String" value="pnlCardVolunteers" />
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1164,13 +1164,13 @@
             <Property name="useNullLayout" type="boolean" value="false" />
           </Layout>
           <SubComponents>
-            <Component class="javax.swing.JLabel" name="lblolunteerIcon1">
+            <Component class="javax.swing.JLabel" name="lblVolunteersIcon">
               <Properties>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/images/dashboard_card_volunteers.png" />
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="name" type="java.lang.String" value="lblolunteerIcon1" />
+                <Property name="name" type="java.lang.String" value="lblVolunteersIcon" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1178,7 +1178,7 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblVolunteerValue1">
+            <Component class="javax.swing.JLabel" name="lblVolunteersValue">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="26" style="1" />
@@ -1187,7 +1187,7 @@
                   <Color blue="a8" green="54" red="00" type="rgb" />
                 </Property>
                 <Property name="text" type="java.lang.String" value="18" />
-                <Property name="name" type="java.lang.String" value="lblVolunteerValue1" />
+                <Property name="name" type="java.lang.String" value="lblVolunteersValue" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1195,7 +1195,7 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblVoluneerText1">
+            <Component class="javax.swing.JLabel" name="lblVolunteersText">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="14" style="0" />
@@ -1204,7 +1204,7 @@
                   <Color blue="6b" green="72" red="66" type="rgb" />
                 </Property>
                 <Property name="text" type="java.lang.String" value="Volunteers Assigned" />
-                <Property name="name" type="java.lang.String" value="lblVoluneerText1" />
+                <Property name="name" type="java.lang.String" value="lblVolunteersText" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1212,13 +1212,13 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblVolunteerBackground">
+            <Component class="javax.swing.JLabel" name="lblVolunteersBackground">
               <Properties>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/images/dashboard_figma_card.png" />
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="name" type="java.lang.String" value="lblVolunteerBackground" />
+                <Property name="name" type="java.lang.String" value="lblVolunteersBackground" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1228,10 +1228,10 @@
             </Component>
           </SubComponents>
         </Container>
-        <Container class="javax.swing.JPanel" name="pnlDistribut">
+        <Container class="javax.swing.JPanel" name="pnlCardDistributed">
           <Properties>
             <Property name="opaque" type="boolean" value="false" />
-            <Property name="name" type="java.lang.String" value="pnlDistribut" />
+            <Property name="name" type="java.lang.String" value="pnlCardDistributed" />
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1242,13 +1242,13 @@
             <Property name="useNullLayout" type="boolean" value="false" />
           </Layout>
           <SubComponents>
-            <Component class="javax.swing.JLabel" name="lblDistribute">
+            <Component class="javax.swing.JLabel" name="lblDistributedIcon">
               <Properties>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/images/dashboard_card_distributed.png" />
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0" />
-                <Property name="name" type="java.lang.String" value="lblDistribute" />
+                <Property name="name" type="java.lang.String" value="lblDistributedIcon" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1256,7 +1256,7 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblDistributeValue">
+            <Component class="javax.swing.JLabel" name="lblDistributedValue">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="26" style="1" />
@@ -1265,7 +1265,7 @@
                   <Color blue="3c" green="5e" red="18" type="rgb" />
                 </Property>
                 <Property name="text" type="java.lang.String" value="280" />
-                <Property name="name" type="java.lang.String" value="lblDistributeValue" />
+                <Property name="name" type="java.lang.String" value="lblDistributedValue" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1273,7 +1273,7 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblDistributeText">
+            <Component class="javax.swing.JLabel" name="lblDistributedText">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="14" style="0" />
@@ -1282,7 +1282,7 @@
                   <Color blue="6b" green="72" red="66" type="rgb" />
                 </Property>
                 <Property name="text" type="java.lang.String" value="Items Distributed" />
-                <Property name="name" type="java.lang.String" value="lblDistributeText" />
+                <Property name="name" type="java.lang.String" value="lblDistributedText" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1306,10 +1306,10 @@
             </Component>
           </SubComponents>
         </Container>
-        <Container class="javax.swing.JPanel" name="pnlUrgentRequest1">
+        <Container class="javax.swing.JPanel" name="pnlUrgentRequests">
           <Properties>
             <Property name="opaque" type="boolean" value="false" />
-            <Property name="name" type="java.lang.String" value="pnlUrgentRequest1" />
+            <Property name="name" type="java.lang.String" value="pnlUrgentRequests" />
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1320,7 +1320,7 @@
             <Property name="useNullLayout" type="boolean" value="false" />
           </Layout>
           <SubComponents>
-            <Component class="javax.swing.JLabel" name="lblTitleUrgentrequest1">
+            <Component class="javax.swing.JLabel" name="lblUrgentTitle">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="15" style="1" />
@@ -1329,7 +1329,7 @@
                   <Color blue="3c" green="5e" red="18" type="rgb" />
                 </Property>
                 <Property name="text" type="java.lang.String" value="Urgent Aid Requests" />
-                <Property name="name" type="java.lang.String" value="lblTitleUrgentrequest1" />
+                <Property name="name" type="java.lang.String" value="lblUrgentTitle" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1337,7 +1337,7 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblViewAllRequest1">
+            <Component class="javax.swing.JLabel" name="lblViewAllRequests">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="12" style="0" />
@@ -1350,7 +1350,7 @@
                 <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
                   <Color id="Hand Cursor" />
                 </Property>
-                <Property name="name" type="java.lang.String" value="lblViewAllRequest1" />
+                <Property name="name" type="java.lang.String" value="lblViewAllRequests" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1358,7 +1358,7 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Container class="javax.swing.JScrollPane" name="jScrollPane10">
+            <Container class="javax.swing.JScrollPane" name="scrUrgentRequests">
               <Properties>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                   <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
@@ -1371,7 +1371,7 @@
                 </Property>
                 <Property name="verticalScrollBarPolicy" type="int" value="20" />
                 <Property name="horizontalScrollBarPolicy" type="int" value="31" />
-                <Property name="name" type="java.lang.String" value="jScrollPane10" />
+                <Property name="name" type="java.lang.String" value="scrUrgentRequests" />
               </Properties>
               <AuxValues>
                 <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true" />
@@ -1383,7 +1383,7 @@
               </Constraints>
               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" />
               <SubComponents>
-                <Component class="javax.swing.JTable" name="tblUrgentRequest1">
+                <Component class="javax.swing.JTable" name="tblUrgentRequests">
                   <Properties>
                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="ff" green="ff" red="ff" type="rgb" />
@@ -1429,10 +1429,10 @@
                     <Property name="rowHeight" type="int" value="50" />
                     <Property name="showHorizontalLines" type="boolean" value="true" />
                     <Property name="showVerticalLines" type="boolean" value="false" />
-                    <Property name="name" type="java.lang.String" value="tblUrgentRequest1" />
+                    <Property name="name" type="java.lang.String" value="tblUrgentRequests" />
                   </Properties>
                   <AuxValues>
-                    <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="view.DashboardTableStyle.apply(tblUrgentRequest1, 96, 115, 97, 183);" />
+                    <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="view.DashboardTableStyle.apply(tblUrgentRequests, 96, 115, 97, 183);" />
                   </AuxValues>
                 </Component>
               </SubComponents>
@@ -1467,7 +1467,7 @@
             <Property name="useNullLayout" type="boolean" value="false" />
           </Layout>
           <SubComponents>
-            <Component class="javax.swing.JLabel" name="lblTitleShelterOccupancy">
+            <Component class="javax.swing.JLabel" name="lblShelterTitle">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="15" style="1" />
@@ -1476,7 +1476,7 @@
                   <Color blue="3c" green="5e" red="18" type="rgb" />
                 </Property>
                 <Property name="text" type="java.lang.String" value="Shelter Occupancy" />
-                <Property name="name" type="java.lang.String" value="lblTitleShelterOccupancy" />
+                <Property name="name" type="java.lang.String" value="lblShelterTitle" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1484,7 +1484,7 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblViewAllShelterOccupancy">
+            <Component class="javax.swing.JLabel" name="lblViewAllShelters">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="12" style="0" />
@@ -1497,7 +1497,7 @@
                 <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
                   <Color id="Hand Cursor" />
                 </Property>
-                <Property name="name" type="java.lang.String" value="lblViewAllShelterOccupancy" />
+                <Property name="name" type="java.lang.String" value="lblViewAllShelters" />
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -1505,7 +1505,7 @@
                 </Constraint>
               </Constraints>
             </Component>
-            <Container class="javax.swing.JScrollPane" name="jScrollPane9">
+            <Container class="javax.swing.JScrollPane" name="scrShelters">
               <Properties>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                   <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
@@ -1518,7 +1518,7 @@
                 </Property>
                 <Property name="verticalScrollBarPolicy" type="int" value="20" />
                 <Property name="horizontalScrollBarPolicy" type="int" value="31" />
-                <Property name="name" type="java.lang.String" value="jScrollPane9" />
+                <Property name="name" type="java.lang.String" value="scrShelters" />
               </Properties>
               <AuxValues>
                 <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true" />
@@ -1530,7 +1530,7 @@
               </Constraints>
               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" />
               <SubComponents>
-                <Component class="javax.swing.JTable" name="tblShelterOccupancy">
+                <Component class="javax.swing.JTable" name="tblShelters">
                   <Properties>
                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="ff" green="ff" red="ff" type="rgb" />
@@ -1576,10 +1576,10 @@
                     <Property name="rowHeight" type="int" value="50" />
                     <Property name="showHorizontalLines" type="boolean" value="true" />
                     <Property name="showVerticalLines" type="boolean" value="false" />
-                    <Property name="name" type="java.lang.String" value="tblShelterOccupancy" />
+                    <Property name="name" type="java.lang.String" value="tblShelters" />
                   </Properties>
                   <AuxValues>
-                    <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="view.DashboardTableStyle.apply(tblShelterOccupancy, 187, 88, 87, 129);" />
+                    <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="view.DashboardTableStyle.apply(tblShelters, 187, 88, 87, 129);" />
                   </AuxValues>
                 </Component>
               </SubComponents>
