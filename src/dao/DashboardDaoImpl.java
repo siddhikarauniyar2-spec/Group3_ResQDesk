@@ -1,171 +1,166 @@
 package dao;
 
 import database.DatabaseConnection;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import model.DashboardSummary;
 import model.ShelterOccupancy;
 import model.UrgentRequest;
 
-/**
- * All the SQL of the dashboard.
- *
- * @author Nirjala
- */
+/** Read-only dashboard queries; other modules own their tables and writes. */
 public class DashboardDaoImpl implements DashboardDao {
-
-    private static final String COUNT_INCIDENTS_SQL
-            = "SELECT COUNT(*) FROM incidents";
-
-    private static final String COUNT_PENDING_SQL
-            = "SELECT COUNT(*) FROM aid_requests WHERE status = ?";
-
-    private static final String SPACE_LEFT_SQL
-            = "SELECT COALESCE(SUM(GREATEST(capacity - occupancy, 0)), 0) "
-            + "FROM shelters WHERE status <> ?";
-
-    private static final String COUNT_VOLUNTEERS_SQL
-            = "SELECT COUNT(*) FROM volunteers";
-
-    private static final String DISTRIBUTED_SQL
-            = "SELECT COALESCE(SUM(quantity), 0) "
-            + "FROM donation_allocations WHERE allocation_status = ?";
-
-    // aid_requests as it is used by the Aid Request and Report pages
-    private static final String URGENT_SQL
-            = "SELECT request_id, requester_name AS requester, "
-            + "aid_type AS aid "
-            + "FROM aid_requests WHERE priority = ? AND status = ? "
-            + "ORDER BY request_id DESC";
-
-    // aid_requests as it is used by the Citizen Home page
-    private static final String URGENT_CITIZEN_SQL
-            = "SELECT r.request_id, c.full_name AS requester, "
-            + "r.request_type AS aid "
-            + "FROM aid_requests r "
-            + "INNER JOIN citizens c ON c.citizen_id = r.citizen_id "
-            + "WHERE r.urgency = ? AND r.status = ? "
-            + "ORDER BY r.request_id DESC";
-
-    private static final String HAS_COLUMN_SQL
-            = "SELECT COUNT(*) FROM information_schema.COLUMNS "
-            + "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?";
-
-    private static final String SHELTERS_SQL
-            = "SELECT shelter_name, occupancy, capacity "
-            + "FROM shelters WHERE status <> ? "
-            + "ORDER BY occupancy / NULLIF(capacity, 0) DESC, shelter_name";
-
     private final DatabaseConnection database;
-
-    public DashboardDaoImpl(DatabaseConnection database) {
+    private final boolean demo;
+    public DashboardDaoImpl(DatabaseConnection database) { this(database, false); }
+    public DashboardDaoImpl(DatabaseConnection database, boolean demo) {
         this.database = database;
+        this.demo = demo;
+    }
+    private static final String HAS_COLUMN =
+            "SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=? AND COLUMN_NAME=?";
+
+    private boolean hasColumns(Connection con, String table, String... columns) throws SQLException {
+        try (PreparedStatement ps=con.prepareStatement(HAS_COLUMN)) {
+            for (String column:columns) {
+                ps.setString(1,table); ps.setString(2,column);
+                try (ResultSet rs=ps.executeQuery()) { if (!rs.next() || rs.getInt(1)==0) return false; }
+            }
+            return true;
+        }
+    }
+
+    private boolean teamRequests(Connection con) throws SQLException {
+        return hasColumns(con,"aid_requests","request_id","requester_name","email","aid_type","priority","description","status");
+    }
+
+    private boolean citizenRequests(Connection con) throws SQLException {
+        return hasColumns(con,"aid_requests","request_id","citizen_id","request_type","urgency","status")
+            && hasColumns(con,"citizens","citizen_id","full_name","is_demo");
+    }
+
+    private boolean shelterSchema(Connection con) throws SQLException {
+        return hasColumns(con,"shelters","shelter_id","shelter_name","area","capacity","occupancy","status");
+    }
+
+    private boolean donationSchema(Connection con) throws SQLException {
+        return hasColumns(con,"donations","donation_id","donor_name","donor_contact","donation_type","item_name","unit","quantity","cash_amount","donation_date","notes","created_at")
+            && hasColumns(con,"donation_allocations","allocation_id","donation_id","allocated_to","quantity","cash_amount","allocation_date","allocation_status","distributed_date","created_at");
+    }
+
+    private int number(Connection con, String sql, Object... parameters) throws SQLException {
+        try (PreparedStatement ps=con.prepareStatement(sql)) {
+            for (int i=0;i<parameters.length;i++) ps.setObject(i+1,parameters[i]);
+            try (ResultSet rs=ps.executeQuery()) {
+                if (!rs.next()) return 0;
+                long value=rs.getLong(1);
+                return value>=0 && value<=Integer.MAX_VALUE ? (int)value : -1;
+            }
+        }
     }
 
     @Override
     public DashboardSummary getSummary() {
-        try (Connection connection = database.openConnection()) {
-            if (connection == null) {
-                return null;
+        try (Connection con=database.openConnection()) {
+            if (con==null) return null;
+            DashboardSummary result=new DashboardSummary();
+            if (hasColumns(con,"incidents","status"))
+                result.setActiveIncidents(number(con,"SELECT COUNT(*) FROM incidents WHERE UPPER(status)=?","ACTIVE"));
+            // The currently published Inventory and Volunteer modules do not persist stock thresholds or assignments.
+            // Leave these metrics unavailable until the real team schema is agreed.
+            if (teamRequests(con)) {
+                result.setPendingRequests(number(con,"SELECT COUNT(*) FROM aid_requests WHERE UPPER(status)=?","PENDING"));
+            } else if (citizenRequests(con)) {
+                result.setPendingRequests(number(con,"SELECT COUNT(*) FROM aid_requests r JOIN citizens c ON r.citizen_id=c.citizen_id WHERE UPPER(r.status)=? AND c.is_demo=?","PENDING",demo));
             }
-            DashboardSummary summary = new DashboardSummary();
-            summary.setActiveIncidents(readNumber(connection, COUNT_INCIDENTS_SQL));
-            summary.setPendingRequests(readNumber(connection, COUNT_PENDING_SQL, "Pending"));
-            summary.setShelterSpaceLeft(readNumber(connection, SPACE_LEFT_SQL, "Inactive"));
-            summary.setVolunteers(readNumber(connection, COUNT_VOLUNTEERS_SQL));
-            summary.setItemsDistributed(readNumber(connection, DISTRIBUTED_SQL, "DISTRIBUTED"));
-            // Low stock stays -1: the Inventory page has no database table yet.
-            return summary;
-        } catch (SQLException e) {
-            System.out.println("Dashboard numbers error: " + e.getMessage());
+            if (shelterSchema(con))
+                result.setShelterSpaceLeft(number(con,"SELECT COALESCE(SUM(GREATEST(capacity-occupancy,0)),0) FROM shelters WHERE UPPER(status) <> ?","INACTIVE"));
+            if (donationSchema(con))
+                result.setItemsDistributed(number(con,"SELECT COUNT(*) FROM donation_allocations a JOIN donations d ON a.donation_id=d.donation_id WHERE UPPER(a.allocation_status)=? AND UPPER(d.donation_type)=? AND a.quantity>0","DISTRIBUTED","GOODS"));
+            return result;
+        } catch (SQLException ex) {
+            System.err.println("Dashboard summary query failed (SQLState "+ex.getSQLState()+").");
             return null;
         }
     }
 
     @Override
     public List<UrgentRequest> getUrgentRequests() {
-        try (Connection connection = database.openConnection()) {
-            if (connection == null) {
-                return null;
-            }
-            String sql = hasColumn(connection, "aid_requests", "requester_name")
-                    ? URGENT_SQL : URGENT_CITIZEN_SQL;
-            List<UrgentRequest> requests = new ArrayList<>();
-            try (PreparedStatement statement = connection.prepareStatement(sql)) {
-                statement.setString(1, "Urgent");
-                statement.setString(2, "Pending");
-                try (ResultSet result = statement.executeQuery()) {
-                    while (result.next()) {
-                        requests.add(new UrgentRequest(
-                                result.getInt("request_id"),
-                                result.getString("requester"),
-                                result.getString("aid"),
-                                "Urgent"));
-                    }
+        try (Connection con=database.openConnection()) {
+            if (con==null) return null;
+            String sql;
+            boolean citizen=false;
+            if (teamRequests(con)) {
+                sql="SELECT request_id,requester_name AS requester,aid_type AS aid FROM aid_requests WHERE UPPER(priority)=? ORDER BY request_id DESC";
+            } else if (citizenRequests(con)) {
+                citizen=true;
+                sql="SELECT r.request_id,c.full_name AS requester,r.request_type AS aid FROM aid_requests r JOIN citizens c ON r.citizen_id=c.citizen_id WHERE UPPER(r.urgency)=? AND c.is_demo=? ORDER BY r.request_id DESC";
+            } else return null;
+            List<UrgentRequest> rows=new ArrayList<>();
+            try (PreparedStatement ps=con.prepareStatement(sql)) {
+                ps.setString(1,"URGENT");
+                if(citizen) ps.setBoolean(2,demo);
+                try(ResultSet rs=ps.executeQuery()) {
+                    while(rs.next()) rows.add(new UrgentRequest(rs.getInt("request_id"),rs.getString("requester"),rs.getString("aid"),"Urgent"));
                 }
             }
-            return requests;
-        } catch (SQLException e) {
-            System.out.println("Urgent requests error: " + e.getMessage());
+            return rows;
+        } catch (SQLException ex) {
+            System.err.println("Urgent request query failed (SQLState "+ex.getSQLState()+").");
             return null;
         }
     }
 
     @Override
     public List<ShelterOccupancy> getShelterOccupancy() {
-        try (Connection connection = database.openConnection()) {
-            if (connection == null) {
-                return null;
-            }
-            List<ShelterOccupancy> shelters = new ArrayList<>();
-            try (PreparedStatement statement = connection.prepareStatement(SHELTERS_SQL)) {
-                statement.setString(1, "Inactive");
-                try (ResultSet result = statement.executeQuery()) {
-                    while (result.next()) {
-                        shelters.add(new ShelterOccupancy(
-                                result.getString("shelter_name"),
-                                result.getInt("occupancy"),
-                                result.getInt("capacity")));
-                    }
+        try(Connection con=database.openConnection()) {
+            if(con==null || !shelterSchema(con)) return null;
+            List<ShelterOccupancy> rows=new ArrayList<>();
+            try(PreparedStatement ps=con.prepareStatement("SELECT shelter_name,area,occupancy,capacity,status FROM shelters ORDER BY CASE WHEN UPPER(status)='INACTIVE' THEN 1 ELSE 0 END, occupancy/NULLIF(capacity,0) DESC,shelter_name");
+                ResultSet rs=ps.executeQuery()) {
+                while(rs.next()) {
+                    ShelterOccupancy row=new ShelterOccupancy(rs.getString("shelter_name"),rs.getInt("occupancy"),rs.getInt("capacity"));
+                    row.setArea(rs.getString("area")); row.setStoredStatus(rs.getString("status")); rows.add(row);
                 }
             }
-            return shelters;
-        } catch (SQLException e) {
-            System.out.println("Shelter occupancy error: " + e.getMessage());
+            return rows;
+        } catch(SQLException ex) {
+            System.err.println("Shelter occupancy query failed (SQLState "+ex.getSQLState()+").");
             return null;
         }
     }
 
-    /**
-     * Reads one number. Returns -1 if its table is missing, so one missing
-     * table does not stop the other cards.
-     */
-    private int readNumber(Connection connection, String sql, String... values) {
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            for (int i = 0; i < values.length; i++) {
-                statement.setString(i + 1, values[i]);
-            }
-            try (ResultSet result = statement.executeQuery()) {
-                return result.next() ? result.getInt(1) : 0;
-            }
-        } catch (SQLException e) {
-            System.out.println("Dashboard card error: " + e.getMessage());
-            return -1;
+    /** A refusal is a truthful availability message, never a substitute mock screen. */
+    @Override
+    public String unavailableReason(String page) {
+        switch(page) {
+            case "Inventory": return "Inventory does not yet have a shared persistent stock table or low-stock threshold.";
+            case "Allocation": return "Allocation currently uses in-memory sample values, not a persistent shared allocation table.";
+            case "Volunteers": return "Volunteer assignment is not implemented in the published module and the required users schema is missing.";
+            case "Profile & Settings": return "The published Profile & Settings has no working account controller.";
+            case "Reports": return "The report uses the teammate Aid Request schema, which is not compatible with this database.";
+            case "Log Out": case "Dashboard": return null;
         }
+        try(Connection con=database.openConnection()) {
+            if(con==null) return "MySQL connection is unavailable.";
+            return switch(page) {
+                case "Incident" -> hasColumns(con,"incidents","id","incident_type","incident_date","ward","affected_families","affected_people","severity")
+                        ? null : "The Incident table does not match its published DAO.";
+                case "Aid Requests" -> teamRequests(con) ? null : "Aid Request Management expects requester_name, aid_type and priority; the current Citizen schema differs. The team must agree one schema.";
+                case "Shelters" -> shelterSchema(con) ? null : "The Shelters table does not match the published module.";
+                case "Donations" -> donationSchema(con) ? null : "The Donation and allocation tables do not match the published module.";
+                default -> "This module has not been verified.";
+            };
+        } catch(SQLException ex) { return "Cannot verify the shared database schema."; }
     }
 
-    private boolean hasColumn(Connection connection, String table, String column)
-            throws SQLException {
-        try (PreparedStatement statement = connection.prepareStatement(HAS_COLUMN_SQL)) {
-            statement.setString(1, table);
-            statement.setString(2, column);
-            try (ResultSet result = statement.executeQuery()) {
-                return result.next() && result.getInt(1) > 0;
-            }
-        }
+    @Override
+    public String requestSource() {
+        try(Connection con=database.openConnection()) {
+            if(con==null) return "Database unavailable";
+            if(teamRequests(con)) return "Aid Request Management";
+            if(citizenRequests(con)) return demo ? "Citizen Home (demo records only)" : "Citizen Home (non-demo records)";
+        } catch(SQLException ex) { /* report unavailable in the UI */ }
+        return "Request data unavailable";
     }
 }

@@ -18,4 +18,7 @@ public interface DashboardDao {
     List<UrgentRequest> getUrgentRequests();
 
     List<ShelterOccupancy> getShelterOccupancy();
+
+    String unavailableReason(String page);
+    String requestSource();
 }

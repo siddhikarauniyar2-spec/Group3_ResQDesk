@@ -10,6 +10,8 @@ public class ShelterOccupancy {
     private String shelterName;
     private int occupied;
     private int capacity;
+    private String area;
+    private String storedStatus;
 
     public ShelterOccupancy() {
     }
@@ -26,6 +28,7 @@ public class ShelterOccupancy {
 
     /** Same rule as the Shelter page: full at 100%, nearly full from 90%. */
     public String getStatus() {
+        if ("Inactive".equalsIgnoreCase(storedStatus)) return "Inactive";
         if (capacity <= 0 || occupied >= capacity) {
             return "Full";
         }
@@ -34,6 +37,11 @@ public class ShelterOccupancy {
         }
         return "Available";
     }
+
+    public String getArea() { return area; }
+    public void setArea(String area) { this.area = area; }
+    public String getStoredStatus() { return storedStatus; }
+    public void setStoredStatus(String storedStatus) { this.storedStatus = storedStatus; }
 
     public String getShelterName() {
         return shelterName;
