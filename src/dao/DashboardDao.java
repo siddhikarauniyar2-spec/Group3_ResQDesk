@@ -2,6 +2,7 @@ package dao;
 
 import java.util.List;
 import model.DashboardSummary;
+import model.DistributedItem;
 import model.ShelterOccupancy;
 import model.UrgentRequest;
 
@@ -21,4 +22,5 @@ public interface DashboardDao {
 
     String unavailableReason(String page);
     String requestSource();
+    List<DistributedItem> getDistributedItems();
 }

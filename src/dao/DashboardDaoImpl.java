@@ -5,6 +5,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import model.DashboardSummary;
+import model.DistributedItem;
 import model.ShelterOccupancy;
 import model.UrgentRequest;
 
@@ -128,6 +129,25 @@ public class DashboardDaoImpl implements DashboardDao {
             System.err.println("Shelter occupancy query failed (SQLState "+ex.getSQLState()+").");
             return null;
         }
+    }
+
+    @Override
+    public List<DistributedItem> getDistributedItems() {
+        try(Connection con=database.openConnection()) {
+            if(con==null||!donationSchema(con))return null;
+            List<DistributedItem> results=new ArrayList<>();
+            String sql="SELECT a.allocated_to,d.item_name,d.unit,SUM(a.quantity) AS total "
+                    +"FROM donation_allocations a JOIN donations d ON a.donation_id=d.donation_id "
+                    +"WHERE UPPER(a.allocation_status)=? AND UPPER(d.donation_type)=? AND a.quantity>0 "
+                    +"GROUP BY a.allocated_to,d.item_name,d.unit ORDER BY a.allocated_to,d.item_name,d.unit";
+            try(PreparedStatement ps=con.prepareStatement(sql)){
+                ps.setString(1,"DISTRIBUTED");ps.setString(2,"GOODS");
+                try(ResultSet rs=ps.executeQuery()){
+                    while(rs.next())results.add(new DistributedItem(rs.getString(1),rs.getString(2),rs.getString(3),rs.getBigDecimal(4)));
+                }
+            }
+            return results;
+        }catch(SQLException ex){return null;}
     }
 
     /** A refusal is a truthful availability message, never a substitute mock screen. */
