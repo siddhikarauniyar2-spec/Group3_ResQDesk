@@ -835,4 +835,89 @@ public class Dashbord_Resq extends javax.swing.JFrame {
     private javax.swing.JTable tblUrgentRequests;
     private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
+
+    public void addBellListener(java.awt.event.ActionListener listener) {
+        btnBell.addActionListener(listener);
+    }
+
+    public void addDashboardListener(java.awt.event.ActionListener listener) {
+        btnDashboard.addActionListener(listener);
+    }
+
+    public void addLogoutListener(java.awt.event.ActionListener listener) {
+        btnLogout.addActionListener(listener);
+    }
+
+    public void addFiltersListener(java.awt.event.ActionListener listener) {
+        btnFilters.addActionListener(listener);
+    }
+
+    public void addSearchListener(java.awt.event.ActionListener listener) {
+        txtSearch.addActionListener(listener);
+    }
+
+    public void addSearchFocusListener(java.awt.event.FocusListener listener) {
+        txtSearch.addFocusListener(listener);
+    }
+
+    /** The menu buttons of the pages that are made by the other members. */
+    public void addPageListener(java.awt.event.ActionListener listener) {
+        btnIncident.addActionListener(listener);
+        btnAidRequests.addActionListener(listener);
+        btnInventory.addActionListener(listener);
+        btnAllocation.addActionListener(listener);
+        btnShelters.addActionListener(listener);
+        btnVolunteers.addActionListener(listener);
+        btnDonations.addActionListener(listener);
+        btnReports.addActionListener(listener);
+        btnProfile.addActionListener(listener);
+    }
+
+    public javax.swing.JTextField getSearchField() {
+        return txtSearch;
+    }
+
+    public javax.swing.JTable getUrgentRequestsTable() {
+        return tblUrgentRequests;
+    }
+
+    public javax.swing.JTable getSheltersTable() {
+        return tblShelters;
+    }
+
+    public javax.swing.JLabel getViewAllRequestsLabel() {
+        return lblViewAllRequests;
+    }
+
+    public javax.swing.JLabel getViewAllSheltersLabel() {
+        return lblViewAllShelters;
+    }
+
+    public javax.swing.JLabel getBadgeLabel() {
+        return lblBadge;
+    }
+
+    public javax.swing.JLabel getIncidentsValueLabel() {
+        return lblIncidentsValue;
+    }
+
+    public javax.swing.JLabel getRequestsValueLabel() {
+        return lblRequestsValue;
+    }
+
+    public javax.swing.JLabel getLowStockValueLabel() {
+        return lblLowStockValue;
+    }
+
+    public javax.swing.JLabel getShelterValueLabel() {
+        return lblShelterValue;
+    }
+
+    public javax.swing.JLabel getVolunteersValueLabel() {
+        return lblVolunteersValue;
+    }
+
+    public javax.swing.JLabel getDistributedValueLabel() {
+        return lblDistributedValue;
+    }
 }
