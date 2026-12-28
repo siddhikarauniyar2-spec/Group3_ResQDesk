@@ -379,6 +379,8 @@ public class InventoryController {
         if (table == null || !(table.getModel() instanceof DefaultTableModel)) return;
         sorter = new TableRowSorter<>((DefaultTableModel) table.getModel());
         table.setRowSorter(sorter);
+        table.setSelectionBackground(new Color(0xE8F5E0));
+        table.setSelectionForeground(DARK_TEXT);
         if (table.getColumnCount() > 4) {
         table.getColumnModel().getColumn(4).setCellRenderer(model.StatusPillRenderer.forStock());
 }
@@ -458,6 +460,11 @@ public class InventoryController {
         if (table != null && table.getModel() instanceof DefaultTableModel) {
             ((DefaultTableModel) table.getModel()).addRow(new Object[]{name, category, qty, min, status});
             updateCount();
+        if (qty < min) {
+            JOptionPane.showMessageDialog(view,
+                    name + " is below the minimum stock level.\nQuantity: " + qty + ", Minimum: " + min,
+                    "Low Stock Alert", JOptionPane.WARNING_MESSAGE);
+        }
         }
         resetField(itemField);
         resetField(quantityField);
