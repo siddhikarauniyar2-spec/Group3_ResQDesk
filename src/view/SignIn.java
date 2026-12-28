@@ -76,6 +76,7 @@ public class SignIn extends javax.swing.JFrame {
         jTextField1.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
         jTextField1.setForeground(new java.awt.Color(212, 214, 210));
         jTextField1.setText("         Enter you email");
+        jTextField1.setBorder(null);
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
         jPanel2.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 250, 360, 40));
 

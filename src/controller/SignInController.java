@@ -65,6 +65,32 @@ public class SignInController {
         signInButton.addActionListener(e -> attemptSignIn());
         passwordField.addActionListener(e -> attemptSignIn());
         emailField.addActionListener(e -> passwordField.requestFocusInWindow());
+                // Email hint: hide on click, show again if left empty
+        // start the text to the right of the envelope icon
+        emailField.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 32, 0, 0));
+
+        final String hint = emailField.getText().trim();
+        emailField.setText(hint);
+
+        emailField.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (emailField.getText().equals(hint)) emailField.setText("");
+            }
+
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e) {
+                if (emailField.getText().trim().isEmpty()) emailField.setText(hint);
+            }
+        });
+
+        // Stops the email field taking focus (and hiding the hint) at startup
+        view.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowOpened(java.awt.event.WindowEvent e) {
+                signInButton.requestFocusInWindow();
+            }
+        });
 
         forgotButton.addActionListener(e -> open(forgotPage));
         signUpButton.addActionListener(e -> open(signUpPage));
