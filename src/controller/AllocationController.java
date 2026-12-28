@@ -137,8 +137,21 @@ public class AllocationController {
         styleGreen(allocateButton);
         styleGreen(recordButton);
         styleFilter(filterButton);
+                // hide any other icon sitting on top of or behind the Filters button
+        if (filterButton != null) {
+            Rectangle area = new Rectangle(pos(filterButton), filterButton.getSize());
+            for (Component c : all) {
+                if (c == filterButton) continue;
+                boolean hasIcon = (c instanceof JLabel && ((JLabel) c).getIcon() != null)
+                        || (c instanceof AbstractButton && ((AbstractButton) c).getIcon() != null);
+                if (hasIcon && area.intersects(new Rectangle(pos(c), c.getSize()))) {
+                    c.setVisible(false);
+                }
+            }
+        }
         setupCombos();
         setupHints();
+        setupSearchHint();
         setupTable();
         try {
             setupMenu("Allocation");
@@ -343,14 +356,25 @@ public class AllocationController {
         b.setForeground(DARK_TEXT);
         b.setBorder(BorderFactory.createLineBorder(new Color(0xDDDDDD)));
         b.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        for (Component c : b.getParent().getComponents()) {
-            if (c instanceof JLabel && c.getBounds().intersects(b.getBounds())) {
-                c.setCursor(new Cursor(Cursor.HAND_CURSOR));
-                c.addMouseListener(new java.awt.event.MouseAdapter() {
-                    @Override public void mouseClicked(java.awt.event.MouseEvent e) { showFilterMenu(b); }
-                });
+                        // draw the filter icon directly, no image file needed
+        b.setText("Filters");
+        b.setIcon(new Icon() {
+            @Override public int getIconWidth() { return 16; }
+            @Override public int getIconHeight() { return 16; }
+            @Override public void paintIcon(Component c, Graphics g, int x, int y) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setColor(DARK_ICON);
+                g2.setStroke(new BasicStroke(2f));
+                g2.drawLine(x, y + 3, x + 15, y + 3);
+                g2.drawLine(x, y + 8, x + 15, y + 8);
+                g2.drawLine(x, y + 13, x + 15, y + 13);
+                g2.fillOval(x + 9, y + 1, 5, 5);
+                g2.fillOval(x + 2, y + 6, 5, 5);
+                g2.fillOval(x + 9, y + 11, 5, 5);
+                g2.dispose();
             }
-        }
+        });
+        b.setIconTextGap(10);
     }
 
     // ---------- Allocate / record distribution ----------
@@ -465,7 +489,33 @@ public class AllocationController {
             });
         }
     }
+    private void setupSearchHint() {
+        if (searchField == null) return;
 
+        
+        if (searchField.getText().startsWith(" ")) {
+            searchField.setBorder(BorderFactory.createCompoundBorder(
+                    searchField.getBorder(), BorderFactory.createEmptyBorder(0, 24, 0, 0)));
+        }
+        final String hint = searchField.getText().trim();
+        searchField.setText(hint);
+
+        searchField.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override public void focusGained(java.awt.event.FocusEvent e) {
+                if (searchField.getText().equals(hint)) searchField.setText("");
+            }
+            @Override public void focusLost(java.awt.event.FocusEvent e) {
+                if (searchField.getText().trim().isEmpty()) searchField.setText(hint);
+            }
+        });
+
+        
+        view.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override public void windowOpened(java.awt.event.WindowEvent e) {
+                if (allocateButton != null) allocateButton.requestFocusInWindow();
+            }
+        });
+    }
     private void showHint(JTextField f) {
         f.setText(hints.get(f));
         f.setForeground(HINT_GREY);
