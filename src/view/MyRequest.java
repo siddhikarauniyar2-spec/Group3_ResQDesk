@@ -73,6 +73,7 @@ public class MyRequest extends javax.swing.JFrame {
         jLabel26 = new javax.swing.JLabel();
         jLabel27 = new javax.swing.JLabel();
         jLabel36 = new javax.swing.JLabel();
+        jLabel45 = new javax.swing.JLabel();
         jPanel5 = new javax.swing.JPanel();
         jLabel14 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
@@ -87,6 +88,7 @@ public class MyRequest extends javax.swing.JFrame {
         jLabel30 = new javax.swing.JLabel();
         jLabel31 = new javax.swing.JLabel();
         jLabel37 = new javax.swing.JLabel();
+        jLabel47 = new javax.swing.JLabel();
         jPanel6 = new javax.swing.JPanel();
         jLabel15 = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
@@ -101,6 +103,7 @@ public class MyRequest extends javax.swing.JFrame {
         jLabel34 = new javax.swing.JLabel();
         jLabel35 = new javax.swing.JLabel();
         jLabel38 = new javax.swing.JLabel();
+        jLabel48 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -330,7 +333,10 @@ public class MyRequest extends javax.swing.JFrame {
 
         jLabel36.setForeground(new java.awt.Color(175, 40, 30));
         jLabel36.setText("Urgent");
-        jPanel4.add(jLabel36, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 40, -1, -1));
+        jPanel4.add(jLabel36, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 30, 60, 30));
+
+        jLabel45.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/PinkCylinder.png"))); // NOI18N
+        jPanel4.add(jLabel45, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 30, -1, -1));
 
         jPanel3.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 100, 880, 240));
 
@@ -434,7 +440,10 @@ public class MyRequest extends javax.swing.JFrame {
 
         jLabel37.setForeground(new java.awt.Color(150, 95, 5));
         jLabel37.setText("Normal");
-        jPanel5.add(jLabel37, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 20, -1, -1));
+        jPanel5.add(jLabel37, new org.netbeans.lib.awtextra.AbsoluteConstraints(791, 10, 50, 30));
+
+        jLabel47.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/YellowCylinder.png"))); // NOI18N
+        jPanel5.add(jLabel47, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 10, -1, -1));
 
         jPanel3.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 360, 880, 140));
 
@@ -537,7 +546,10 @@ public class MyRequest extends javax.swing.JFrame {
 
         jLabel38.setForeground(new java.awt.Color(30, 105, 45));
         jLabel38.setText("Low");
-        jPanel6.add(jLabel38, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 20, -1, -1));
+        jPanel6.add(jLabel38, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 0, 30, 40));
+
+        jLabel48.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/GreenCylinder.png"))); // NOI18N
+        jPanel6.add(jLabel48, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 10, -1, -1));
 
         jPanel3.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 520, 880, 140));
 
@@ -632,7 +644,10 @@ public class MyRequest extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel42;
     private javax.swing.JLabel jLabel43;
     private javax.swing.JLabel jLabel44;
+    private javax.swing.JLabel jLabel45;
     private javax.swing.JLabel jLabel46;
+    private javax.swing.JLabel jLabel47;
+    private javax.swing.JLabel jLabel48;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
