@@ -1,283 +1,236 @@
 package controller;
 
-import dao.DashboardDao;
-import dao.DashboardDaoImpl;
-import dao.NotificationDao;
-import dao.NotificationDaoImpl;
-import database.DatabaseConnection;
-import database.MySqlConnection;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.FocusEvent;
-import java.awt.event.FocusListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
+import dao.*;
+import database.*;
+import java.awt.*;
+import java.awt.event.*;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
+import java.util.Locale;
+import java.util.TreeSet;
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
-import model.DashboardSummary;
-import model.ShelterOccupancy;
-import model.UrgentRequest;
+import model.*;
 import view.Dashbord_Resq;
 import view.Notifications;
 
-/**
- * Fills the dashboard from the database and handles its buttons.
- *
- * @author Nirjala
- */
+/** Coordinates data, filtering and navigation. View contains only presentation and listeners. */
 public class DashboardController {
-
     private static final String SEARCH_TEXT = "Search...";
-
     private final Dashbord_Resq view;
     private final int userId;
-    private final DashboardDao dashboardDao;
+    private final DashboardDao dao;
     private final NotificationDao notificationDao;
-
-    private List<UrgentRequest> requests = new ArrayList<>();
-    private List<ShelterOccupancy> shelters = new ArrayList<>();
-    private String keyword = "";
-    private String shelterStatus = "All";
+    private final DashboardNavigator navigator;
+    private List<UrgentRequest> requests = List.of();
+    private List<ShelterOccupancy> shelters = List.of();
+    private String keyword = "", shelterStatus = "All", aidType = "All";
     private Notifications notifications;
+    private boolean busy;
 
-    public DashboardController(Dashbord_Resq view, int userId) {
-        this.view = view;
-        this.userId = userId;
+    private record Data(DashboardSummary summary,List<UrgentRequest> requests,
+                        List<ShelterOccupancy> shelters,String source,int unread) { }
 
-        DatabaseConnection database = new MySqlConnection();
-        this.dashboardDao = new DashboardDaoImpl(database);
-        this.notificationDao = new NotificationDaoImpl(database);
-
-        view.addBellListener(new BellListener());
-        view.addDashboardListener(new RefreshListener());
-        view.addLogoutListener(new LogoutListener());
-        view.addFiltersListener(new FiltersListener());
-        view.addSearchListener(new SearchListener());
-        view.addSearchFocusListener(new SearchFocusListener());
-        view.addPageListener(new PageListener());
-        view.getViewAllRequestsLabel().addMouseListener(new ViewAllListener("Aid Requests"));
-        view.getViewAllSheltersLabel().addMouseListener(new ViewAllListener("Shelters"));
+    /** Positive userId must come from the actual authenticated coordinator login. */
+    public DashboardController(Dashbord_Resq view,int userId) {
+        this(view,userId,new MySqlConnection());
     }
 
-    public void open() {
-        view.setVisible(true);
-        loadDashboard();
+    public DashboardController(Dashbord_Resq view,int userId,DatabaseConnection database) {
+        this.view=view;this.userId=userId;
+        this.dao=new DashboardDaoImpl(database,userId<=0);
+        this.notificationDao=new NotificationDaoImpl(database);
+        this.navigator=new DashboardNavigator(view,dao,this::refresh,this::closeNotifications);
+        view.addDashboardListener(e->resetAndRefresh());
+        view.addLogoutListener(e->navigator.navigate("Log Out"));
+        view.addPageListener(e->navigator.navigate(e.getActionCommand()));
+        view.addFiltersListener(e->filter());
+        view.addBellListener(e->showNotifications());
+        view.addSearchListener(e->search());
+        view.addSearchFocusListener(new FocusAdapter(){
+            @Override public void focusGained(FocusEvent e){if(SEARCH_TEXT.equals(view.getSearchField().getText()))view.getSearchField().setText("");}
+            @Override public void focusLost(FocusEvent e){if(view.getSearchField().getText().isBlank())view.getSearchField().setText(SEARCH_TEXT);}
+        });
+        view.getSearchField().getDocument().addDocumentListener(new DocumentListener(){
+            @Override public void insertUpdate(DocumentEvent e){search();}
+            @Override public void removeUpdate(DocumentEvent e){search();}
+            @Override public void changedUpdate(DocumentEvent e){search();}
+        });
+        view.getViewAllRequestsLabel().addMouseListener(new MouseAdapter(){
+            @Override public void mouseClicked(MouseEvent event){navigator.navigate("Aid Requests");}
+        });
+        view.getDistributedValueLabel().setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        view.getDistributedValueLabel().addMouseListener(new MouseAdapter(){
+            @Override public void mouseClicked(MouseEvent event){showDistributions();}
+        });
+        view.getViewAllSheltersLabel().addMouseListener(new MouseAdapter(){
+            @Override public void mouseClicked(MouseEvent event){navigator.navigate("Shelters");}
+        });
     }
 
-    public void close() {
-        view.dispose();
-    }
-
-    /** Reads everything again and shows it. */
-    private void loadDashboard() {
-        DashboardSummary summary = dashboardDao.getSummary();
-        if (summary == null) {
-            // No connection: never leave the sample numbers on the screen.
-            showNumbers(new DashboardSummary());
-            requests = new ArrayList<>();
-            shelters = new ArrayList<>();
-            showTables();
-            view.getBadgeLabel().setVisible(false);
-            showError("Could not connect to the database. Please check that MySQL is running.");
-            return;
-        }
-        showNumbers(summary);
-
-        List<UrgentRequest> newRequests = dashboardDao.getUrgentRequests();
-        List<ShelterOccupancy> newShelters = dashboardDao.getShelterOccupancy();
-        requests = newRequests == null ? new ArrayList<>() : newRequests;
-        shelters = newShelters == null ? new ArrayList<>() : newShelters;
+    public void open(){
+        showNumbers(new DashboardSummary());
         showTables();
-        showBadge();
-
-        if (newRequests == null || newShelters == null) {
-            showError("Some dashboard tables could not be loaded. Please check the database tables.");
+        view.getBadgeLabel().setVisible(false);
+        if(userId<=0) {
+            setLabel("lblUserName","Classroom preview");
+            setLabel("lblUserRole","Demo coordinator");
+            setLabel("lblAvatar","DE");
         }
+        view.setLocationRelativeTo(null);
+        view.setVisible(true);
+        refresh();
     }
 
-    private void showNumbers(DashboardSummary summary) {
-        showNumber(view.getIncidentsValueLabel(), summary.getActiveIncidents());
-        showNumber(view.getRequestsValueLabel(), summary.getPendingRequests());
-        showNumber(view.getLowStockValueLabel(), summary.getLowStockItems());
-        showNumber(view.getShelterValueLabel(), summary.getShelterSpaceLeft());
-        showNumber(view.getVolunteersValueLabel(), summary.getVolunteers());
-        showNumber(view.getDistributedValueLabel(), summary.getItemsDistributed());
+    private Component find(Component root,String name) {
+        if(name.equals(root.getName()))return root;
+        if(root instanceof Container p)for(Component child:p.getComponents()){
+            Component match=find(child,name);if(match!=null)return match;
+        }
+        return null;
+    }
+    private void setLabel(String name,String text) {
+        Component c=find(view.getContentPane(),name);
+        if(c instanceof JLabel l){l.setText(text);l.setToolTipText(text);}
     }
 
-    /** Shows a dash when the number is not in the database. */
-    private void showNumber(JLabel label, int number) {
-        label.setText(number < 0 ? "-" : String.valueOf(number));
+    private void resetAndRefresh() {
+        keyword="";shelterStatus="All";aidType="All";
+        view.getSearchField().setText(SEARCH_TEXT);
+        refresh();
     }
 
-    /** Shows the rows that match the search box and the shelter filter. */
-    private void showTables() {
-        DefaultTableModel requestModel
-                = (DefaultTableModel) view.getUrgentRequestsTable().getModel();
-        requestModel.setRowCount(0);
-        for (UrgentRequest request : requests) {
-            if (matches(request.getDisplayId(), request.getRequester(), request.getAidType())) {
-                requestModel.addRow(new Object[]{request.getDisplayId(),
-                    request.getRequester(), request.getAidType(), request.getPriority()});
+    /** Never block the event thread waiting for database queries. */
+    private void refresh(){
+        if(busy)return;
+        busy=true;
+        new SwingWorker<Data,Void>(){
+            @Override protected Data doInBackground(){
+                int unread=-1;
+                if(userId>0)try{unread=notificationDao.getUnreadCount(userId);}catch(SQLException ignored){}
+                return new Data(dao.getSummary(),dao.getUrgentRequests(),dao.getShelterOccupancy(),dao.requestSource(),unread);
             }
-        }
-
-        DefaultTableModel shelterModel
-                = (DefaultTableModel) view.getSheltersTable().getModel();
-        shelterModel.setRowCount(0);
-        for (ShelterOccupancy shelter : shelters) {
-            boolean statusMatches = shelterStatus.equals("All")
-                    || shelterStatus.equals(shelter.getStatus());
-            if (statusMatches && matches(shelter.getShelterName(), shelter.getStatus())) {
-                shelterModel.addRow(new Object[]{shelter.getShelterName(),
-                    shelter.getOccupied() + " / " + shelter.getCapacity(),
-                    String.valueOf(shelter.getSpaceLeft()), shelter.getStatus()});
+            @Override protected void done(){
+                busy=false;
+                if(!view.isDisplayable())return;
+                try{
+                    Data data=get();
+                    showNumbers(data.summary()==null?new DashboardSummary():data.summary());
+                    requests=data.requests()==null?List.of():List.copyOf(data.requests());
+                    shelters=data.shelters()==null?List.of():List.copyOf(data.shelters());
+                    showTables();
+                    view.getRequestsValueLabel().setToolTipText(data.source()+"; all pending requests");
+                    view.getUrgentRequestsTable().setToolTipText(data.requests()==null?"Request data unavailable":data.source()+"; urgent priority only");
+                    view.getSheltersTable().setToolTipText(data.shelters()==null?"Shelter table unavailable":"All shelter occupancy records; inactive shelters excluded from the available-space total.");
+                    view.getBadgeLabel().setText(data.unread()>9?"9+":String.valueOf(Math.max(0,data.unread())));
+                    view.getBadgeLabel().setVisible(data.unread()>0);
+                    setLabel("lblSubtitle",data.summary()==null?"MySQL unavailable - click Dashboard to retry":"Overview of relief operations");
+                }catch(Exception ex){
+                    showNumbers(new DashboardSummary());requests=List.of();shelters=List.of();showTables();
+                    setLabel("lblSubtitle","Dashboard data unavailable - click Dashboard to retry");
+                }
             }
-        }
+        }.execute();
     }
 
-    private boolean matches(String... values) {
-        for (String value : values) {
-            if (value != null && value.toLowerCase().contains(keyword)) {
-                return true;
-            }
-        }
+    private void showNumbers(DashboardSummary summary){
+        card(view.getIncidentsValueLabel(),summary.getActiveIncidents(),"Active incidents only; status not yet stored in the published Incident module.");
+        card(view.getRequestsValueLabel(),summary.getPendingRequests(),"Pending aid requests.");
+        card(view.getLowStockValueLabel(),summary.getLowStockItems(),"Unavailable: no verified persistent inventory quantity and reorder threshold.");
+        card(view.getShelterValueLabel(),summary.getShelterSpaceLeft(),"Total remaining capacity in non-inactive shelters.");
+        card(view.getVolunteersValueLabel(),summary.getVolunteers(),"Unavailable: volunteer assignment status is not stored.");
+        card(view.getDistributedValueLabel(),summary.getItemsDistributed(),"Count of completed GOODS distribution allocations, excluding cash; click to see exact distributed quantities by ward, item and unit.");
+    }
+    private void card(JLabel label,int value,String hint){
+        label.setText(value<0?"-":Integer.toString(value));
+        label.setToolTipText(hint);
+    }
+    private void search(){
+        String text=view.getSearchField().getText().trim();
+        keyword=SEARCH_TEXT.equals(text)?"":text.toLowerCase(Locale.ROOT);
+        showTables();
+    }
+    private boolean matches(String... values){
+        if(keyword.isEmpty())return true;
+        for(String value:values)if(value!=null&&value.toLowerCase(Locale.ROOT).contains(keyword))return true;
         return false;
     }
 
-    /** The red number on the bell. It is hidden when nothing is unread. */
-    private void showBadge() {
-        try {
-            int unread = notificationDao.getUnreadCount(userId);
-            view.getBadgeLabel().setText(unread > 9 ? "9+" : String.valueOf(unread));
-            view.getBadgeLabel().setVisible(unread > 0);
-        } catch (SQLException e) {
-            System.out.println("Notification count error: " + e.getMessage());
-            view.getBadgeLabel().setVisible(false);
-        }
-    }
-
-    private void showError(String message) {
-        JOptionPane.showMessageDialog(view, message, "Dashboard", JOptionPane.ERROR_MESSAGE);
-    }
-
-    private void showNotConnected(String page) {
-        JOptionPane.showMessageDialog(view, "The " + page + " page is not connected yet.");
-    }
-
-    /** Opens the Notifications page. */
-    private class BellListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            if (notifications != null && notifications.isDisplayable()) {
-                notifications.toFront();
-                return;
+    private void showTables(){
+        DefaultTableModel requestModel=(DefaultTableModel)view.getUrgentRequestsTable().getModel();
+        requestModel.setRowCount(0);
+        for(UrgentRequest r:requests) {
+            if(("All".equals(aidType)||aidType.equalsIgnoreCase(r.getAidType()))
+                && matches(r.getDisplayId(),r.getRequester(),r.getAidType(),r.getPriority())){
+                requestModel.addRow(new Object[]{r.getDisplayId(),r.getRequester(),r.getAidType(),r.getPriority()});
             }
-            notifications = new Notifications();
-            // Closing the notifications must not close the whole program.
-            notifications.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-            notifications.addWindowListener(new WindowAdapter() {
-                @Override
-                public void windowClosed(WindowEvent event) {
-                    showBadge();
-                }
-            });
-            new NotificationController(notifications, notificationDao, userId).open();
         }
-    }
-
-    private class RefreshListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            loadDashboard();
-        }
-    }
-
-    private class LogoutListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            int answer = JOptionPane.showConfirmDialog(view,
-                    "Do you want to log out?", "Log Out", JOptionPane.YES_NO_OPTION);
-            if (answer == JOptionPane.YES_OPTION) {
-                if (notifications != null) {
-                    notifications.dispose();
-                }
-                close();
+        DefaultTableModel shelterModel=(DefaultTableModel)view.getSheltersTable().getModel();
+        shelterModel.setRowCount(0);
+        for(ShelterOccupancy s:shelters){
+            String occupied=s.getOccupied()+" / "+s.getCapacity();
+            if(("All".equals(shelterStatus)||shelterStatus.equals(s.getStatus()))
+                &&matches(s.getShelterName(),s.getArea(),occupied,Integer.toString(s.getSpaceLeft()),s.getStatus())){
+                shelterModel.addRow(new Object[]{s.getShelterName(),occupied,s.getSpaceLeft(),s.getStatus()});
             }
         }
     }
 
-    private class FiltersListener implements ActionListener {
+    private void filter(){
+        TreeSet<String> values=new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        for(UrgentRequest r:requests)if(r.getAidType()!=null)values.add(r.getAidType());
+        JComboBox<String> types=new JComboBox<>();
+        types.addItem("All");values.forEach(types::addItem);types.setSelectedItem(aidType);
+        JComboBox<String> statuses=new JComboBox<>(new String[]{"All","Available","Nearly Full","Full","Inactive"});
+        statuses.setSelectedItem(shelterStatus);
+        JPanel panel=new JPanel(new GridLayout(0,2,8,8));
+        panel.add(new JLabel("Urgent aid type"));panel.add(types);
+        panel.add(new JLabel("Shelter status"));panel.add(statuses);
+        int answer=JOptionPane.showConfirmDialog(view,panel,"Dashboard filters",JOptionPane.OK_CANCEL_OPTION,JOptionPane.PLAIN_MESSAGE);
+        if(answer==JOptionPane.OK_OPTION){
+            aidType=(String)types.getSelectedItem();shelterStatus=(String)statuses.getSelectedItem();showTables();
+        }
+    }
 
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            String[] choices = {"All", "Available", "Nearly Full", "Full"};
-            Object choice = JOptionPane.showInputDialog(view, "Show shelters with status:",
-                    "Filters", JOptionPane.PLAIN_MESSAGE, null, choices, shelterStatus);
-            if (choice != null) {
-                shelterStatus = choice.toString();
-                showTables();
+    private void showDistributions(){
+        new SwingWorker<List<DistributedItem>,Void>(){
+            @Override protected List<DistributedItem> doInBackground(){return dao.getDistributedItems();}
+            @Override protected void done(){
+                if(!view.isShowing())return;
+                try{
+                    List<DistributedItem> items=get();
+                    if(items==null){JOptionPane.showMessageDialog(view,"Distributed goods data unavailable.");return;}
+                    if(items.isEmpty()){JOptionPane.showMessageDialog(view,"No completed goods distributions yet.");return;}
+                    var model=new DefaultTableModel(new Object[]{"Ward","Item","Unit","Quantity distributed"},0){
+                        @Override public boolean isCellEditable(int r,int c){return false;}
+                    };
+                    for(DistributedItem i:items)model.addRow(new Object[]{i.getWard(),i.getItem(),i.getUnit(),i.getQuantity()});
+                    JScrollPane pane=new JScrollPane(new JTable(model));pane.setPreferredSize(new Dimension(620,250));
+                    JOptionPane.showMessageDialog(view,pane,"Distributed goods by ward",JOptionPane.PLAIN_MESSAGE);
+                }catch(Exception e){JOptionPane.showMessageDialog(view,"Could not read completed distributions.");}
             }
-        }
+        }.execute();
     }
 
-    /** Runs when the user presses Enter in the search box. */
-    private class SearchListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            keyword = view.getSearchField().getText().trim().toLowerCase();
-            showTables();
+    private void showNotifications(){
+        if(userId<=0){
+            JOptionPane.showMessageDialog(view,"Notifications require the group's authenticated coordinator session. This is a classroom preview.");
+            return;
         }
+        if(notifications!=null&&notifications.isDisplayable()){notifications.toFront();return;}
+        notifications=new Notifications();
+        notifications.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        notifications.addWindowListener(new WindowAdapter(){
+            @Override public void windowClosed(WindowEvent e){if(view.isDisplayable())refresh();}
+        });
+        new NotificationController(notifications,notificationDao,userId).open();
     }
 
-    private class SearchFocusListener implements FocusListener {
-
-        @Override
-        public void focusGained(FocusEvent e) {
-            if (view.getSearchField().getText().equals(SEARCH_TEXT)) {
-                view.getSearchField().setText("");
-            }
-        }
-
-        @Override
-        public void focusLost(FocusEvent e) {
-            if (view.getSearchField().getText().trim().isEmpty()) {
-                view.getSearchField().setText(SEARCH_TEXT);
-                keyword = "";
-                showTables();
-            }
-        }
+    private void closeNotifications(){
+        if(notifications!=null){notifications.dispose();notifications=null;}
     }
 
-    private class PageListener implements ActionListener {
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            showNotConnected(e.getActionCommand());
-        }
-    }
-
-    private class ViewAllListener extends MouseAdapter {
-
-        private final String page;
-
-        ViewAllListener(String page) {
-            this.page = page;
-        }
-
-        @Override
-        public void mouseClicked(MouseEvent e) {
-            showNotConnected(page);
-        }
-    }
+    public void close(){closeNotifications();view.dispose();}
 }

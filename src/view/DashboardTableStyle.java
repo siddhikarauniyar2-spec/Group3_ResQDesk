@@ -122,6 +122,9 @@ public class DashboardTableStyle {
             if (pillText.equals("Urgent") || pillText.equals("Full")) {
                 back = new Color(253, 226, 224);
                 text = new Color(198, 40, 40);
+            } else if (pillText.equals("Inactive")) {
+                back = new Color(236, 238, 236);
+                text = new Color(98, 110, 101);
             } else if (pillText.equals("Nearly Full")) {
                 back = new Color(253, 238, 204);
                 text = new Color(150, 92, 16);

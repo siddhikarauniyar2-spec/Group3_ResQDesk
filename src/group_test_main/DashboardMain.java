@@ -12,8 +12,8 @@ import view.Dashbord_Resq;
  */
 public class DashboardMain {
 
-    // Until the login page is connected, the dashboard opens for user 1.
-    private static final int USER_ID = 1;
+    // Explicit classroom preview; a real login must supply its authenticated coordinator ID.
+    private static final int USER_ID = 0;
 
     public static void main(String[] args) {
         try {
