@@ -88,7 +88,6 @@ public class SignInController {
     }
 
     private void setupEmailHint(List<Component> all) {
-        // start the text to the right of the envelope icon
         emailField.setBorder(BorderFactory.createEmptyBorder(0, 32, 0, 0));
 
         emailHint = emailField.getText().trim();
@@ -103,7 +102,6 @@ public class SignInController {
             }
         });
 
-        // clicking empty space takes the cursor out of the field, so the hint returns
         Container content = view.getContentPane();
         content.setFocusable(true);
         for (Component c : all) {
@@ -116,7 +114,6 @@ public class SignInController {
             }
         }
 
-        // don't start with the cursor in the email field
         view.addWindowListener(new WindowAdapter() {
             @Override public void windowOpened(WindowEvent e) {
                 signInButton.requestFocusInWindow();
@@ -145,7 +142,7 @@ public class SignInController {
     }
 
     private void attemptSignIn() {
-        if (!signInButton.isEnabled()) return;   // already signing in
+        if (!signInButton.isEnabled()) return;  
 
         final String email = emailField.getText().trim();
         final char[] password = passwordField.getPassword();
@@ -162,7 +159,7 @@ public class SignInController {
         signInButton.setEnabled(false);
         new SwingWorker<User, Void>() {
             @Override protected User doInBackground() throws Exception {
-                return auth.login(email, password);   // also saves the session
+                return auth.login(email, password);   
             }
 
             @Override protected void done() {
