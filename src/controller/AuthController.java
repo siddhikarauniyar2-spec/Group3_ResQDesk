@@ -10,7 +10,7 @@ import model.Role;
 import model.User;
 
 public class AuthController {
-    private static User currentUser;          // the logged-in user, available to every screen
+    private static User currentUser;          
     private final UserDAO dao = new UserDAO();
 
     public User login(String email, char[] password) {
@@ -18,7 +18,6 @@ public class AuthController {
             throw new IllegalArgumentException("Please enter your email and password.");
 
         User user = dao.findByEmail(email);
-        // Same message for "unknown email" and "wrong password" so attackers can't tell which was wrong.
         if (user == null || !PasswordUtil.verify(password, user.getPasswordHash()))
             throw new IllegalArgumentException("Invalid email or password.");
 

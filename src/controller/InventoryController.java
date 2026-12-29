@@ -39,7 +39,6 @@ public class InventoryController {
     private String categoryFilter = null, statusFilter = null;
     private final Map<JTextField, String> placeholders = new HashMap<>();
 
-    // left menu
     private final List<JButton> menuButtons = new ArrayList<>();
     private final Map<JButton, JLabel> iconLabels = new HashMap<>();
     private final Map<JLabel, Icon> normalIcons = new HashMap<>();
@@ -101,10 +100,8 @@ public class InventoryController {
         if (logoutButton != null) logoutButton.addActionListener(e -> { view.dispose(); onLogout.run(); });
     }
 
-    // ---------- Filters button lookup ----------
 
     private void findFilterButton(List<Component> all) {
-        // 1) any button whose text mentions "filter"
         if (filterButton == null) {
             for (Component c : all) {
                 if (c instanceof JButton && ((JButton) c).getText() != null
@@ -114,7 +111,6 @@ public class InventoryController {
                 }
             }
         }
-        // 2) otherwise the button closest to the right of the search box
         if (filterButton == null && searchField != null) {
             Point sp = SwingUtilities.convertPoint(searchField.getParent(), searchField.getLocation(), view.getContentPane());
             int best = Integer.MAX_VALUE;
@@ -131,7 +127,6 @@ public class InventoryController {
             filterButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
             return;
         }
-        // 3) the Filters box is a label: make the label itself clickable
         for (Component c : all) {
             if (c instanceof JLabel && ((JLabel) c).getText() != null
                     && ((JLabel) c).getText().toLowerCase().contains("filter")) {
@@ -145,7 +140,6 @@ public class InventoryController {
         }
     }
     
-        // last resort: make whatever sits right of the search box clickable
     private void attachFilterByPosition(List<Component> all) {
        if (filterButton != null || searchField == null) return;
        Point sp = SwingUtilities.convertPoint(searchField.getParent(), searchField.getLocation(), view.getContentPane());
@@ -165,7 +159,6 @@ public class InventoryController {
         target.addMouseListener(new java.awt.event.MouseAdapter() {
           @Override public void mouseClicked(java.awt.event.MouseEvent e) { showFilterMenu(target); }
         });
-        // clicks on the icon or text inside the box should work too
         if (target instanceof Container) {
         for (Component child : ((Container) target).getComponents()) {
             child.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -176,7 +169,6 @@ public class InventoryController {
     }
 }
 
-    // ---------- Hint text in the Add Resources form ----------
 
     private void setupPlaceholders() {
         for (JTextField f : new JTextField[]{itemField, quantityField, minField}) {
@@ -202,7 +194,6 @@ public class InventoryController {
         }
     }
 
-    // what the user really typed (empty if only the hint is showing)
     private String value(JTextField f) {
         String h = placeholders.get(f);
         String t = f.getText().trim();
@@ -216,7 +207,6 @@ public class InventoryController {
         f.setForeground(PLACEHOLDER_GREY);
     }
 
-    // makes the green Add Resources button visible
     private void setupAddButton() {
         if (addButton == null) return;
         addButton.setUI(new javax.swing.plaf.basic.BasicButtonUI());
@@ -229,14 +219,12 @@ public class InventoryController {
         addButton.setFont(addButton.getFont().deriveFont(Font.BOLD));
     }
 
-    // ---------- Left menu ----------
 
     private void setupMenu() {
         if (menuButtons.isEmpty()) return;
 
         Container parent = menuButtons.get(0).getParent();
 
-        // green bar that sits behind the buttons and icons
         highlight = new JPanel();
         highlight.setBackground(GREEN);
         highlight.setVisible(false);
@@ -255,11 +243,11 @@ public class InventoryController {
                     JLabel l = (JLabel) c;
                     iconLabels.put(b, l);
                     Icon orig = l.getIcon();
-                    if (isLight(orig)) {                              // e.g. your WhiteBox icon
-                        normalIcons.put(l, recolor(orig, DARK_ICON)); // dark when not selected
-                        whiteIcons.put(l, orig);                      // your own white icon when selected
+                    if (isLight(orig)) {                              
+                        normalIcons.put(l, recolor(orig, DARK_ICON)); 
+                        whiteIcons.put(l, orig);                      
                         l.setIcon(normalIcons.get(l));
-                    } else {                                          // the other, dark icons
+                    } else {                                          
                         normalIcons.put(l, orig);
                         whiteIcons.put(l, whiten(orig));
                     }
@@ -279,7 +267,6 @@ public class InventoryController {
             });
         }
 
-        // Inventory is the current page, so it starts selected
         for (JButton b : menuButtons) {
             if (b.getText().trim().equalsIgnoreCase("Inventory")) { select(b); break; }
         }
@@ -304,7 +291,6 @@ public class InventoryController {
         p.repaint();
     }
 
-    // true if the visible part of the icon is white or very light
     private boolean isLight(Icon icon) {
         int w = icon.getIconWidth(), h = icon.getIconHeight();
         if (w <= 0 || h <= 0) return false;
@@ -325,7 +311,6 @@ public class InventoryController {
         return n > 0 && (sum / n) > 0.8;
     }
 
-    // same shape as the icon, painted in one solid color
     private Icon recolor(Icon icon, Color color) {
         int w = icon.getIconWidth(), h = icon.getIconHeight();
         BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
@@ -340,8 +325,6 @@ public class InventoryController {
         }
         return new ImageIcon(img);
     }
-
-    // turns a dark icon white, keeping its shape
     private Icon whiten(Icon icon) {
         int w = icon.getIconWidth(), h = icon.getIconHeight();
         if (w <= 0 || h <= 0) return icon;
@@ -362,8 +345,6 @@ public class InventoryController {
         return new ImageIcon(img);
     }
 
-    // ---------- Category dropdown ----------
-
     private void setupCategories() {
         if (categoryBox == null) return;
         categoryBox.setEnabled(true);
@@ -372,8 +353,6 @@ public class InventoryController {
         categoryBox.addItem("Select category");
         for (String c : CATEGORIES) categoryBox.addItem(c);
     }
-
-    // ---------- Table and search ----------
 
     private void setupTable() {
         if (table == null || !(table.getModel() instanceof DefaultTableModel)) return;
@@ -393,8 +372,6 @@ public class InventoryController {
             });
         }
     }
-
-    // ---------- Filters ----------
 
     private void showFilterMenu() {
         showFilterMenu(filterButton);
@@ -432,8 +409,6 @@ public class InventoryController {
         sorter.setRowFilter(filters.isEmpty() ? null : RowFilter.andFilter(filters));
         updateCount();
     }
-
-    // ---------- Add resource ----------
 
     private void addResource() {
         String name = value(itemField);
