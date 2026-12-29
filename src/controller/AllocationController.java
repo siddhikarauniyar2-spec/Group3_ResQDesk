@@ -104,14 +104,13 @@ public class AllocationController {
             }
         }
 
-        // find the text boxes by their hint text
         List<JTextField> qtyFields = new ArrayList<>();
         for (JTextField f : fields) {
             String t = f.getText() == null ? "" : f.getText().toLowerCase();
             if (t.contains("search")) searchField = f;
             else if (t.contains("quantity")) qtyFields.add(f);
         }
-        qtyFields.sort(Comparator.comparingInt(f -> pos(f).x));   // left = allocate, right = distribution
+        qtyFields.sort(Comparator.comparingInt(f -> pos(f).x));  
         if (qtyFields.size() >= 2) { allocQty = qtyFields.get(0); distQty = qtyFields.get(1); }
         if (searchField == null && !fields.isEmpty()) {
             fields.sort(Comparator.comparingInt(f -> pos(f).y));
@@ -128,7 +127,6 @@ public class AllocationController {
             areaBox = right.get(1);
         }
 
-        // main actions first, so nothing can block them
         if (filterButton != null) filterButton.addActionListener(e -> showFilterMenu(filterButton));
         if (allocateButton != null) allocateButton.addActionListener(e -> allocate());
         if (recordButton != null) recordButton.addActionListener(e -> recordDistribution());
@@ -137,7 +135,6 @@ public class AllocationController {
         styleGreen(allocateButton);
         styleGreen(recordButton);
         styleFilter(filterButton);
-                // hide any other icon sitting on top of or behind the Filters button
         if (filterButton != null) {
             Rectangle area = new Rectangle(pos(filterButton), filterButton.getSize());
             for (Component c : all) {
@@ -159,8 +156,6 @@ public class AllocationController {
             ex.printStackTrace();
         }
     }
-
-    // ---------- Left menu ----------
 
     private void setupMenu(String current) {
         if (menuButtons.isEmpty()) return;
@@ -278,13 +273,10 @@ public class AllocationController {
         return new ImageIcon(img);
     }
 
-    // ---------- Table ----------
-
     private void setupTable() {
         if (table == null || !(table.getModel() instanceof DefaultTableModel)) return;
         tableModel = (DefaultTableModel) table.getModel();
 
-        // delete the extra AR-005 and AR-006 rows (and any empty rows)
         for (int i = tableModel.getRowCount() - 1; i >= 0; i--) {
             String id = String.valueOf(tableModel.getValueAt(i, 0)).trim();
             if (id.equals("AR-005") || id.equals("AR-006") || id.isEmpty() || id.equals("null")) {
@@ -292,7 +284,6 @@ public class AllocationController {
             }
         }
 
-        // hide the scroll bar
         Container sp = table.getParent();
         if (sp instanceof JViewport && sp.getParent() instanceof JScrollPane) {
             JScrollPane scroll = (JScrollPane) sp.getParent();
@@ -317,8 +308,6 @@ public class AllocationController {
         }
         refreshAllocationBox();
     }
-
-    // ---------- Filters ----------
 
     private void showFilterMenu(Component anchor) {
         JPopupMenu menu = new JPopupMenu();
@@ -345,7 +334,6 @@ public class AllocationController {
         sorter.setRowFilter(filters.isEmpty() ? null : RowFilter.andFilter(filters));
     }
 
-    // keeps the Filters text and icon visible and makes the icon clickable
     private void styleFilter(JButton b) {
         if (b == null) return;
         b.setUI(new javax.swing.plaf.basic.BasicButtonUI());
@@ -356,7 +344,6 @@ public class AllocationController {
         b.setForeground(DARK_TEXT);
         b.setBorder(BorderFactory.createLineBorder(new Color(0xDDDDDD)));
         b.setCursor(new Cursor(Cursor.HAND_CURSOR));
-                        // draw the filter icon directly, no image file needed
         b.setText("Filters");
         b.setIcon(new Icon() {
             @Override public int getIconWidth() { return 16; }
@@ -377,7 +364,6 @@ public class AllocationController {
         b.setIconTextGap(10);
     }
 
-    // ---------- Allocate / record distribution ----------
 
     private void allocate() {
     if (tableModel == null) return;
@@ -391,7 +377,6 @@ public class AllocationController {
     String id = (String) requestBox.getSelectedItem();
     int row = rowOf(id);
     if (row >= 0) {
-        // existing request: add to its Allocated number
         int allocated = number(String.valueOf(tableModel.getValueAt(row, 2))) + qty;
         int distributed = number(String.valueOf(tableModel.getValueAt(row, 3)));
         tableModel.setValueAt(allocated, row, 2);
@@ -443,8 +428,6 @@ public class AllocationController {
             if (String.valueOf(tableModel.getValueAt(i, 0)).equals(id)) return i;
         return -1;
     }
-
-    // ---------- Dropdowns, hints, button style ----------
 
     private void setupCombos() {
         fill(requestBox, "Select request", REQUESTS);
@@ -543,7 +526,6 @@ public class AllocationController {
         b.setCursor(new Cursor(Cursor.HAND_CURSOR));
     }
 
-    // ---------- helpers ----------
 
     private int number(String s) {
         try { return Integer.parseInt(s.trim()); } catch (Exception e) { return -1; }
