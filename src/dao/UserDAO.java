@@ -7,6 +7,7 @@ import model.UserData;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 import org.mindrot.jbcrypt.BCrypt;
 
@@ -36,7 +37,8 @@ public class UserDAO {
                 return RegistrationResult.FAILED;
             }
 
-            try (PreparedStatement pst = con.prepareStatement(sql)) {
+            try (PreparedStatement pst = con.prepareStatement(
+                    sql, Statement.RETURN_GENERATED_KEYS)) {
 
                 String hashedPassword = BCrypt.hashpw(
                         user.getPassword(),
@@ -48,7 +50,19 @@ public class UserDAO {
                 pst.setString(3, hashedPassword);
                 pst.setString(4, user.getRole());
 
-                pst.executeUpdate();
+                int affectedRows = pst.executeUpdate();
+
+                if (affectedRows == 0) {
+                    return RegistrationResult.FAILED;
+                }
+
+                try (java.sql.ResultSet keys = pst.getGeneratedKeys()) {
+                    if (keys.next()) {
+                        user.setId(keys.getInt(1));
+                    } else {
+                        return RegistrationResult.FAILED;
+                    }
+                }
 
                 return RegistrationResult.SUCCESS;
             }
@@ -57,7 +71,6 @@ public class UserDAO {
 
             if ("23000".equals(e.getSQLState())
                     && e.getErrorCode() == 1062) {
-
                 return RegistrationResult.DUPLICATE_EMAIL;
             }
 
