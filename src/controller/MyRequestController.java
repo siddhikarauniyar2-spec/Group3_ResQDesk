@@ -38,11 +38,9 @@ public class MyRequestController {
     private JButton filterButton, logoutButton;
     private String priorityFilter = null;
 
-    // request cards
     private final List<JComponent> cards = new ArrayList<>();
     private final List<Integer> slotY = new ArrayList<>();
 
-    // left menu
     private final List<JButton> menuButtons = new ArrayList<>();
     private final Map<JButton, JLabel> iconLabels = new HashMap<>();
     private final Map<JLabel, Icon> normalIcons = new HashMap<>();
@@ -74,8 +72,7 @@ public class MyRequestController {
                 for (String n : MENU_NAMES) if (n.equals(t)) menuButtons.add(b);
             }
         }
-
-        // main actions first, so nothing can block them
+        
         if (filterButton != null) filterButton.addActionListener(e -> showFilterMenu(filterButton));
         if (logoutButton != null) logoutButton.addActionListener(e -> { view.dispose(); onLogout.run(); });
 
@@ -89,8 +86,7 @@ public class MyRequestController {
         }
     }
 
-    // ---------- Search ----------
-
+    
     private void setupSearch() {
         if (searchField == null) return;
         searchHint = searchField.getText();
@@ -123,8 +119,7 @@ public class MyRequestController {
     private String query() {
         return (searchField == null || showingHint) ? "" : searchField.getText().trim().toLowerCase();
     }
-
-    // ---------- Request cards, search and filter ----------
+    
 
     private void findCards(List<JLabel> idLabels) {
         if (idLabels.size() < 2) return;
@@ -170,7 +165,7 @@ public class MyRequestController {
             boolean match = (q.isEmpty() || text.contains(q))
                     && (priorityFilter == null || text.contains(priorityFilter.toLowerCase()));
             card.setVisible(match);
-            if (match) {   // move visible cards up into the free slots
+            if (match) {   
                 card.setBounds(card.getX(), slotY.get(slot++), card.getWidth(), card.getHeight());
             }
         }
@@ -186,8 +181,7 @@ public class MyRequestController {
         }
         return sb.toString();
     }
-
-    // keeps the Filters text and icon visible and the icon clickable
+    
     private void styleFilter(JButton b) {
         if (b == null) return;
         b.setUI(new javax.swing.plaf.basic.BasicButtonUI());
@@ -208,7 +202,6 @@ public class MyRequestController {
         }
     }
 
-    // ---------- Left menu ----------
 
     private void setupMenu(String current) {
         if (menuButtons.isEmpty()) return;
