@@ -224,7 +224,7 @@ public class HomeCitizen extends javax.swing.JFrame {
         pnlSidebar.setName("pnlSidebar"); // NOI18N
         pnlSidebar.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/citizen-logo.png"))); // NOI18N
         lblLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblLogo.setName("lblLogo"); // NOI18N
         pnlSidebar.add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(19, 8, 95, 87));
@@ -254,7 +254,7 @@ public class HomeCitizen extends javax.swing.JFrame {
 
         btnNavRequestAid.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnNavRequestAid.setForeground(new java.awt.Color(36, 44, 41));
-        btnNavRequestAid.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Aid Request icon.png"))); // NOI18N
+        btnNavRequestAid.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/citizen-aid-request.png"))); // NOI18N
         btnNavRequestAid.setText("Request Aid");
         btnNavRequestAid.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 0));
         btnNavRequestAid.setBorderPainted(false);
