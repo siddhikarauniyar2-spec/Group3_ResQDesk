@@ -465,6 +465,43 @@ public void addSearchListener(javax.swing.event.DocumentListener listener) {
     txtSerch.getDocument().addDocumentListener(listener);
 }
 
+// Menu buttons that open another page.
+public void addPageListener(java.awt.event.ActionListener listener) {
+    btnDashboard.addActionListener(listener);
+    btnDashboard2.addActionListener(listener);
+    btnAidrequest1.addActionListener(listener);
+    btnInventory.addActionListener(listener);
+    btnAllocation.addActionListener(listener);
+    btnShelers.addActionListener(listener);
+    btnVolunteer1.addActionListener(listener);
+    btnDonation1.addActionListener(listener);
+    tnProfile1.addActionListener(listener);
+}
+
+public void addLogoutListener(java.awt.event.ActionListener listener) {
+    tnProfile.addActionListener(listener);
+}
+
+public void addBellListener(java.awt.event.ActionListener listener) {
+    jButton1.addActionListener(listener);
+}
+
+public javax.swing.JLabel getUsernameLabel() {
+    return lblUsername;
+}
+
+public javax.swing.JLabel getRoleLabel() {
+    return lblRool;
+}
+
+public javax.swing.JLabel getAvatarLabel() {
+    return jLabel3;
+}
+
+public javax.swing.JLabel getNotificationBadge() {
+    return jLabel4;
+}
+
 public javax.swing.JButton getGenerateReportButton() {
     return btnGenerateReport;
 }

@@ -74,6 +74,7 @@ public class ReportController {
         this.reportView = reportView;
         this.reportDao = new ReportDaoImpl();
 
+        setupTopBar();
         setupTable();
         setupListeners();
 
@@ -86,6 +87,34 @@ public class ReportController {
 
     public void close() {
         reportView.dispose();
+    }
+
+    // The login page will give the real name after the team merges.
+    private void setupTopBar() {
+        reportView.getUsernameLabel().setText("Coordinator");
+        reportView.getRoleLabel().setText("Not logged in");
+        reportView.getAvatarLabel().setText("CO");
+        reportView.getNotificationBadge().setVisible(false);
+    }
+
+    // The other pages belong to teammates.
+    private void showPage(String page) {
+        JOptionPane.showMessageDialog(
+                reportView,
+                page.trim() + " will open here after the team's "
+                + "screens are merged.");
+    }
+
+    private void logout() {
+        int choice = JOptionPane.showConfirmDialog(
+                reportView,
+                "Do you want to log out?",
+                "Log Out",
+                JOptionPane.YES_NO_OPTION);
+
+        if (choice == JOptionPane.YES_OPTION) {
+            close();
+        }
     }
 
     private void setupTable() {
@@ -168,6 +197,11 @@ public class ReportController {
         reportView.addFilterListener(this::generateReport);
         reportView.addPrintListener(this::printReport);
         reportView.addDownloadListener(this::downloadReport);
+
+        reportView.addPageListener(
+                e -> showPage(e.getActionCommand()));
+        reportView.addBellListener(e -> showPage("Notifications"));
+        reportView.addLogoutListener(e -> logout());
 
         // An old report must not stay under new choices.
         reportView.addReportTypeListener(e -> changeType());
