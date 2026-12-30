@@ -104,7 +104,7 @@ public class ReportPage implements Printable {
     private void drawHeader() {
         if (drawing()) {
             ImageIcon logo = new ImageIcon(
-                    getClass().getResource("/images/logo.png"));
+                    getClass().getResource("/images/report-logo.png"));
             g.drawImage(logo.getImage(), 0, 0, 52, 55, null);
 
             text("ResQDesk", 64, 24, Font.BOLD, 20, GREEN);

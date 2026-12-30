@@ -98,7 +98,7 @@ public Report_Nawaraj() {
         pnl_Sidebar.add(btnDashboard2, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 170, -1, -1));
 
         btnAidrequest1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnAidrequest1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Aid request icon.png"))); // NOI18N
+        btnAidrequest1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/report-aid-request.png"))); // NOI18N
         btnAidrequest1.setText("Aid Requests");
         btnAidrequest1.setPreferredSize(new java.awt.Dimension(186, 38));
         pnl_Sidebar.add(btnAidrequest1, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 216, -1, -1));
@@ -146,7 +146,7 @@ public Report_Nawaraj() {
         tnProfile1.setPreferredSize(new java.awt.Dimension(186, 38));
         pnl_Sidebar.add(tnProfile1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 580, -1, -1));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/report-logo.png"))); // NOI18N
         pnl_Sidebar.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 10, -1, -1));
         pnl_Sidebar.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, 190, 10));
         pnl_Sidebar.add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 560, 190, 10));
