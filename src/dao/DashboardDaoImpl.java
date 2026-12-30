@@ -150,30 +150,6 @@ public class DashboardDaoImpl implements DashboardDao {
         }catch(SQLException ex){return null;}
     }
 
-    /** A refusal is a truthful availability message, never a substitute mock screen. */
-    @Override
-    public String unavailableReason(String page) {
-        switch(page) {
-            case "Inventory": return "Inventory does not yet have a shared persistent stock table or low-stock threshold.";
-            case "Allocation": return "Allocation currently uses in-memory sample values, not a persistent shared allocation table.";
-            case "Volunteers": return "Volunteer assignment is not implemented in the published module and the required users schema is missing.";
-            case "Profile & Settings": return "The published Profile & Settings has no working account controller.";
-            case "Reports": return "The report uses the teammate Aid Request schema, which is not compatible with this database.";
-            case "Log Out": case "Dashboard": return null;
-        }
-        try(Connection con=database.openConnection()) {
-            if(con==null) return "MySQL connection is unavailable.";
-            return switch(page) {
-                case "Incident" -> hasColumns(con,"incidents","id","incident_type","incident_date","ward","affected_families","affected_people","severity")
-                        ? null : "The Incident table does not match its published DAO.";
-                case "Aid Requests" -> teamRequests(con) ? null : "Aid Request Management expects requester_name, aid_type and priority; the current Citizen schema differs. The team must agree one schema.";
-                case "Shelters" -> shelterSchema(con) ? null : "The Shelters table does not match the published module.";
-                case "Donations" -> donationSchema(con) ? null : "The Donation and allocation tables do not match the published module.";
-                default -> "This module has not been verified.";
-            };
-        } catch(SQLException ex) { return "Cannot verify the shared database schema."; }
-    }
-
     @Override
     public String requestSource() {
         try(Connection con=database.openConnection()) {

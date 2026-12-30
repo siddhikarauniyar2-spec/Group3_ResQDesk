@@ -51,7 +51,6 @@ public class DashboardDataIntegrationTest {
                 check(distributions.size()==2,"Separate mixed units, exclude cash and allocated rows");
                 check(distributions.stream().anyMatch(d->"kg".equals(d.getUnit())&&d.getQuantity().intValue()==6),"Rice kg");
                 check(distributions.stream().anyMatch(d->"L".equals(d.getUnit())&&d.getQuantity().intValue()==10),"Water L");
-                check(dao.unavailableReason("Aid Requests")==null,"Compatible team schema readiness");
                 try(Connection test=connect(schema,password);Statement s=test.createStatement()){
                     s.execute("ALTER TABLE aid_requests RENAME TO team_aid_requests");
                     s.execute("CREATE TABLE citizens(citizen_id INT,full_name VARCHAR(40),is_demo BOOLEAN)");
@@ -62,8 +61,7 @@ public class DashboardDataIntegrationTest {
                 check(dao.getSummary().getPendingRequests()==1&&dao.getUrgentRequests().get(0).getRequestId()==10,"Preview shows only demo");
                 DashboardDaoImpl authenticated=new DashboardDaoImpl(db,false);
                 check(authenticated.getSummary().getPendingRequests()==1&&authenticated.getUrgentRequests().get(0).getRequestId()==11,"Authenticated data excludes demo");
-                check(dao.unavailableReason("Aid Requests")!=null,"Incompatible teammate schema must not open");
-                System.out.println("PASS dashboard fixture: active/pending/urgent, shelter capacity, mixed units, demo isolation and module readiness.");
+                System.out.println("PASS dashboard fixture: active/pending/urgent, shelter capacity, mixed units and demo isolation.");
             } finally {
                 if(!schema.matches("resqdesk_dashboard_test_[0-9a-f]{16}"))throw new IllegalStateException("Refusing unexpected cleanup target.");
                 admin.execute("DROP DATABASE "+schema);

@@ -20,7 +20,6 @@ public interface DashboardDao {
 
     List<ShelterOccupancy> getShelterOccupancy();
 
-    String unavailableReason(String page);
     String requestSource();
     List<DistributedItem> getDistributedItems();
 }

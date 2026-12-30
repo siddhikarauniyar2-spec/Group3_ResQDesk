@@ -4,7 +4,6 @@ import dao.*;
 import database.*;
 import java.awt.*;
 import java.awt.event.*;
-import java.sql.SQLException;
 import java.util.List;
 import java.util.Locale;
 import java.util.TreeSet;
@@ -14,7 +13,6 @@ import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import model.*;
 import view.Dashbord_Resq;
-import view.Notifications;
 
 /** Coordinates data, filtering and navigation. View contains only presentation and listeners. */
 public class DashboardController {
@@ -22,16 +20,13 @@ public class DashboardController {
     private final Dashbord_Resq view;
     private final int userId;
     private final DashboardDao dao;
-    private final NotificationDao notificationDao;
-    private final DashboardNavigator navigator;
     private List<UrgentRequest> requests = List.of();
     private List<ShelterOccupancy> shelters = List.of();
     private String keyword = "", shelterStatus = "All", aidType = "All";
-    private Notifications notifications;
     private boolean busy;
 
     private record Data(DashboardSummary summary,List<UrgentRequest> requests,
-                        List<ShelterOccupancy> shelters,String source,int unread) { }
+                        List<ShelterOccupancy> shelters,String source) { }
 
     /** Positive userId must come from the actual authenticated coordinator login. */
     public DashboardController(Dashbord_Resq view,int userId) {
@@ -41,11 +36,9 @@ public class DashboardController {
     public DashboardController(Dashbord_Resq view,int userId,DatabaseConnection database) {
         this.view=view;this.userId=userId;
         this.dao=new DashboardDaoImpl(database,userId<=0);
-        this.notificationDao=new NotificationDaoImpl(database);
-        this.navigator=new DashboardNavigator(view,dao,this::refresh,this::closeNotifications);
         view.addDashboardListener(e->resetAndRefresh());
-        view.addLogoutListener(e->navigator.navigate("Log Out"));
-        view.addPageListener(e->navigator.navigate(e.getActionCommand()));
+        view.addLogoutListener(e->logout());
+        view.addPageListener(e->showPage(e.getActionCommand()));
         view.addFiltersListener(e->filter());
         view.addBellListener(e->showNotifications());
         view.addSearchListener(e->search());
@@ -59,14 +52,14 @@ public class DashboardController {
             @Override public void changedUpdate(DocumentEvent e){search();}
         });
         view.getViewAllRequestsLabel().addMouseListener(new MouseAdapter(){
-            @Override public void mouseClicked(MouseEvent event){navigator.navigate("Aid Requests");}
+            @Override public void mouseClicked(MouseEvent event){showPage("Aid Requests");}
         });
         view.getDistributedValueLabel().setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         view.getDistributedValueLabel().addMouseListener(new MouseAdapter(){
             @Override public void mouseClicked(MouseEvent event){showDistributions();}
         });
         view.getViewAllSheltersLabel().addMouseListener(new MouseAdapter(){
-            @Override public void mouseClicked(MouseEvent event){navigator.navigate("Shelters");}
+            @Override public void mouseClicked(MouseEvent event){showPage("Shelters");}
         });
     }
 
@@ -108,9 +101,7 @@ public class DashboardController {
         busy=true;
         new SwingWorker<Data,Void>(){
             @Override protected Data doInBackground(){
-                int unread=-1;
-                if(userId>0)try{unread=notificationDao.getUnreadCount(userId);}catch(SQLException ignored){}
-                return new Data(dao.getSummary(),dao.getUrgentRequests(),dao.getShelterOccupancy(),dao.requestSource(),unread);
+                return new Data(dao.getSummary(),dao.getUrgentRequests(),dao.getShelterOccupancy(),dao.requestSource());
             }
             @Override protected void done(){
                 busy=false;
@@ -124,8 +115,6 @@ public class DashboardController {
                     view.getRequestsValueLabel().setToolTipText(data.source()+"; all pending requests");
                     view.getUrgentRequestsTable().setToolTipText(data.requests()==null?"Request data unavailable":data.source()+"; urgent priority only");
                     view.getSheltersTable().setToolTipText(data.shelters()==null?"Shelter table unavailable":"All shelter occupancy records; inactive shelters excluded from the available-space total.");
-                    view.getBadgeLabel().setText(data.unread()>9?"9+":String.valueOf(Math.max(0,data.unread())));
-                    view.getBadgeLabel().setVisible(data.unread()>0);
                     setLabel("lblSubtitle",data.summary()==null?"MySQL unavailable - click Dashboard to retry":"Overview of relief operations");
                 }catch(Exception ex){
                     showNumbers(new DashboardSummary());requests=List.of();shelters=List.of();showTables();
@@ -214,23 +203,19 @@ public class DashboardController {
         }.execute();
     }
 
+    /** The other pages belong to teammates and are connected when the team merges. */
+    private void showPage(String page){
+        JOptionPane.showMessageDialog(view,page.trim()+" will open here after the team's screens are merged.");
+    }
+
     private void showNotifications(){
-        if(userId<=0){
-            JOptionPane.showMessageDialog(view,"Notifications require the group's authenticated coordinator session. This is a classroom preview.");
-            return;
-        }
-        if(notifications!=null&&notifications.isDisplayable()){notifications.toFront();return;}
-        notifications=new Notifications();
-        notifications.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        notifications.addWindowListener(new WindowAdapter(){
-            @Override public void windowClosed(WindowEvent e){if(view.isDisplayable())refresh();}
-        });
-        new NotificationController(notifications,notificationDao,userId).open();
+        showPage("Notifications");
     }
 
-    private void closeNotifications(){
-        if(notifications!=null){notifications.dispose();notifications=null;}
+    private void logout(){
+        int answer=JOptionPane.showConfirmDialog(view,"Do you want to log out?","Log Out",JOptionPane.YES_NO_OPTION);
+        if(answer==JOptionPane.YES_OPTION)close();
     }
 
-    public void close(){closeNotifications();view.dispose();}
+    public void close(){view.dispose();}
 }

@@ -8,17 +8,26 @@ public class MySqlConnection implements DatabaseConnection {
 
     @Override
     public Connection openConnection() {
+
+        String database = "resqdesk_db";
+        String username = "root";
         String password = System.getenv("DB_PASSWORD");
-        if (password == null) {
-            System.err.println("Set DB_PASSWORD locally before starting ResQDesk.");
-            return null;
-        }
-        String url = "jdbc:mysql://localhost:3306/resqdesk_db?sslMode=REQUIRED&serverTimezone=Asia/Kathmandu";
+
+        String url = "jdbc:mysql://localhost:3306/" + database;
+
         try {
-            return DriverManager.getConnection(url, "root", password);
-        } catch (SQLException ex) {
-            System.err.println("MySQL connection failed (SQLState " + ex.getSQLState() + ").");
+            Connection connection =
+                    DriverManager.getConnection(url, username, password);
+
+            System.out.println("Database connection successful!");
+
+            return connection;
+
+        } catch (SQLException e) {
+            System.out.println("Database connection failed!");
+            e.printStackTrace();
             return null;
         }
     }
 }
+
