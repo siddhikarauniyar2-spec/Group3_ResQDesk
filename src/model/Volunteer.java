@@ -15,6 +15,15 @@ public class Volunteer {
     public Volunteer() {
     }
 
+    public Volunteer(int userId, String fullName, String phone,
+                     String email, String location) {
+        this.userId = userId;
+        this.fullName = fullName;
+        this.phone = phone;
+        this.email = email;
+        this.location = location;
+    }
+
     public Volunteer(int volunteerId, int userId, String fullName, String phone,
                      String email, String location, String skills,
                      String availableDays, String availableTimes) {

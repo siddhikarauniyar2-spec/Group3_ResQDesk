@@ -61,6 +61,7 @@ public class Volunteer extends javax.swing.JFrame {
         txtSearch = new javax.swing.JTextField();
         lblFiltersIcon = new javax.swing.JLabel();
         btnFilters = new javax.swing.JButton();
+        lblBadgeCount = new javax.swing.JLabel();
         btnNotifications = new javax.swing.JButton();
         lblAvatar = new javax.swing.JLabel();
         lblUserName = new javax.swing.JLabel();
@@ -83,11 +84,14 @@ public class Volunteer extends javax.swing.JFrame {
         lblLocation = new javax.swing.JLabel();
         txtLocation = new javax.swing.JTextField();
         lblSkills = new javax.swing.JLabel();
-        cmbSkills = new javax.swing.JComboBox<>();
+        lblSkillsArrow = new javax.swing.JLabel();
+        btnViewSkills = new javax.swing.JButton();
         lblAvailability = new javax.swing.JLabel();
-        cmbAvailability = new javax.swing.JComboBox<>();
+        lblDaysArrow = new javax.swing.JLabel();
+        btnViewDays = new javax.swing.JButton();
         lblAvailableTime = new javax.swing.JLabel();
-        cmbAvailableTime = new javax.swing.JComboBox<>();
+        lblTimesArrow = new javax.swing.JLabel();
+        btnViewTimes = new javax.swing.JButton();
         btnRegisterVolunteer = new javax.swing.JButton();
         lblStatus = new javax.swing.JLabel();
 
@@ -203,13 +207,13 @@ public class Volunteer extends javax.swing.JFrame {
         pnlTopBar.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblSearchIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/akar-icons_search.png"))); // NOI18N
-        pnlTopBar.add(lblSearchIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(5, 25, 18, 18));
+        pnlTopBar.add(lblSearchIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 23, 18, 18));
 
         txtSearch.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtSearch.setForeground(new java.awt.Color(130, 140, 135));
         txtSearch.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtSearch.setText("Search...");
-        txtSearch.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
+        txtSearch.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(209, 213, 219)), javax.swing.BorderFactory.createEmptyBorder(6, 30, 6, 10)));
         pnlTopBar.add(txtSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 14, 340, 36));
 
         lblFiltersIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Vector.png"))); // NOI18N
@@ -220,6 +224,12 @@ public class Volunteer extends javax.swing.JFrame {
         btnFilters.setText("Filters");
         btnFilters.setFocusPainted(false);
         pnlTopBar.add(btnFilters, new org.netbeans.lib.awtextra.AbsoluteConstraints(374, 14, 86, 36));
+
+        lblBadgeCount.setBackground(new java.awt.Color(234, 46, 46));
+        lblBadgeCount.setFont(new java.awt.Font("Segoe UI", 1, 10)); // NOI18N
+        lblBadgeCount.setForeground(new java.awt.Color(255, 255, 255));
+        lblBadgeCount.setText("100");
+        pnlTopBar.add(lblBadgeCount, new org.netbeans.lib.awtextra.AbsoluteConstraints(862, 12, 32, 18));
 
         btnNotifications.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/iconamoon_notification.png"))); // NOI18N
         btnNotifications.setBorderPainted(false);
@@ -358,26 +368,42 @@ public class Volunteer extends javax.swing.JFrame {
         lblSkills.setText("Skills*");
         pnlRegisterCard.add(lblSkills, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 296, 140, 18));
 
-        cmbSkills.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select skills", "First Aid", "Driving", "Cooking", "Rescue", "Counseling", "Medical Support", "Translation", "Logistics", "Construction", "Communication" }));
-        pnlRegisterCard.add(cmbSkills, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 316, 292, 36));
+        lblSkillsArrow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/akar-icons_chevron-down-small.png"))); // NOI18N
+        pnlRegisterCard.add(lblSkillsArrow, new org.netbeans.lib.awtextra.AbsoluteConstraints(289, 325, 17, 17));
+
+        btnViewSkills.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnViewSkills.setText("View Skills");
+        btnViewSkills.setFocusPainted(false);
+        btnViewSkills.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        pnlRegisterCard.add(btnViewSkills, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 316, 292, 36));
 
         lblAvailability.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblAvailability.setForeground(new java.awt.Color(50, 60, 55));
         lblAvailability.setText("Availability*");
         pnlRegisterCard.add(lblAvailability, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 362, 140, 18));
 
-        cmbAvailability.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        cmbAvailability.setForeground(new java.awt.Color(50, 60, 55));
-        cmbAvailability.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select days", "Weekdays", "Weekends", "Daily" }));
-        pnlRegisterCard.add(cmbAvailability, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 382, 292, 36));
+        lblDaysArrow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/akar-icons_chevron-down-small.png"))); // NOI18N
+        pnlRegisterCard.add(lblDaysArrow, new org.netbeans.lib.awtextra.AbsoluteConstraints(289, 391, 17, 17));
+
+        btnViewDays.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnViewDays.setText("View Days");
+        btnViewDays.setFocusPainted(false);
+        btnViewDays.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        pnlRegisterCard.add(btnViewDays, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 382, 292, 36));
 
         lblAvailableTime.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblAvailableTime.setForeground(new java.awt.Color(50, 60, 55));
         lblAvailableTime.setText("Available Time*");
         pnlRegisterCard.add(lblAvailableTime, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 428, 140, 18));
 
-        cmbAvailableTime.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select time", "Morning (6 AM - 12 PM)", "Afternoon (12 PM - 6 PM)", "Evening (6 PM - 10 PM)", "Night (10 PM - 6 AM)", "Flexible / Any time" }));
-        pnlRegisterCard.add(cmbAvailableTime, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 448, 292, 36));
+        lblTimesArrow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/akar-icons_chevron-down-small.png"))); // NOI18N
+        pnlRegisterCard.add(lblTimesArrow, new org.netbeans.lib.awtextra.AbsoluteConstraints(289, 457, 17, 17));
+
+        btnViewTimes.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        btnViewTimes.setText("View Times");
+        btnViewTimes.setFocusPainted(false);
+        btnViewTimes.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        pnlRegisterCard.add(btnViewTimes, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 448, 292, 36));
 
         btnRegisterVolunteer.setBackground(new java.awt.Color(27, 99, 56));
         btnRegisterVolunteer.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
@@ -427,9 +453,9 @@ public class Volunteer extends javax.swing.JFrame {
     private javax.swing.JButton btnFilters;
     private javax.swing.JButton btnNotifications;
     private javax.swing.JButton btnRegisterVolunteer;
-    private javax.swing.JComboBox<String> cmbAvailability;
-    private javax.swing.JComboBox<String> cmbAvailableTime;
-    private javax.swing.JComboBox<String> cmbSkills;
+    private javax.swing.JButton btnViewDays;
+    private javax.swing.JButton btnViewSkills;
+    private javax.swing.JButton btnViewTimes;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparator3;
@@ -438,7 +464,9 @@ public class Volunteer extends javax.swing.JFrame {
     private javax.swing.JLabel lblAvailability;
     private javax.swing.JLabel lblAvailableTime;
     private javax.swing.JLabel lblAvatar;
+    private javax.swing.JLabel lblBadgeCount;
     private javax.swing.JLabel lblDashboardIcon;
+    private javax.swing.JLabel lblDaysArrow;
     private javax.swing.JLabel lblDonationsIcon;
     private javax.swing.JLabel lblEmail;
     private javax.swing.JLabel lblFiltersIcon;
@@ -457,7 +485,9 @@ public class Volunteer extends javax.swing.JFrame {
     private javax.swing.JLabel lblSheltersIcon;
     private javax.swing.JLabel lblSidebarLogo;
     private javax.swing.JLabel lblSkills;
+    private javax.swing.JLabel lblSkillsArrow;
     private javax.swing.JLabel lblStatus;
+    private javax.swing.JLabel lblTimesArrow;
     private javax.swing.JLabel lblUserName;
     private javax.swing.JLabel lblUserRole;
     private javax.swing.JLabel lblVolunteerCount;
@@ -487,13 +517,117 @@ public class Volunteer extends javax.swing.JFrame {
     private javax.swing.JTextField txtPhone;
     private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
-        public String getPhone() {
+    // ----- Getters -----
+
+    public String getPhone() {
         return txtPhone.getText();
     }
 
     public String getVolunteerLocation() {
         return txtLocation.getText();
     }
+
+    public String getSearchText() {
+        return txtSearch.getText();
+    }
+
+    public javax.swing.JTextField getFullNameField() {
+        return txtFullName;
+    }
+
+    public javax.swing.JTextField getPhoneField() {
+        return txtPhone;
+    }
+
+    public javax.swing.JTextField getEmailField() {
+        return txtEmail;
+    }
+
+    public javax.swing.JTextField getLocationField() {
+        return txtLocation;
+    }
+
+    public javax.swing.JTextField getSearchField() {
+        return txtSearch;
+    }
+
+    public javax.swing.JButton getRegisterButton() {
+        return btnRegisterVolunteer;
+    }
+
+    public javax.swing.JButton getFiltersButton() {
+        return btnFilters;
+    }
+
+    public javax.swing.JButton getViewSkillsButton() {
+        return btnViewSkills;
+    }
+
+    public javax.swing.JButton getViewDaysButton() {
+        return btnViewDays;
+    }
+
+    public javax.swing.JButton getViewTimesButton() {
+        return btnViewTimes;
+    }
+
+    public javax.swing.JTable getVolunteersTable() {
+        return tblVolunteers;
+    }
+
+    public javax.swing.JLabel getBadgeCountLabel() {
+        return lblBadgeCount;
+    }
+
+    public javax.swing.JLabel getUserNameLabel() {
+        return lblUserName;
+    }
+
+    public javax.swing.JLabel getSkillsLabel() {
+        return lblSkills;
+    }
+
+    public javax.swing.JLabel getAvailabilityLabel() {
+        return lblAvailability;
+    }
+
+    public javax.swing.JLabel getAvailableTimeLabel() {
+        return lblAvailableTime;
+    }
+
+    public javax.swing.JLabel getUserRoleLabel() {
+        return lblUserRole;
+    }
+
+    public javax.swing.JLabel getAvatarLabel() {
+        return lblAvatar;
+    }
+
+    public javax.swing.JButton getNotificationsButton() {
+        return btnNotifications;
+    }
+
+    public javax.swing.JToggleButton getVolunteersNavigationButton() {
+        return tglVolunteers;
+    }
+
+    public javax.swing.JPanel getSidebarPanel() {
+        return pnlSidebar;
+    }
+
+    public javax.swing.JPanel getTopBarPanel() {
+        return pnlTopBar;
+    }
+
+    public javax.swing.JPanel getRegisterCardPanel() {
+        return pnlRegisterCard;
+    }
+
+    public javax.swing.JPanel getVolunteersCardPanel() {
+        return pnlVolunteersCard;
+    }
+
+    // ----- Setters -----
 
     public void setFullName(String fullName) {
         txtFullName.setText(fullName);
@@ -511,40 +645,177 @@ public class Volunteer extends javax.swing.JFrame {
         txtLocation.setText(location);
     }
 
+    public void setSearchText(String text) {
+        txtSearch.setText(text);
+    }
+
+    public void setSearchTextColor(java.awt.Color color) {
+        txtSearch.setForeground(color);
+    }
+
     public void setStatusMessage(String message) {
         lblStatus.setText(message);
     }
 
-    public void addRegisterListener(java.awt.event.ActionListener listener) {
-        btnRegisterVolunteer.addActionListener(listener);
+    public void setStatusColor(java.awt.Color color) {
+        lblStatus.setForeground(color);
     }
-        public void setVolunteerTableModel(javax.swing.table.DefaultTableModel model) {
+
+    public void setVolunteerTableModel(javax.swing.table.DefaultTableModel model) {
         tblVolunteers.setModel(model);
     }
 
-    public void addSearchListener(javax.swing.event.DocumentListener listener) {
-        txtSearch.getDocument().addDocumentListener(listener);
+    public void setVolunteerCount(String countText) {
+        lblVolunteerCount.setText(countText);
     }
 
-    public String getSearchText() {
-        return txtSearch.getText();
+    public void setAvatarText(String initials) {
+        lblAvatar.setText(initials);
+    }
+
+    public void setUserName(String fullName) {
+        lblUserName.setText(fullName);
+    }
+
+    public void setUserRole(String role) {
+        lblUserRole.setText(role);
+    }
+
+    // ----- Listener registration -----
+
+    public void addRegisterListener(java.awt.event.ActionListener listener) {
+        btnRegisterVolunteer.addActionListener(listener);
+    }
+
+    public void addViewSkillsListener(java.awt.event.ActionListener listener) {
+        btnViewSkills.addActionListener(listener);
+    }
+
+    public void addViewDaysListener(java.awt.event.ActionListener listener) {
+        btnViewDays.addActionListener(listener);
+    }
+
+    public void addViewTimesListener(java.awt.event.ActionListener listener) {
+        btnViewTimes.addActionListener(listener);
     }
 
     public void addFilterListener(java.awt.event.ActionListener listener) {
         btnFilters.addActionListener(listener);
     }
 
-    public void setVolunteerCount(String countText) {
-        lblVolunteerCount.setText(countText);
+    public void addFiltersIconListener(java.awt.event.MouseListener listener) {
+        lblFiltersIcon.addMouseListener(listener);
     }
-        public void addSearchFocusListener(java.awt.event.FocusListener listener) {
+
+    public void addBellListener(java.awt.event.ActionListener listener) {
+        btnNotifications.addActionListener(listener);
+    }
+
+    public void addDashboardListener(java.awt.event.ActionListener listener) {
+        tglDashboard.addActionListener(listener);
+    }
+
+    public void addIncidentListener(java.awt.event.ActionListener listener) {
+        tglIncident.addActionListener(listener);
+    }
+
+    public void addAidRequestListener(java.awt.event.ActionListener listener) {
+        tglAidRequest.addActionListener(listener);
+    }
+
+    public void addInventoryListener(java.awt.event.ActionListener listener) {
+        tglInventory.addActionListener(listener);
+    }
+
+    public void addAllocationListener(java.awt.event.ActionListener listener) {
+        tglAllocation.addActionListener(listener);
+    }
+
+    public void addSheltersListener(java.awt.event.ActionListener listener) {
+        tglShelters.addActionListener(listener);
+    }
+
+    public void addVolunteersNavigationListener(java.awt.event.ActionListener listener) {
+        tglVolunteers.addActionListener(listener);
+    }
+
+    public void addDonationsListener(java.awt.event.ActionListener listener) {
+        tglDonations.addActionListener(listener);
+    }
+
+    public void addReportsListener(java.awt.event.ActionListener listener) {
+        tglReports.addActionListener(listener);
+    }
+
+    public void addProfileSettingsListener(java.awt.event.ActionListener listener) {
+        tglProfileSettings.addActionListener(listener);
+    }
+
+    public void addLogOutListener(java.awt.event.ActionListener listener) {
+        tglLogOut.addActionListener(listener);
+    }
+
+    public void addSkillsArrowListener(java.awt.event.MouseListener listener) {
+        lblSkillsArrow.addMouseListener(listener);
+    }
+
+    public void addDaysArrowListener(java.awt.event.MouseListener listener) {
+        lblDaysArrow.addMouseListener(listener);
+    }
+
+    public void addTimesArrowListener(java.awt.event.MouseListener listener) {
+        lblTimesArrow.addMouseListener(listener);
+    }
+
+    public void addEmailEnterListener(java.awt.event.ActionListener listener) {
+        txtEmail.addActionListener(listener);
+    }
+
+    public void addEmailChangeListener(javax.swing.event.DocumentListener listener) {
+        txtEmail.getDocument().addDocumentListener(listener);
+    }
+
+    public void addEmailFocusListener(java.awt.event.FocusListener listener) {
+        txtEmail.addFocusListener(listener);
+    }
+
+    public void addPhoneFocusListener(java.awt.event.FocusListener listener) {
+        txtPhone.addFocusListener(listener);
+    }
+
+    public void addLocationFocusListener(java.awt.event.FocusListener listener) {
+        txtLocation.addFocusListener(listener);
+    }
+
+    public void addSearchListener(javax.swing.event.DocumentListener listener) {
+        txtSearch.getDocument().addDocumentListener(listener);
+    }
+
+    public void addSearchFocusListener(java.awt.event.FocusListener listener) {
         txtSearch.addFocusListener(listener);
     }
-    public void setSearchText(String text) {
-    txtSearch.setText(text);
-}
 
-    public void setSearchTextColor(java.awt.Color color) {
-    txtSearch.setForeground(color);
-}
+    public void addSearchEnterListener(java.awt.event.ActionListener listener) {
+        txtSearch.addActionListener(listener);
+    }
+
+    public void addSearchIconListener(java.awt.event.MouseListener listener) {
+        lblSearchIcon.addMouseListener(listener);
+    }
+
+    public void addTableMouseListener(java.awt.event.MouseListener listener) {
+        tblVolunteers.addMouseListener(listener);
+    }
+
+    public void addTableMouseMotionListener(java.awt.event.MouseMotionListener listener) {
+        tblVolunteers.addMouseMotionListener(listener);
+    }
+
+    public void addTableKeyListener(java.awt.event.KeyListener listener) {
+        tblVolunteers.addKeyListener(listener);
+    }
+
+    public void addVolunteerSelectionListener(javax.swing.event.ListSelectionListener listener) {
+        tblVolunteers.getSelectionModel().addListSelectionListener(listener);
+    }
 }
