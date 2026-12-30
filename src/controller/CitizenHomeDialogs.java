@@ -56,7 +56,7 @@ final class CitizenHomeDialogs {
         return new JScrollPane(area);
     }
 
-    boolean requestDetails(AidRequest r, List<AidRequestHistory> history) {
+    boolean requestDetails(CitizenAidRequest r, List<AidRequestHistory> history) {
         String details = "Request: " + reference(r.requestId()) + "\nAid type: " + r.requestType()
                 + "\nStatus: " + status(r.status()) + "\nUrgency: " + status(r.urgency())
                 + "\nWard: " + r.wardNo() + "\nPeople affected: " + r.peopleCount()
@@ -126,14 +126,14 @@ final class CitizenHomeDialogs {
         return new ReceiptTarget(destination, exists);
     }
 
-    private JTable requestsTable(List<AidRequest> requests) {
+    private JTable requestsTable(List<CitizenAidRequest> requests) {
         Object[][] rows = requests.stream().map(r -> new Object[]{reference(r.requestId()), r.requestType(),
             "Ward " + r.wardNo(), r.peopleCount(), status(r.status()), status(r.urgency()),
             r.submittedAt().format(DATE_TIME)}).toArray(Object[][]::new);
         return table(new String[]{"Reference", "Aid type", "Ward", "People", "Status", "Urgency", "Submitted"}, rows);
     }
 
-    void requests(List<AidRequest> requests, Consumer<AidRequest> openDetails) {
+    void requests(List<CitizenAidRequest> requests, Consumer<CitizenAidRequest> openDetails) {
         if (requests.isEmpty()) { info("No matching requests."); return; }
         JTable table = requestsTable(requests);
         int choice = JOptionPane.showOptionDialog(parent, scroll(table, 800, 280), "Filtered Aid Requests",
@@ -193,7 +193,7 @@ final class CitizenHomeDialogs {
         return choice == 1 ? new NotificationAction(true, null) : NotificationAction.close();
     }
 
-    void search(List<AidRequest> requests, List<CitizenAlert> alerts, Consumer<AidRequest> openDetails) {
+    void search(List<CitizenAidRequest> requests, List<CitizenAlert> alerts, Consumer<CitizenAidRequest> openDetails) {
         if (requests.isEmpty() && alerts.isEmpty()) { info("No matching requests or alerts."); return; }
         JTable r = requestsTable(requests), a = alertsTable(alerts);
         JTabbedPane tabs = new JTabbedPane();

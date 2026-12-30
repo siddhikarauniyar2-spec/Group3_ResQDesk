@@ -3,7 +3,7 @@ package dao;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
-import model.AidRequest;
+import model.CitizenAidRequest;
 import model.AidRequestHistory;
 import model.Citizen;
 import model.CitizenAlert;
@@ -13,7 +13,7 @@ import model.EmergencyContact;
 public interface CitizenHomeDao {
     Optional<Citizen> findDemoCitizen() throws SQLException;
     Optional<Citizen> findCitizen(int citizenId) throws SQLException;
-    List<AidRequest> findRequests(int citizenId) throws SQLException;
+    List<CitizenAidRequest> findRequests(int citizenId) throws SQLException;
     List<AidRequestHistory> findRequestHistory(int citizenId, int requestId) throws SQLException;
     List<CitizenAlert> findAlerts(Citizen citizen) throws SQLException;
     List<CitizenNotification> findNotifications(Citizen citizen) throws SQLException;

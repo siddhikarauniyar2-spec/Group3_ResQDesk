@@ -1,21 +1,24 @@
 package util;
 
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.font.*;
 import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.text.AttributedString;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
-import model.AidRequest;
+import java.util.zip.DeflaterOutputStream;
+import model.CitizenAidRequest;
 import model.Citizen;
-import org.apache.pdfbox.pdmodel.PDDocument;
-import org.apache.pdfbox.pdmodel.PDPage;
-import org.apache.pdfbox.pdmodel.PDPageContentStream;
-import org.apache.pdfbox.pdmodel.common.PDRectangle;
-import org.apache.pdfbox.pdmodel.graphics.image.LosslessFactory;
 
 /** Creates a local, printable request acknowledgement; it does not send or approve relief. */
 public final class RequestReceiptPdf {
@@ -27,7 +30,7 @@ public final class RequestReceiptPdf {
 
     private RequestReceiptPdf() {}
 
-    public static void save(Path destination, Citizen citizen, AidRequest request, boolean overwrite) throws IOException {
+    public static void save(Path destination, Citizen citizen, CitizenAidRequest request, boolean overwrite) throws IOException {
         if (citizen.citizenId() != request.citizenId()) throw new IllegalArgumentException("Request does not belong to this citizen.");
         Path target = destination.toAbsolutePath().normalize();
         Path parent = target.getParent();
@@ -36,18 +39,7 @@ public final class RequestReceiptPdf {
         Path temporary = Files.createTempFile(parent, ".resqdesk-receipt-", ".pdf");
         try {
             BufferedImage receipt = render(citizen, request);
-            try (PDDocument document = new PDDocument()) {
-                PDPage page = new PDPage(PDRectangle.A4);
-                document.addPage(page);
-                document.getDocumentInformation().setTitle("ResQDesk Aid Request " + reference(request.requestId()));
-                document.getDocumentInformation().setSubject(citizen.demo() ? "Classroom demo acknowledgement" : "Aid request acknowledgement");
-                document.getDocumentInformation().setAuthor("ResQDesk");
-                try (PDPageContentStream content = new PDPageContentStream(document, page)) {
-                    content.drawImage(LosslessFactory.createFromImage(document, receipt),
-                            0, 0, PDRectangle.A4.getWidth(), PDRectangle.A4.getHeight());
-                }
-                document.save(temporary.toFile());
-            }
+            Files.write(temporary, pdf(receipt, "ResQDesk Aid Request " + reference(request.requestId())));
             if (overwrite) Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING);
             else Files.move(temporary, target);
         } finally {
@@ -55,7 +47,65 @@ public final class RequestReceiptPdf {
         }
     }
 
-    private static BufferedImage render(Citizen citizen, AidRequest request) {
+    /** Puts the receipt picture on one A4 PDF page, so no extra jar is needed. */
+    private static byte[] pdf(BufferedImage image, String title) throws IOException {
+        byte[] picture = compress(image);
+        byte[] drawing = (W + " 0 0 " + H + " 0 0 cm /Receipt Do").getBytes(StandardCharsets.US_ASCII);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        List<Integer> positions = new ArrayList<>();
+        write(out, "%PDF-1.4\n");
+        object(out, positions, "<< /Type /Catalog /Pages 2 0 R >>", null);
+        object(out, positions, "<< /Type /Pages /Count 1 /Kids [3 0 R] >>", null);
+        object(out, positions, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H + "] "
+                + "/Contents 4 0 R /Resources << /XObject << /Receipt 5 0 R >> >> >>", null);
+        object(out, positions, "<< /Length " + drawing.length + " >>", drawing);
+        object(out, positions, "<< /Type /XObject /Subtype /Image /Width " + image.getWidth()
+                + " /Height " + image.getHeight() + " /ColorSpace /DeviceRGB /BitsPerComponent 8"
+                + " /Filter /FlateDecode /Length " + picture.length + " >>", picture);
+        object(out, positions, "<< /Title (" + title + ") /Author (ResQDesk) >>", null);
+        // The end of a PDF lists where every object starts.
+        int tableStart = out.size();
+        int count = positions.size() + 1;
+        write(out, "xref\n0 " + count + "\n0000000000 65535 f \n");
+        for (int position : positions) write(out, String.format(Locale.ROOT, "%010d 00000 n \n", position));
+        write(out, "trailer\n<< /Size " + count + " /Root 1 0 R /Info 6 0 R >>\nstartxref\n" + tableStart + "\n%%EOF\n");
+        return out.toByteArray();
+    }
+
+    private static byte[] compress(BufferedImage image) throws IOException {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (DeflaterOutputStream zip = new DeflaterOutputStream(bytes)) {
+            byte[] row = new byte[image.getWidth() * 3];
+            for (int y = 0; y < image.getHeight(); y++) {
+                for (int x = 0; x < image.getWidth(); x++) {
+                    int colour = image.getRGB(x, y);
+                    row[x * 3] = (byte) (colour >> 16);
+                    row[x * 3 + 1] = (byte) (colour >> 8);
+                    row[x * 3 + 2] = (byte) colour;
+                }
+                zip.write(row);
+            }
+        }
+        return bytes.toByteArray();
+    }
+
+    private static void object(ByteArrayOutputStream out, List<Integer> positions, String details, byte[] stream)
+            throws IOException {
+        positions.add(out.size());
+        write(out, positions.size() + " 0 obj\n" + details + "\n");
+        if (stream != null) {
+            write(out, "stream\n");
+            out.write(stream);
+            write(out, "\nendstream\n");
+        }
+        write(out, "endobj\n");
+    }
+
+    private static void write(ByteArrayOutputStream out, String text) throws IOException {
+        out.write(text.getBytes(StandardCharsets.US_ASCII));
+    }
+
+    private static BufferedImage render(Citizen citizen, CitizenAidRequest request) {
         int scale = 3;
         BufferedImage image = new BufferedImage(W * scale, H * scale, BufferedImage.TYPE_INT_RGB);
         Graphics2D g = image.createGraphics();

@@ -51,15 +51,15 @@ public class CitizenHomeDaoImpl implements CitizenHomeDao {
     }
 
     @Override
-    public List<AidRequest> findRequests(int citizenId) throws SQLException {
+    public List<CitizenAidRequest> findRequests(int citizenId) throws SQLException {
         String sql = "SELECT * FROM aid_requests WHERE citizen_id = ? "
                 + "ORDER BY submitted_at DESC, request_id DESC";
-        List<AidRequest> requests = new ArrayList<>();
+        List<CitizenAidRequest> requests = new ArrayList<>();
         try (Connection con = open(); PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, citizenId);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    requests.add(new AidRequest(rs.getInt("request_id"),
+                    requests.add(new CitizenAidRequest(rs.getInt("request_id"),
                             rs.getInt("citizen_id"), rs.getString("request_type"),
                             rs.getInt("ward_no"), rs.getInt("people_count"),
                             rs.getString("description"), rs.getString("urgency"),

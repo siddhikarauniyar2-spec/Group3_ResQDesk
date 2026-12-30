@@ -39,14 +39,14 @@ public class HomeCitizenController {
     private final Integer authenticatedCitizenId;
     private final CitizenNavigation navigation;
     private Citizen citizen;
-    private List<AidRequest> requests = List.of();
+    private List<CitizenAidRequest> requests = List.of();
     private List<CitizenAlert> alerts = List.of();
     private List<CitizenNotification> notifications = List.of();
     private CitizenHomeDialogs.Filters filters = CitizenHomeDialogs.Filters.all();
     private boolean busy;
 
-    private record RequestDetails(AidRequest request, List<AidRequestHistory> history) {}
-    private record Dashboard(Citizen citizen, List<AidRequest> requests,
+    private record RequestDetails(CitizenAidRequest request, List<AidRequestHistory> history) {}
+    private record Dashboard(Citizen citizen, List<CitizenAidRequest> requests,
                              List<CitizenAlert> alerts, List<CitizenNotification> notifications) {}
 
     /** Standalone classroom preview: loads only the explicitly labelled demo citizen. */
@@ -159,9 +159,6 @@ public class HomeCitizenController {
                 } catch (ExecutionException e) {
                     Throwable cause = e.getCause();
                     if (cause instanceof IllegalStateException && cause.getMessage() != null
-                            && cause.getMessage().contains("DB_PASSWORD")) {
-                        dialogs.error("MySQL password is not configured locally. Restart NetBeans after the one-time database setup.");
-                    } else if (cause instanceof IllegalStateException && cause.getMessage() != null
                             && (cause.getMessage().contains("Demo citizen")
                             || cause.getMessage().contains("Citizen profile"))) {
                         dialogs.error(cause.getMessage());
@@ -256,7 +253,7 @@ public class HomeCitizenController {
         ui.label("lblBellIcon").setToolTipText(unread + " unread notifications");
     }
 
-    private void renderLatest(AidRequest request) {
+    private void renderLatest(CitizenAidRequest request) {
         boolean urgent = request != null && "URGENT".equals(request.urgency());
         ui.label("lblUrgent").setVisible(urgent);
         ui.label("lblUrgentBackground").setVisible(urgent);
@@ -342,7 +339,7 @@ public class HomeCitizenController {
     private void requestAid() {
         navigate(CitizenNavigation.Destination.REQUEST_AID);
     }
-    private boolean matchesFilters(AidRequest request) {
+    private boolean matchesFilters(CitizenAidRequest request) {
         return ("All".equals(filters.status()) || request.status().equals(filters.status()))
                 && ("All".equals(filters.urgency()) || request.urgency().equals(filters.urgency()))
                 && ("All".equals(filters.type()) || request.requestType().equalsIgnoreCase(filters.type()));
@@ -367,12 +364,12 @@ public class HomeCitizenController {
         openRequestDetails(requests.get(0));
     }
 
-    private void openRequestDetails(AidRequest selected) {
+    private void openRequestDetails(CitizenAidRequest selected) {
         if (!ready()) return;
         Citizen owner = citizen;
         int requestId = selected.requestId();
         work(() -> {
-            AidRequest current = dao.findRequests(owner.citizenId()).stream()
+            CitizenAidRequest current = dao.findRequests(owner.citizenId()).stream()
                     .filter(r -> r.requestId() == requestId).findFirst()
                     .orElseThrow(() -> new IllegalStateException("Request was not found."));
             return new RequestDetails(current, dao.findRequestHistory(owner.citizenId(), requestId));
@@ -404,7 +401,7 @@ public class HomeCitizenController {
         work(this::readDashboard, data -> {
             citizen = data.citizen(); requests = List.copyOf(data.requests()); alerts = List.copyOf(data.alerts());
             notifications = List.copyOf(data.notifications()); render(); updateControls();
-            List<AidRequest> foundRequests = requests.stream().filter(r ->
+            List<CitizenAidRequest> foundRequests = requests.stream().filter(r ->
                     contains(CitizenHomeDialogs.reference(r.requestId()), term)
                     || contains(r.requestType(), term) || contains("Ward " + r.wardNo(), term)
                     || contains(CitizenHomeDialogs.status(r.status()), term) || contains(r.urgency(), term)
