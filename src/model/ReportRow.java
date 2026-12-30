@@ -1,56 +1,15 @@
 package model;
 
+// One line of a report. The first value is the name, the rest are its details.
 public class ReportRow {
 
-    private String aidType;
-    private int requests;
-    private int completed;
-    private int pending;
+    private final Object[] values;
 
-    public ReportRow() {
+    public ReportRow(Object[] values) {
+        this.values = values;
     }
 
-    public ReportRow(
-            String aidType,
-            int requests,
-            int completed,
-            int pending) {
-
-        this.aidType = aidType;
-        this.requests = requests;
-        this.completed = completed;
-        this.pending = pending;
-    }
-
-    public String getAidType() {
-        return aidType;
-    }
-
-    public void setAidType(String aidType) {
-        this.aidType = aidType;
-    }
-
-    public int getRequests() {
-        return requests;
-    }
-
-    public void setRequests(int requests) {
-        this.requests = requests;
-    }
-
-    public int getCompleted() {
-        return completed;
-    }
-
-    public void setCompleted(int completed) {
-        this.completed = completed;
-    }
-
-    public int getPending() {
-        return pending;
-    }
-
-    public void setPending(int pending) {
-        this.pending = pending;
+    public Object[] getValues() {
+        return values;
     }
 }

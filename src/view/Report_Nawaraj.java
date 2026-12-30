@@ -5,8 +5,6 @@ public class Report_Nawaraj extends javax.swing.JFrame {
     
 public Report_Nawaraj() {
     initComponents();
-
-    new controller.ReportController(this);
 }
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -134,7 +132,7 @@ public Report_Nawaraj() {
         tnProfile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logout icon.png"))); // NOI18N
         tnProfile.setText("LogOut ");
         tnProfile.setPreferredSize(new java.awt.Dimension(186, 38));
-        pnl_Sidebar.add(tnProfile, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 740, -1, -1));
+        pnl_Sidebar.add(tnProfile, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 712, -1, -1));
 
         btnDonation1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnDonation1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/donation icon.png"))); // NOI18N
@@ -152,7 +150,7 @@ public Report_Nawaraj() {
         pnl_Sidebar.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 10, -1, -1));
         pnl_Sidebar.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, 190, 10));
         pnl_Sidebar.add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 560, 190, 10));
-        pnl_Sidebar.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 720, 190, 10));
+        pnl_Sidebar.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 698, 190, 10));
 
         jPanel1.add(pnl_Sidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 800));
 
@@ -160,13 +158,15 @@ public Report_Nawaraj() {
         pnltopbar.setPreferredSize(new java.awt.Dimension(1069, 60));
         pnltopbar.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        lblSearchicon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblSearchicon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Search_icon.png"))); // NOI18N
-        pnltopbar.add(lblSearchicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, 30, -1));
+        lblSearchicon.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 1, 1, 0, new java.awt.Color(212, 214, 210)));
+        pnltopbar.add(lblSearchicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 12, 34, 30));
 
-        txtSerch.setBorder(javax.swing.BorderFactory.createCompoundBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 214, 210), 1, true), javax.swing.BorderFactory.createEmptyBorder(1, 34, 1, 8)));
+        txtSerch.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(1, 0, 1, 1, new java.awt.Color(212, 214, 210)), javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 8)));
         txtSerch.setPreferredSize(new java.awt.Dimension(336, 36));
         txtSerch.addActionListener(this::txtSerchActionPerformed);
-        pnltopbar.add(txtSerch, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 12, -1, 30));
+        pnltopbar.add(txtSerch, new org.netbeans.lib.awtextra.AbsoluteConstraints(54, 12, 302, 30));
 
         btnFilter.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         btnFilter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Filters_icon.png"))); // NOI18N
@@ -221,7 +221,7 @@ public Report_Nawaraj() {
         lblCreateTitle1.setPreferredSize(new java.awt.Dimension(200, 24));
         pnlcreatrReport.add(lblCreateTitle1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 18, -1, -1));
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All area (Districts)", "- Achham", "- Arghakhanchi", "- Baglung", "- Baitadi", "- Bajhang", "- Bajura", "- Banke", "- Bara", "- Bardiya", "- Bhaktapur", "- Bhojpur", "- Chitwan", "- Dadeldhura", "- Dailekh", "- Dang", "- Darchula", "- Dhading", "- Dhankuta", "- Dhanusha", "- Dolakha", "- Dolpa", "- Doti", "- Gorkha", "- Gulmi", "- Humla", "- Ilam", "- Jajarkot", "- Jhapa", "- Jumla", "- Kailali", "- Kalikot", "- Kanchanpur", "- Kapilvastu", "- Kaski", "- Kathmandu", "- Kavrepalanchok", "- Khotang", "- Lalitpur", "- Lamjung", "- Mahottari", "- Makwanpur", "- Manang", "- Morang", "- Mugu", "- Mustang", "- Myagdi", "- Nawalparasi (West)", "- Nawalpur", "- Nuwakot", "- Okhaldhunga", "- Palpa", "- Panchthar", "- Parbat", "- Parsa", "- Pyuthan", "- Ramechhap", "- Rasuwa", "- Rautahat", "- Rolpa", "- Rukum (East)", "- Rukum (West)", "- Rupandehi", "- Salyan", "- Sankhuwasabha", "- Saptari", "- Sarlahi", "- Sindhuli", "- Sindhupalchok", "- Siraha", "- Solukhumbu", "- Sunsari", "- Surkhet", "- Syangja", "- Tanahun", "- Taplejung", "- Terhathum", "- Udayapur", " ", " ", " ", "- Achham", "- Arghakhanchi", "- Baglung", "- Baitadi", "- Bajhang", "- Bajura", "- Banke", "- Bara", "- Bardiya", "- Bhaktapur", "- Bhojpur", "- Chitwan", "- Dadeldhura", "- Dailekh", "- Dang", "- Darchula", "- Dhading", "- Dhankuta", "- Dhanusha", "- Dolakha", "- Dolpa", "- Doti", "- Gorkha", "- Gulmi", "- Humla", "- Ilam", "- Jajarkot", "- Jhapa", "- Jumla", "- Kailali", "- Kalikot", "- Kanchanpur", "- Kapilvastu", "- Kaski", "- Kathmandu", "- Kavrepalanchok", "- Khotang", "- Lalitpur", "- Lamjung", "- Mahottari", "- Makwanpur", "- Manang", "- Morang", "- Mugu", "- Mustang", "- Myagdi", "- Nawalparasi (West)", "- Nawalpur", "- Nuwakot", "- Okhaldhunga", "- Palpa", "- Panchthar", "- Parbat", "- Parsa", "- Pyuthan", "- Ramechhap", "- Rasuwa", "- Rautahat", "- Rolpa", "- Rukum (East)", "- Rukum (West)", "- Rupandehi", "- Salyan", "- Sankhuwasabha", "- Saptari", "- Sarlahi", "- Sindhuli", "- Sindhupalchok", "- Siraha", "- Solukhumbu", "- Sunsari", "- Surkhet", "- Syangja", "- Tanahun", "- Taplejung", "- Terhathum", "- Udayapur" }));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All wards", "Ward 1", "Ward 2", "Ward 3", "Ward 4", "Ward 5", "Ward 6", "Ward 7", "Ward 8", "Ward 9", "Ward 10", "Ward 11", "Ward 12", "Ward 13" }));
         jComboBox1.setPreferredSize(new java.awt.Dimension(307, 36));
         pnlcreatrReport.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, -1, -1));
 
@@ -274,7 +274,7 @@ public Report_Nawaraj() {
         lblPreviewRange.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
         lblPreviewRange.setText("Aid Requests Summary . 01 Oct - 12 Oct");
         lblPreviewRange.setPreferredSize(new java.awt.Dimension(300, 16));
-        onlReportPreview.add(lblPreviewRange, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 220, -1));
+        onlReportPreview.add(lblPreviewRange, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 370, -1));
 
         jButton2.setForeground(new java.awt.Color(29, 33, 32));
         jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/printer_icon.png"))); // NOI18N
@@ -432,12 +432,41 @@ public Report_Nawaraj() {
     // End of variables declaration//GEN-END:variables
 
 
-public javax.swing.JButton getGenerateReportButton() {
-    return btnGenerateReport;
+public void addGenerateListener(java.awt.event.ActionListener listener) {
+    btnGenerateReport.addActionListener(listener);
 }
 
-public javax.swing.JButton getFilterButton() {
-    return btnFilter;
+public void addFilterListener(java.awt.event.ActionListener listener) {
+    btnFilter.addActionListener(listener);
+}
+
+public void addPrintListener(java.awt.event.ActionListener listener) {
+    jButton2.addActionListener(listener);
+}
+
+public void addDownloadListener(java.awt.event.ActionListener listener) {
+    jButton3.addActionListener(listener);
+}
+
+public void addReportTypeListener(java.awt.event.ActionListener listener) {
+    jComboBox2.addActionListener(listener);
+}
+
+public void addAreaListener(java.awt.event.ActionListener listener) {
+    jComboBox1.addActionListener(listener);
+}
+
+public void addDateFocusListener(java.awt.event.FocusListener listener) {
+    txtFromdate1.addFocusListener(listener);
+    txtTodate.addFocusListener(listener);
+}
+
+public void addSearchListener(javax.swing.event.DocumentListener listener) {
+    txtSerch.getDocument().addDocumentListener(listener);
+}
+
+public javax.swing.JButton getGenerateReportButton() {
+    return btnGenerateReport;
 }
 
 public javax.swing.JButton getPrintButton() {
@@ -446,6 +475,10 @@ public javax.swing.JButton getPrintButton() {
 
 public javax.swing.JButton getDownloadButton() {
     return jButton3;
+}
+
+public javax.swing.JButton getFilterButton() {
+    return btnFilter;
 }
 
 public javax.swing.JTextField getSearchField() {
