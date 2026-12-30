@@ -2,6 +2,7 @@ package controller;
 
 import dao.ReportDao;
 import dao.ReportDaoImpl;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
@@ -122,6 +123,10 @@ public class ReportController {
                 .getReportTable().getModel();
 
         model.setRowCount(0);
+
+        Font nepali = new Font(ReportPage.FONT, Font.PLAIN, 13);
+        reportView.getReportTable().setFont(nepali);
+        reportView.getSearchField().setFont(nepali);
 
         sorter = new TableRowSorter<>(model);
         reportView.getReportTable().setRowSorter(sorter);
@@ -793,7 +798,8 @@ public class ReportController {
         // Read the table on screen, so the file matches what the user sees.
         JTable table = reportView.getReportTable();
 
-        StringBuilder csv = new StringBuilder();
+        // This hidden mark tells Excel that the file has Nepali letters.
+        StringBuilder csv = new StringBuilder("\uFEFF");
 
         for (int column = 0; column < table.getColumnCount(); column++) {
             csv.append(column == 0 ? "" : ",")

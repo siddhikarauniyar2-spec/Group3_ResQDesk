@@ -15,6 +15,9 @@ import javax.swing.ImageIcon;
 // Draws the report on A4 paper. Print and Download both use it.
 public class ReportPage implements Printable {
 
+    // Comes with Windows and shows both English and Nepali letters.
+    static final String FONT = "Nirmala UI";
+
     private static final Color GREEN = new Color(24, 94, 60);
     private static final Color LIGHT = new Color(236, 241, 235);
     private static final Color LINE = new Color(205, 212, 205);
@@ -185,7 +188,7 @@ public class ReportPage implements Printable {
 
             for (int i = 0; i < cells.length; i++) {
                 int style = header || total ? Font.BOLD : Font.PLAIN;
-                g.setFont(new Font("Segoe UI", style, 9));
+                g.setFont(new Font(FONT, style, 9));
                 text(shorten(cells[i], widths[i] - 10), x + 6, y + 14,
                         style, 9, header ? Color.WHITE : Color.BLACK);
                 x += widths[i];
@@ -198,7 +201,7 @@ public class ReportPage implements Printable {
     // Wide text gets a wide column, and all columns fill the page.
     private int[] columnWidths(String[] columns, List<String[]> rows) {
         FontMetrics font = g.getFontMetrics(
-                new Font("Segoe UI", Font.BOLD, 9));
+                new Font(FONT, Font.BOLD, 9));
 
         int[] widths = new int[columns.length];
         int sum = 0;
@@ -262,7 +265,7 @@ public class ReportPage implements Printable {
     private void text(String value, int x, int baseline,
             int style, int size, Color color) {
 
-        g.setFont(new Font("Segoe UI", style, size));
+        g.setFont(new Font(FONT, style, size));
         g.setColor(color);
         g.drawString(value, x, baseline);
     }
