@@ -14,6 +14,6 @@ public interface CitizenNavigation {
         public String label() { return label; }
     }
 
-    /** Called on the Swing event thread with the current citizen, never a typed user ID. */
+    /** Called on the Swing event thread with the current citizen, never a typed user ID. Citizen can be null for LOGOUT. */
     void open(Destination destination, Citizen citizen);
 }

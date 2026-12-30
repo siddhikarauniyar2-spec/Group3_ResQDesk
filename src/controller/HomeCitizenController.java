@@ -133,8 +133,10 @@ public class HomeCitizenController {
         boolean enabled = !busy && citizen != null;
         for (String name : ACTION_BUTTONS) ui.button(name).setEnabled(enabled);
         ui.button("btnViewDetails").setEnabled(enabled && !requests.isEmpty());
+        ui.button("btnViewDetails").setVisible(!requests.isEmpty());
+        ui.label("lblViewDetailsBg").setVisible(!requests.isEmpty());
         ui.button("btnHome").setEnabled(!busy);
-        ui.button("btnLogout").setEnabled(enabled);
+        ui.button("btnLogout").setEnabled(!busy);
         ui.field("txtSearch").setEnabled(enabled);
         view.setCursor(busy ? java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.WAIT_CURSOR)
                 : java.awt.Cursor.getDefaultCursor());
@@ -160,7 +162,8 @@ public class HomeCitizenController {
                             && cause.getMessage().contains("DB_PASSWORD")) {
                         dialogs.error("MySQL password is not configured locally. Restart NetBeans after the one-time database setup.");
                     } else if (cause instanceof IllegalStateException && cause.getMessage() != null
-                            && cause.getMessage().contains("Demo citizen")) {
+                            && (cause.getMessage().contains("Demo citizen")
+                            || cause.getMessage().contains("Citizen profile"))) {
                         dialogs.error(cause.getMessage());
                     } else {
                         System.err.println("Citizen data operation failed: " + cause.getClass().getSimpleName());
@@ -261,7 +264,7 @@ public class HomeCitizenController {
         if (request != null) {
             text("lblRequestReference", request.requestType() + " . " + CitizenHomeDialogs.reference(request.requestId()));
             text("lblRequestMetadata", "Submitted " + request.submittedAt().format(SHORT_DATE) + " . Ward "
-                    + request.wardNo() + " . " + request.peopleCount() + " people");
+                    + request.wardNo() + " . " + request.peopleCount() + (request.peopleCount() == 1 ? " person" : " people"));
             for (int i = 0; i < STAGES.length; i++) if (STAGES[i].equals(request.status())) activeStage = i;
             String message = switch (request.status()) {
                 case "PENDING" -> "Your request is waiting for review by a coordinator.";
@@ -401,10 +404,11 @@ public class HomeCitizenController {
         work(this::readDashboard, data -> {
             citizen = data.citizen(); requests = List.copyOf(data.requests()); alerts = List.copyOf(data.alerts());
             notifications = List.copyOf(data.notifications()); render(); updateControls();
-            List<AidRequest> foundRequests = requests.stream().filter(this::matchesFilters).filter(r ->
+            List<AidRequest> foundRequests = requests.stream().filter(r ->
                     contains(CitizenHomeDialogs.reference(r.requestId()), term)
                     || contains(r.requestType(), term) || contains("Ward " + r.wardNo(), term)
-                    || contains(CitizenHomeDialogs.status(r.status()), term) || contains(r.description(), term)).toList();
+                    || contains(CitizenHomeDialogs.status(r.status()), term) || contains(r.urgency(), term)
+                    || contains(r.description(), term)).toList();
             List<CitizenAlert> foundAlerts = alerts.stream().filter(a -> contains(a.title(), term)
                     || contains(a.message(), term) || contains(a.alertType(), term)
                     || (a.wardNo() != null && contains("Ward " + a.wardNo(), term))).toList();
@@ -446,7 +450,13 @@ public class HomeCitizenController {
         work(() -> dao.findEmergencyContacts(citizen.wardNo()), dialogs::emergencyContacts);
     }
 
+    /** Log Out must work even when the citizen could not be loaded. */
     private void logout() {
-        navigate(CitizenNavigation.Destination.LOGOUT);
+        if (busy) return;
+        if (navigation == null) {
+            dialogs.info("Log Out will be available after the team module is connected.");
+            return;
+        }
+        navigation.open(CitizenNavigation.Destination.LOGOUT, citizen);
     }
 }
