@@ -731,6 +731,24 @@ public class Donation extends javax.swing.JFrame {
     public javax.swing.JTextField getHeaderSearchField() { return txtSerch; }
     public void addCalendarListener(java.awt.event.ActionListener listener) { btnDonationCalendar.addActionListener(listener); }
 
+    public void addPageListener(java.awt.event.ActionListener listener) {
+        btnDashboard.addActionListener(listener);
+        btnDashboard2.addActionListener(listener);
+        btnAidrequest1.addActionListener(listener);
+        btnInventory.addActionListener(listener);
+        btnAllocation.addActionListener(listener);
+        btnShelers.addActionListener(listener);
+        btnVolunteer1.addActionListener(listener);
+        btnReport.addActionListener(listener);
+        tnProfile1.addActionListener(listener);
+    }
+    public void addLogoutListener(java.awt.event.ActionListener listener) { tnProfile.addActionListener(listener); }
+    public void addBellListener(java.awt.event.ActionListener listener) { jButton1.addActionListener(listener); }
+    public void addProfileListener(java.awt.event.ActionListener listener) { btnAvator.addActionListener(listener); }
+    public javax.swing.JLabel getNotificationBadge() { return lblNotificationBadge; }
+    public javax.swing.JLabel getUsernameLabel() { return lblUsername; }
+    public javax.swing.JLabel getRoleLabel() { return lblRool; }
+
     public javax.swing.JTextField getDonorContactField() { return txtDonorContact; }
     public javax.swing.JButton getPaymentQrButton() { return btnPaymentQr; }
     public void addPaymentQrListener(java.awt.event.ActionListener listener) { btnPaymentQr.addActionListener(listener); }

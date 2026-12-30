@@ -3,6 +3,8 @@ package controller;
 import dao.DonationDao;
 import dao.DonationDaoImpl;
 import database.MySqlConnection;
+import java.awt.Component;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.math.BigDecimal;
@@ -17,6 +19,7 @@ import java.util.concurrent.ExecutionException;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import model.DonationAllocation;
 import model.DonationRecord;
@@ -49,10 +52,19 @@ public class DonationController {
             view.getFilterTypeBox().showPopup();
         });
         view.addDonationNavigationListener(e -> refresh());
+        view.addPageListener(e -> showPage(e.getActionCommand()));
+        view.addBellListener(e -> showPage("Notifications"));
+        view.addProfileListener(e -> showPage("Profile & Settings"));
+        view.addLogoutListener(e -> logout());
     }
 
     public void open() {
         view.getAllocatedToBox().setEditable(false);
+        prepareTable();
+        // The real name and unread notifications come from the team login after the merge.
+        view.getUsernameLabel().setText("Coordinator");
+        view.getRoleLabel().setText("Not logged in");
+        view.getNotificationBadge().setVisible(false);
         clearForm();
         view.setVisible(true);
         dao = new DonationDaoImpl(new MySqlConnection());
@@ -61,6 +73,43 @@ public class DonationController {
 
     public void close() {
         view.dispose();
+    }
+
+    /** The other pages belong to teammates and are connected when the team merges. */
+    private void showPage(String page) {
+        JOptionPane.showMessageDialog(view, page.trim() + " will open here after the team's screens are merged.");
+    }
+
+    private void logout() {
+        int answer = JOptionPane.showConfirmDialog(view, "Do you want to log out?", "Log Out", JOptionPane.YES_NO_OPTION);
+        if (answer == JOptionPane.YES_OPTION) close();
+    }
+
+    private void prepareTable() {
+        // Nirmala UI comes with Windows and shows both English and Nepali letters.
+        useNepaliFont(view.getDonationsTable());
+        useNepaliFont(view.getDonorNameField());
+        useNepaliFont(view.getItemNameField());
+        useNepaliFont(view.getNotesArea());
+        useNepaliFont(view.getSearchDonationField());
+        useNepaliFont(view.getHeaderSearchField());
+        int[] widths = {115, 85, 70, 105, 80, 155};
+        for (int i = 0; i < widths.length; i++) {
+            view.getDonationsTable().getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
+        }
+        // Point at a cell to read text that is too long for its column.
+        view.getDonationsTable().setDefaultRenderer(String.class, new DefaultTableCellRenderer() {
+            @Override public Component getTableCellRendererComponent(JTable table, Object value,
+                    boolean selected, boolean focus, int row, int column) {
+                setToolTipText(value == null ? null : value.toString());
+                return super.getTableCellRendererComponent(table, value, selected, focus, row, column);
+            }
+        });
+    }
+
+    private void useNepaliFont(JComponent component) {
+        Font font = component.getFont();
+        component.setFont(new Font("Nirmala UI", font.getStyle(), font.getSize()));
     }
 
     private boolean isCash(DonationRecord d) {
@@ -137,12 +186,14 @@ public class DonationController {
                     .map(DonationAllocation::getAllocatedTo).distinct().toList()) : "Unallocated";
             if (!filterType.equals("All types") && !filterType.equals(d.getDonationType())) continue;
             if (filterStatus.equals("Allocated") && !allocated) continue;
-            if (filterStatus.equals("Unallocated") && allocated) continue;
+            BigDecimal left = received(d).subtract(sum(d, false));
+            if (filterStatus.equals("Unallocated") && left.signum() <= 0) continue;
             String item = isCash(d) ? "Cash" : d.getItemName();
             String searchable = (d.getDonorName() + " " + Objects.toString(d.getDonorContact(), "") + " " + item + " " + destination).toLowerCase(Locale.ROOT);
             if (!searchable.contains(search)) continue;
             visibleRows.add(d);
-            model.addRow(new Object[]{d.getDonorName(), Objects.toString(d.getDonorContact(), "-"), item, amountText(d, received(d)), d.getDonationDate().toString(), destination});
+            model.addRow(new Object[]{d.getDonorName(), Objects.toString(d.getDonorContact(), "-"), item, amountText(d, received(d)), d.getDonationDate().toString(),
+                allocated && left.signum() > 0 ? destination + " (" + amountText(d, left) + " left)" : destination});
         }
         long fullyDistributed = donations.stream().filter(d -> sum(d, true).compareTo(received(d)) >= 0).count();
         view.getReceivedLabel().setText(String.valueOf(donations.size()));
@@ -187,8 +238,11 @@ public class DonationController {
         try {
             BigDecimal amount = new BigDecimal(text.trim());
             int scale = cash ? 2 : 3;
-            if (amount.signum() <= 0 || amount.stripTrailingZeros().scale() > scale
-                    || amount.compareTo(BigDecimal.TEN.pow(14 - scale)) >= 0) {
+            BigDecimal limit = BigDecimal.TEN.pow(14 - scale);
+            if (amount.compareTo(limit) >= 0) {
+                throw new IllegalArgumentException("The amount is too large. It must be less than " + String.format(Locale.ENGLISH, "%,.0f", limit) + ".");
+            }
+            if (amount.signum() <= 0 || amount.stripTrailingZeros().scale() > scale) {
                 throw new IllegalArgumentException("Enter a positive amount with up to " + scale + " decimal places.");
             }
             return amount.setScale(scale);
@@ -287,6 +341,9 @@ public class DonationController {
         @Override public void actionPerformed(ActionEvent e) {
             try {
                 String donor = required(view.getDonorNameField().getText(), "Donor full name", 150);
+                if (donor.codePoints().noneMatch(Character::isLetter)) {
+                    throw new IllegalArgumentException("Donor full name must contain letters, not only numbers.");
+                }
                 String contact = view.getDonorContactField().getText().trim();
                 if (!isValidDonorContact(contact)) {
                     view.getDonorContactField().requestFocusInWindow();
