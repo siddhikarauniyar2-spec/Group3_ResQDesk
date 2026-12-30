@@ -5,26 +5,29 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class MySqlConnection implements DatabaseConnection {
-    private final String username;
-    private final String password;
-
-    public MySqlConnection() {
-        this(System.getenv().getOrDefault("DB_USER", "root"), System.getenv("DB_PASSWORD"));
-    }
-
-    public MySqlConnection(String username, String password) {
-        this.username = username;
-        this.password = password;
-    }
 
     @Override
     public Connection openConnection() {
-        String url = "jdbc:mysql://localhost:3306/resqdesk_db";
+
+        String database = "resqdesk_db";
+        String username = "root";
+        String password = System.getenv("DB_PASSWORD");
+
+        String url = "jdbc:mysql://localhost:3306/" + database;
+
         try {
-            return DriverManager.getConnection(url, username, password);
+            Connection connection =
+                    DriverManager.getConnection(url, username, password);
+
+            System.out.println("Database connection successful!");
+
+            return connection;
+
         } catch (SQLException e) {
-            System.err.println("MySQL connection failed: " + e.getSQLState());
+            System.out.println("Database connection failed!");
+            e.printStackTrace();
             return null;
         }
     }
 }
+

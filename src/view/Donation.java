@@ -154,7 +154,7 @@ public class Donation extends javax.swing.JFrame {
         btnAidrequest1.setText("Aid Requests");
         btnAidrequest1.setPreferredSize(new java.awt.Dimension(186, 38));
         btnAidrequest1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnAidrequest1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Aid request icon.png"))); // NOI18N
+        btnAidrequest1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/donation-aid-request.png"))); // NOI18N
         btnAidrequest1.setBorderPainted(false);
         btnAidrequest1.setFocusPainted(false);
         btnAidrequest1.setIconTextGap(8);
@@ -239,7 +239,7 @@ public class Donation extends javax.swing.JFrame {
         tnProfile1.setContentAreaFilled(false);
         pnl_Sidebar.add(tnProfile1, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 548, -1, -1));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/donation-logo.png"))); // NOI18N
         pnl_Sidebar.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, -1, -1));
 
         sepSidebarTop.setForeground(new java.awt.Color(219, 226, 219));
