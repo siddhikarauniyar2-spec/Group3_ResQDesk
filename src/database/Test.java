@@ -6,7 +6,7 @@ package database;
 
 /**
  *
- * @author siddh
+ * @author rinzinwangmo
  */
 public class Test {
     
