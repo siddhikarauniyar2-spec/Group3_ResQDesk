@@ -11,7 +11,7 @@ public class MySqlConnection implements DatabaseConnection {
 
         String database = "resqdesk_db";
         String username = "root";
-        String password = "";
+        String password = System.getenv("DB_PASSWORD");
 
         String url = "jdbc:mysql://localhost:3306/" + database;
 

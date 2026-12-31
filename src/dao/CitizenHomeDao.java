@@ -9,11 +9,14 @@ import model.Citizen;
 import model.CitizenAlert;
 import model.CitizenNotification;
 import model.EmergencyContact;
+import model.User;
 
 public interface CitizenHomeDao {
     Optional<Citizen> findDemoCitizen() throws SQLException;
     Optional<Citizen> findCitizen(int citizenId) throws SQLException;
+    int findOrAddCitizen(User user) throws SQLException;
     List<CitizenAidRequest> findRequests(int citizenId) throws SQLException;
+    boolean addRequest(CitizenAidRequest request) throws SQLException;
     List<AidRequestHistory> findRequestHistory(int citizenId, int requestId) throws SQLException;
     List<CitizenAlert> findAlerts(Citizen citizen) throws SQLException;
     List<CitizenNotification> findNotifications(Citizen citizen) throws SQLException;

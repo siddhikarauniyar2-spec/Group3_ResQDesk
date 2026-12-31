@@ -1,7 +1,10 @@
 package controller;
 
 import dao.AidRequestDAO;
+import dao.CitizenHomeDao;
 import model.AidRequest;
+import model.Citizen;
+import model.CitizenAidRequest;
 import model.IconColorUtil;
 import view.RequestAid;
 
@@ -10,16 +13,26 @@ import javax.swing.Icon;
 import javax.swing.JToggleButton;
 import javax.swing.JRadioButton;
 import javax.swing.JOptionPane;
+import javax.swing.JSpinner;
+import javax.swing.SpinnerNumberModel;
 import javax.swing.BorderFactory;
 import javax.swing.border.LineBorder;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.sql.SQLException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class RequestAidController {
 
     private final RequestAid view;
     private final AidRequestDAO dao;
+
+    // These are null when Request Aid is opened alone.
+    private Citizen citizen;
+    private CitizenHomeDao citizenDao;
+    private Runnable goHome;
 
     private Icon[] originalAidIcons;
 
@@ -34,6 +47,47 @@ public class RequestAidController {
         setupAidButtons();
         setupPriorityButtons();
         setupSubmitButton();
+    }
+
+    // Opened from Citizen Home: the request belongs to this citizen.
+    public RequestAidController(RequestAid view, Citizen citizen,
+            CitizenHomeDao citizenDao, Runnable goHome) {
+
+        this(view);
+
+        this.citizen = citizen;
+        this.citizenDao = citizenDao;
+        this.goHome = goHome;
+
+        showCitizen();
+    }
+
+    private void showCitizen() {
+
+        String name = citizen.fullName().trim();
+        String[] parts = name.split("\\s+");
+        String initials = parts[0].substring(0, 1);
+
+        if (parts.length > 1) {
+            initials += parts[parts.length - 1].substring(0, 1);
+        }
+
+        view.getUserNameLabel().setText(name);
+        view.getAvatarLabel().setText(initials.toUpperCase());
+        view.getRoleLabel().setText(
+            citizen.demo() ? "Citizen (Demo)" : "Citizen"
+        );
+        view.getNotificationBadge().setVisible(false);
+
+        view.getNameField().setText(name);
+        view.getNameField().setEditable(false);
+
+        if (citizen.wardNo() != null) {
+            view.getLocationField().setText("Ward " + citizen.wardNo());
+        }
+
+        // The database has only NORMAL and URGENT.
+        view.getLowButton().setVisible(false);
     }
 
     // Rounded priority button styling
@@ -209,6 +263,11 @@ public class RequestAidController {
             return;
         }
 
+        if (citizen != null) {
+            submitCitizenRequest(location, description, aidType, priority);
+            return;
+        }
+
         AidRequest request = new AidRequest();
 
         request.setRequesterName(name);
@@ -248,6 +307,128 @@ public class RequestAidController {
                 JOptionPane.ERROR_MESSAGE
             );
         }
+    }
+
+    private void submitCitizenRequest(String location, String description,
+            String aidType, String priority) {
+
+        int wardNo = findWard(location);
+
+        if (wardNo == 0) {
+            showWarning("Please write your ward number from 1 to 13, "
+                    + "for example: Ward 5");
+            return;
+        }
+
+        // Keep the rest of the address for the relief team.
+        if (!location.matches("(?i)(ward\\D{0,5})?\\d+")) {
+            description = "Location: " + location + ". " + description;
+        }
+
+        if (description.length() > 500) {
+            showWarning("The description is too long. "
+                    + "Please use less than 500 letters.");
+            return;
+        }
+
+        int people = askPeople();
+
+        if (people == 0) {
+            return;
+        }
+
+        try {
+            boolean saved = citizenDao.addRequest(new CitizenAidRequest(
+                    0, citizen.citizenId(), databaseType(aidType), wardNo,
+                    people, description, priority.toUpperCase(),
+                    "PENDING", null));
+
+            if (!saved) {
+                throw new SQLException("The request was not saved.");
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Error submitting citizen aid request!");
+            e.printStackTrace();
+
+            JOptionPane.showMessageDialog(
+                view,
+                "Could not submit your request. Please check the database connection.",
+                "Submission Failed",
+                JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        JOptionPane.showMessageDialog(
+            view,
+            "Your aid request has been submitted successfully!",
+            "Request Submitted",
+            JOptionPane.INFORMATION_MESSAGE
+        );
+
+        goHome.run();
+    }
+
+    // Reads 5 from "5", "Ward 5" or "Ram Tole, Ward 5". 0 means not found.
+    private int findWard(String location) {
+
+        Matcher ward = Pattern.compile("(?i)ward\\D{0,5}(\\d+)|^(\\d+)$")
+                .matcher(location);
+
+        if (!ward.find()) {
+            return 0;
+        }
+
+        String number = ward.group(1) != null ? ward.group(1) : ward.group(2);
+
+        if (number.length() > 2) {
+            return 0;
+        }
+
+        int wardNo = Integer.parseInt(number);
+        return wardNo >= 1 && wardNo <= 13 ? wardNo : 0;
+    }
+
+    // The form has no box for this, so it is asked here. 0 means Cancel.
+    private int askPeople() {
+
+        JSpinner people = new JSpinner(
+                new SpinnerNumberModel(1, 1, 10000, 1));
+
+        int choice = JOptionPane.showConfirmDialog(
+            view,
+            new Object[]{"How many people need this help?", people},
+            "Number of People",
+            JOptionPane.OK_CANCEL_OPTION,
+            JOptionPane.QUESTION_MESSAGE
+        );
+
+        return choice == JOptionPane.OK_OPTION
+                ? (Integer) people.getValue() : 0;
+    }
+
+    // Citizen Home and Reports use these names.
+    private String databaseType(String aidType) {
+
+        switch (aidType) {
+            case "Food":
+                return "Food Aid";
+            case "Medicine":
+                return "Medical Aid";
+            default:
+                return aidType;
+        }
+    }
+
+    private void showWarning(String message) {
+
+        JOptionPane.showMessageDialog(
+            view,
+            message,
+            "Missing Information",
+            JOptionPane.WARNING_MESSAGE
+        );
     }
 
     private String getSelectedAidType() {

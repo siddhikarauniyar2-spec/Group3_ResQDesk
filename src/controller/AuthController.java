@@ -9,11 +9,7 @@ import model.PasswordUtil;
 import model.User;
 
 public class AuthController {
-<<<<<<< HEAD
-    private static User currentUser;          
-=======
     private static User currentUser;
->>>>>>> RinzinSignIn
     private final UserDAO dao = new UserDAO();
 
     public User login(String email, char[] password) {

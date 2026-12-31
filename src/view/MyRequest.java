@@ -19,6 +19,34 @@ public class MyRequest extends javax.swing.JFrame {
         initComponents();
     }
 
+    public javax.swing.JPanel getRequestsPanel() {
+        return jPanel3;
+    }
+
+    public javax.swing.JLabel getUserNameLabel() {
+        return jLabel41;
+    }
+
+    public javax.swing.JLabel getRoleLabel() {
+        return jLabel42;
+    }
+
+    public javax.swing.JLabel getAvatarLabel() {
+        return jLabel43;
+    }
+
+    public javax.swing.JLabel getNotificationBadge() {
+        return jLabel46;
+    }
+
+    public javax.swing.JLabel getNotificationBadgeIcon() {
+        return jLabel44;
+    }
+
+    public void addNotificationListener(java.awt.event.ActionListener listener) {
+        jButton9.addActionListener(listener);
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

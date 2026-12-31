@@ -177,8 +177,10 @@ public class HomeCitizenController {
                 .orElseThrow(() -> new IllegalStateException(authenticatedCitizenId == null
                         ? "Demo citizen was not found. Run citizen_home_demo.sql first."
                         : "Citizen profile was not found."));
+        // Read first, because this also adds the alerts of the citizen's own requests.
+        List<CitizenNotification> newest = dao.findNotifications(loaded);
         return new Dashboard(loaded, dao.findRequests(loaded.citizenId()),
-                dao.findAlerts(loaded), dao.findNotifications(loaded));
+                dao.findAlerts(loaded), newest);
     }
 
     private void refresh() {
@@ -426,6 +428,7 @@ public class HomeCitizenController {
 
     private void showNotifications() {
         if (!ready()) return;
+        if (navigation != null && navigation.openNotifications(citizen)) return;
         work(() -> dao.findNotifications(citizen), data -> {
             notifications = List.copyOf(data);
             showBadge(notifications.stream().filter(n -> n.readAt() == null).count());

@@ -350,6 +350,10 @@ public javax.swing.JButton getBtnSignUp() {
     return btnSignUp;
 }
 
+public javax.swing.JButton getBtnSignIn() {
+    return btnSignIn;
+}
+
 public javax.swing.JToggleButton getBtnCitizen() {
     return btnCitizen;
 }

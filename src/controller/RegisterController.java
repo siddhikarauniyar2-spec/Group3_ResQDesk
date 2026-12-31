@@ -47,6 +47,11 @@ public class RegisterController {
         setupListeners();
         setupRoleButtons();
         setupTextColors();
+
+        view.getBtnSignIn().addActionListener(e -> {
+            view.dispose();
+            app.Main.showSignIn();
+        });
     }
 
     // BUTTON LISTENERS
@@ -331,6 +336,7 @@ public class RegisterController {
             );
 
             view.dispose();
+            app.Main.showSignIn();
 
         } else if (result ==
                 UserDAO.RegistrationResult.DUPLICATE_EMAIL) {

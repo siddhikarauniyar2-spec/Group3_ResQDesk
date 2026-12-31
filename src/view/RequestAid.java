@@ -15,7 +15,6 @@ public class RequestAid extends javax.swing.JFrame {
      */
     public RequestAid() {
     initComponents();
-    new controller.RequestAidController(this);
 }
     
     public javax.swing.JTextField getNameField() {
@@ -64,6 +63,43 @@ public javax.swing.JRadioButton getNormalButton() {
 
 public javax.swing.JRadioButton getLowButton() {
     return jRadioButton3;
+}
+
+public void addHomeListener(java.awt.event.ActionListener listener) {
+    btnHome.addActionListener(listener);
+}
+
+public void addMyRequestListener(java.awt.event.ActionListener listener) {
+    btnMyRequest.addActionListener(listener);
+}
+
+public void addNotificationListener(java.awt.event.ActionListener listener) {
+    btnNotification.addActionListener(listener);
+    jButton1.addActionListener(listener);
+}
+
+public void addProfileListener(java.awt.event.ActionListener listener) {
+    btnProfileSettings.addActionListener(listener);
+}
+
+public void addLogoutListener(java.awt.event.ActionListener listener) {
+    btnLogOut.addActionListener(listener);
+}
+
+public javax.swing.JLabel getUserNameLabel() {
+    return jLabel15;
+}
+
+public javax.swing.JLabel getRoleLabel() {
+    return jLabel17;
+}
+
+public javax.swing.JLabel getAvatarLabel() {
+    return jLabel14;
+}
+
+public javax.swing.JLabel getNotificationBadge() {
+    return jLabel4;
 }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -536,7 +572,9 @@ public javax.swing.JRadioButton getLowButton() {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new RequestAid().setVisible(true);
+                RequestAid view = new RequestAid();
+                new controller.RequestAidController(view);
+                view.setVisible(true);
             }
         });
     }

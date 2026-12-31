@@ -16,4 +16,9 @@ public interface CitizenNavigation {
 
     /** Called on the Swing event thread with the current citizen, never a typed user ID. Citizen can be null for LOGOUT. */
     void open(Destination destination, Citizen citizen);
+
+    /** Returns false when no Notifications screen is connected. Then Home shows its own list. */
+    default boolean openNotifications(Citizen citizen) {
+        return false;
+    }
 }

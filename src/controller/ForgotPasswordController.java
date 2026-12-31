@@ -98,6 +98,6 @@ public class ForgotPasswordController {
     private void handleBackToSignIn() {
         view.dispose();
         // TODO: open the Sign In page when your teammate finishes it, e.g.
-        // new view.SignIn().setVisible(true);
+        app.Main.showSignIn();
     }
 }

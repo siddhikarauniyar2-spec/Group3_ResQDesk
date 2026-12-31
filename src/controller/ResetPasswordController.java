@@ -73,7 +73,7 @@ public class ResetPasswordController {
                     }
 
                     view.dispose();
-                    new view.Register().setVisible(true);
+                    app.Main.showSignIn();
                 }
         );
     }
@@ -338,7 +338,7 @@ public class ResetPasswordController {
                 );
 
                 view.dispose();
-                new view.Register().setVisible(true);
+                app.Main.showSignIn();
                 break;
 
             case INVALID_OR_EXPIRED:

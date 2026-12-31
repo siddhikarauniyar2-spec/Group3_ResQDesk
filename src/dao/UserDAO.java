@@ -1,22 +1,16 @@
-HEAD
-
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-Rinzin_resource-Management
 package dao;
 
 import database.DatabaseConnection;
 import database.MySqlConnection;
-<<<<<<< HEAD
-
- HEAD
+import model.Role;
+import model.User;
 import model.UserData;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.sql.Statement;
 
 import org.mindrot.jbcrypt.BCrypt;
@@ -88,28 +82,15 @@ public class UserDAO {
             return RegistrationResult.FAILED;
         }
     }
-}
-=======
->>>>>>> da123ba5459fc020a74fa3e36a4140d028dbc320
-import java.sql.*;
-import model.Role;
-import model.User;
-
-public class UserDAO {
-    private final DatabaseConnection db = new MySqlConnection();
 
     private Connection connect() {
-        Connection c = db.openConnection();
+        Connection c = dbConnection.openConnection();
         if (c == null) throw new RuntimeException("Could not connect to the database.");
         return c;
     }
 
     public User findByEmail(String email) {
-HEAD
         String sql = "SELECT id, name, email, password, role FROM users WHERE email = ?";
-
-        String sql = "SELECT id, full_name, email, password_hash, role FROM users WHERE email = ?";
- da123ba5459fc020a74fa3e36a4140d028dbc320
         try (Connection c = connect(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, email.trim().toLowerCase());
             try (ResultSet rs = ps.executeQuery()) {
@@ -124,11 +105,7 @@ HEAD
     }
 
     public User add(User u) {
- HEAD
         String sql = "INSERT INTO users (name, email, password, role) VALUES (?,?,?,?)";
-
-        String sql = "INSERT INTO users (full_name, email, password_hash, role) VALUES (?,?,?,?)";
- da123ba5459fc020a74fa3e36a4140d028dbc320
         try (Connection c = connect();
              PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, u.getFullName());
@@ -147,4 +124,3 @@ HEAD
         }
     }
 }
- Rinzin_resource-Management
