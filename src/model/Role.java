@@ -6,5 +6,5 @@
 package model;
 
 public enum Role {
-    ADMIN, STAFF, VOLUNTEER
+    ADMIN, STAFF, CITIZEN, VOLUNTEER
 }

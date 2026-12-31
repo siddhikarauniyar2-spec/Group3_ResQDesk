@@ -6,11 +6,14 @@ package controller;
 
 import dao.UserDAO;
 import model.PasswordUtil;
-import model.Role;
 import model.User;
 
 public class AuthController {
+<<<<<<< HEAD
     private static User currentUser;          
+=======
+    private static User currentUser;
+>>>>>>> RinzinSignIn
     private final UserDAO dao = new UserDAO();
 
     public User login(String email, char[] password) {
@@ -23,13 +26,6 @@ public class AuthController {
 
         currentUser = user;
         return user;
-    }
-
-    public User register(String fullName, String email, char[] password, Role role) {
-        if (password == null || password.length < 6)
-            throw new IllegalArgumentException("Password must be at least 6 characters.");
-        User user = new User(0, fullName, email, PasswordUtil.hash(password), role);
-        return dao.add(user);
     }
 
     public static User getCurrentUser() { return currentUser; }

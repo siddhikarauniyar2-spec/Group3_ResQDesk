@@ -1,15 +1,17 @@
-<<<<<<< HEAD
-=======
+HEAD
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
->>>>>>> Rinzin_resource-Management
+Rinzin_resource-Management
 package dao;
 
 import database.DatabaseConnection;
 import database.MySqlConnection;
 <<<<<<< HEAD
+
+ HEAD
 import model.UserData;
 
 import java.sql.Connection;
@@ -88,6 +90,7 @@ public class UserDAO {
     }
 }
 =======
+>>>>>>> da123ba5459fc020a74fa3e36a4140d028dbc320
 import java.sql.*;
 import model.Role;
 import model.User;
@@ -102,13 +105,18 @@ public class UserDAO {
     }
 
     public User findByEmail(String email) {
+HEAD
+        String sql = "SELECT id, name, email, password, role FROM users WHERE email = ?";
+
         String sql = "SELECT id, full_name, email, password_hash, role FROM users WHERE email = ?";
+ da123ba5459fc020a74fa3e36a4140d028dbc320
         try (Connection c = connect(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, email.trim().toLowerCase());
             try (ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) return null;
-                return new User(rs.getInt("id"), rs.getString("full_name"), rs.getString("email"),
-                        rs.getString("password_hash"), Role.valueOf(rs.getString("role")));
+                return new User(rs.getInt("id"), rs.getString("name"), rs.getString("email"),
+                        rs.getString("password"),
+                        Role.valueOf(rs.getString("role").trim().toUpperCase()));
             }
         } catch (SQLException e) {
             throw new RuntimeException("Database error while looking up user.", e);
@@ -116,7 +124,11 @@ public class UserDAO {
     }
 
     public User add(User u) {
+ HEAD
+        String sql = "INSERT INTO users (name, email, password, role) VALUES (?,?,?,?)";
+
         String sql = "INSERT INTO users (full_name, email, password_hash, role) VALUES (?,?,?,?)";
+ da123ba5459fc020a74fa3e36a4140d028dbc320
         try (Connection c = connect();
              PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, u.getFullName());
@@ -135,4 +147,4 @@ public class UserDAO {
         }
     }
 }
->>>>>>> Rinzin_resource-Management
+ Rinzin_resource-Management
