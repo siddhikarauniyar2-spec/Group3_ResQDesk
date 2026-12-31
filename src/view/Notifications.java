@@ -35,7 +35,7 @@ public class Notifications extends javax.swing.JFrame {
         lblDashboardIcon = new javax.swing.JLabel();
         tglDashboard = new javax.swing.JToggleButton();
         lblIncidentIcon = new javax.swing.JLabel();
-        jToggleButton1 = new javax.swing.JToggleButton();
+        tglIncident = new javax.swing.JToggleButton();
         lblAidRequestIcon = new javax.swing.JLabel();
         tglAidRequest = new javax.swing.JToggleButton();
         lblInventoryIcon = new javax.swing.JLabel();
@@ -87,71 +87,71 @@ public class Notifications extends javax.swing.JFrame {
         pnlSideBar.setBackground(new java.awt.Color(255, 255, 255));
         pnlSideBar.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Logo.png"))); // NOI18N
-        pnlSideBar.add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 0, 92, 90));
-        pnlSideBar.add(jSeparator0, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 104, 188, 10));
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/ResQDesk_White_160x147 fin.png"))); // NOI18N
+        pnlSideBar.add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 5, 160, 147));
+        pnlSideBar.add(jSeparator0, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 160, 188, 10));
 
         lblDashboardIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/mdi_view-dashboard-outline.png"))); // NOI18N
-        pnlSideBar.add(lblDashboardIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 126, 18, 18));
+        pnlSideBar.add(lblDashboardIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 180, 18, 18));
 
         tglDashboard.setText("Dashboard");
         tglDashboard.setHideActionText(true);
-        pnlSideBar.add(tglDashboard, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 118, 200, 36));
+        pnlSideBar.add(tglDashboard, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 172, 200, 34));
 
         lblIncidentIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Incident.png"))); // NOI18N
-        pnlSideBar.add(lblIncidentIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 166, 18, 18));
+        pnlSideBar.add(lblIncidentIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 220, 18, 18));
 
-        jToggleButton1.setText("Incident");
-        pnlSideBar.add(jToggleButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 158, 200, 36));
+        tglIncident.setText("Incident");
+        pnlSideBar.add(tglIncident, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 212, 200, 34));
 
         lblAidRequestIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Aid Requests.png"))); // NOI18N
-        pnlSideBar.add(lblAidRequestIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 206, 18, 18));
+        pnlSideBar.add(lblAidRequestIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 260, 18, 18));
 
         tglAidRequest.setText("Aid Request");
-        pnlSideBar.add(tglAidRequest, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 198, 200, 34));
+        pnlSideBar.add(tglAidRequest, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 252, 200, 34));
 
         lblInventoryIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Inventory.png"))); // NOI18N
-        pnlSideBar.add(lblInventoryIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 246, 18, 18));
+        pnlSideBar.add(lblInventoryIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 300, 18, 18));
 
         tglInventory.setText("Inventory");
-        pnlSideBar.add(tglInventory, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 238, 200, 34));
+        pnlSideBar.add(tglInventory, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 292, 200, 34));
 
         lblAllocationIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Allocations.png"))); // NOI18N
-        pnlSideBar.add(lblAllocationIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 286, 18, 18));
+        pnlSideBar.add(lblAllocationIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 340, 18, 18));
 
         tglAllocation.setText("Allocation");
-        pnlSideBar.add(tglAllocation, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 278, 200, 34));
+        pnlSideBar.add(tglAllocation, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 332, 200, 34));
 
         lblSheltersIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Shelters.png"))); // NOI18N
-        pnlSideBar.add(lblSheltersIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 326, 18, 18));
+        pnlSideBar.add(lblSheltersIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 380, 18, 18));
 
         tglShelters.setText("Shelters");
-        pnlSideBar.add(tglShelters, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 318, 200, 34));
+        pnlSideBar.add(tglShelters, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 372, 200, 34));
 
         lblVolunteersIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/VolunteersIcon.png"))); // NOI18N
-        pnlSideBar.add(lblVolunteersIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 366, 18, 18));
+        pnlSideBar.add(lblVolunteersIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 420, 18, 18));
 
         tglVolunteers.setText("Volunteers");
-        pnlSideBar.add(tglVolunteers, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 358, 200, 34));
+        pnlSideBar.add(tglVolunteers, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 412, 200, 34));
 
         lblDonationsIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Donations.png"))); // NOI18N
-        pnlSideBar.add(lblDonationsIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 406, 18, 18));
+        pnlSideBar.add(lblDonationsIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 460, 18, 18));
 
         tglDonations.setText("Donations");
-        pnlSideBar.add(tglDonations, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 398, 200, 34));
+        pnlSideBar.add(tglDonations, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 452, 200, 34));
 
         lblReportsIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Reportz.png"))); // NOI18N
-        pnlSideBar.add(lblReportsIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 446, 18, 18));
+        pnlSideBar.add(lblReportsIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 500, 18, 18));
 
         tglReports.setText("Reports");
-        pnlSideBar.add(tglReports, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 438, 200, 34));
-        pnlSideBar.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 486, 188, 10));
+        pnlSideBar.add(tglReports, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 492, 200, 34));
+        pnlSideBar.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 540, 188, 10));
 
         lnlProfileIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Profile & Settings.png"))); // NOI18N
-        pnlSideBar.add(lnlProfileIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 512, 18, 18));
+        pnlSideBar.add(lnlProfileIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 566, 18, 18));
 
         tglProfileSettings.setText("Profile & Settings");
-        pnlSideBar.add(tglProfileSettings, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 504, 200, 34));
+        pnlSideBar.add(tglProfileSettings, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 558, 200, 34));
         pnlSideBar.add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 690, 188, 10));
 
         lblLogOutIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Logout.png"))); // NOI18N
@@ -297,7 +297,6 @@ public class Notifications extends javax.swing.JFrame {
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparatorHeader;
-    private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JLabel lblAidRequestIcon;
     private javax.swing.JLabel lblAllocationIcon;
     private javax.swing.JLabel lblAvatar;
@@ -331,6 +330,7 @@ public class Notifications extends javax.swing.JFrame {
     private javax.swing.JToggleButton tglAllocation;
     private javax.swing.JToggleButton tglDashboard;
     private javax.swing.JToggleButton tglDonations;
+    private javax.swing.JToggleButton tglIncident;
     private javax.swing.JToggleButton tglInventory;
     private javax.swing.JToggleButton tglLogOut;
     private javax.swing.JToggleButton tglProfileSettings;
@@ -343,12 +343,44 @@ public class Notifications extends javax.swing.JFrame {
         return pnlNotificationList;
     }
 
-    public void addMarkAllReadListener(java.awt.event.ActionListener listener) {
-        btnMarkAllRead.addActionListener(listener);
+    public javax.swing.JPanel getNotificationCardPanel() {
+        return pnlCard;
     }
 
-    public void addFiltersListener(java.awt.event.ActionListener listener) {
-        btnFilters.addActionListener(listener);
+    public javax.swing.JPanel getSideBarPanel() {
+        return pnlSideBar;
+    }
+
+    public javax.swing.JPanel getTopBarPanel() {
+        return pnlTopBar;
+    }
+
+    public javax.swing.JButton getMarkAllReadButton() {
+        return btnMarkAllRead;
+    }
+
+    public javax.swing.JButton getFiltersButton() {
+        return btnFilters;
+    }
+
+    public javax.swing.JLabel getFiltersIcon() {
+        return jLabel2;
+    }
+
+    public javax.swing.JTextField getSearchField() {
+        return txtSearch;
+    }
+
+    public javax.swing.JLabel getSearchIcon() {
+        return jLabel1;
+    }
+
+    public javax.swing.JButton getBellButton() {
+        return btnBell;
+    }
+
+    public javax.swing.JLabel getBellIcon() {
+        return lblBellIcon;
     }
 
     public javax.swing.JLabel getBadgeCountLabel() {
@@ -358,19 +390,81 @@ public class Notifications extends javax.swing.JFrame {
     public javax.swing.JLabel getBadgeBackgroundLabel() {
         return lblBadgeBg;
     }
-        public javax.swing.JPanel getNotificationCardPanel() {
-        return pnlCard;
+
+    public javax.swing.JLabel getAvatarLabel() {
+        return lblAvatar;
     }
 
-    public javax.swing.JButton getMarkAllReadButton() {
-        return btnMarkAllRead;
-    }
-        public javax.swing.JTextField getSearchField() {
-        return txtSearch;
+    public javax.swing.JLabel getAvatarBackgroundLabel() {
+        return lblUserIcon;
     }
 
-    public javax.swing.JLabel getSearchIcon() {
-        return jLabel1;
+    public javax.swing.JLabel getUserNameLabel() {
+        return lblUserName;
+    }
+
+    public javax.swing.JLabel getUserRoleLabel() {
+        return lblUserRole;
+    }
+
+    public javax.swing.JToggleButton getDashboardButton() {
+        return tglDashboard;
+    }
+
+    public javax.swing.JToggleButton getIncidentButton() {
+        return tglIncident;
+    }
+
+    public javax.swing.JToggleButton getAidRequestButton() {
+        return tglAidRequest;
+    }
+
+    public javax.swing.JToggleButton getInventoryButton() {
+        return tglInventory;
+    }
+
+    public javax.swing.JToggleButton getAllocationButton() {
+        return tglAllocation;
+    }
+
+    public javax.swing.JToggleButton getSheltersButton() {
+        return tglShelters;
+    }
+
+    public javax.swing.JToggleButton getVolunteersButton() {
+        return tglVolunteers;
+    }
+
+    public javax.swing.JToggleButton getDonationsButton() {
+        return tglDonations;
+    }
+
+    public javax.swing.JToggleButton getReportsButton() {
+        return tglReports;
+    }
+
+    public javax.swing.JToggleButton getProfileSettingsButton() {
+        return tglProfileSettings;
+    }
+
+    public javax.swing.JToggleButton getLogOutButton() {
+        return tglLogOut;
+    }
+
+    public javax.swing.JSeparator getProfileSeparator() {
+        return jSeparator1;
+    }
+
+    public void addMarkAllReadListener(java.awt.event.ActionListener listener) {
+        btnMarkAllRead.addActionListener(listener);
+    }
+
+    public void addFiltersListener(java.awt.event.ActionListener listener) {
+        btnFilters.addActionListener(listener);
+    }
+
+    public void addBellListener(java.awt.event.ActionListener listener) {
+        btnBell.addActionListener(listener);
     }
 
     public void addSearchIconClickListener(java.awt.event.MouseListener listener) {
@@ -388,4 +482,52 @@ public class Notifications extends javax.swing.JFrame {
     public void addSearchFocusListener(java.awt.event.FocusListener listener) {
         txtSearch.addFocusListener(listener);
     }
+
+    public void addDashboardListener(java.awt.event.ActionListener listener) {
+        tglDashboard.addActionListener(listener);
+    }
+
+    public void addIncidentListener(java.awt.event.ActionListener listener) {
+        tglIncident.addActionListener(listener);
+    }
+
+    public void addAidRequestListener(java.awt.event.ActionListener listener) {
+        tglAidRequest.addActionListener(listener);
+    }
+
+    public void addInventoryListener(java.awt.event.ActionListener listener) {
+        tglInventory.addActionListener(listener);
+    }
+
+    public void addAllocationListener(java.awt.event.ActionListener listener) {
+        tglAllocation.addActionListener(listener);
+    }
+
+    public void addSheltersListener(java.awt.event.ActionListener listener) {
+        tglShelters.addActionListener(listener);
+    }
+
+    public void addVolunteersListener(java.awt.event.ActionListener listener) {
+        tglVolunteers.addActionListener(listener);
+    }
+
+    public void addDonationsListener(java.awt.event.ActionListener listener) {
+        tglDonations.addActionListener(listener);
+    }
+
+    public void addReportsListener(java.awt.event.ActionListener listener) {
+        tglReports.addActionListener(listener);
+    }
+
+    public void addProfileSettingsListener(java.awt.event.ActionListener listener) {
+        tglProfileSettings.addActionListener(listener);
+    }
+
+    public void addLogOutListener(java.awt.event.ActionListener listener) {
+        tglLogOut.addActionListener(listener);
+    }
+        public javax.swing.JLabel getLogoLabel() {
+        return lblLogo;
+    }
+
 }

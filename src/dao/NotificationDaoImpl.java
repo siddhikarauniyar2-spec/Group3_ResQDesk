@@ -9,6 +9,7 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 import model.Notification;
+import model.NotificationAccount;
 
 public class NotificationDaoImpl implements NotificationDao {
 
@@ -29,6 +30,9 @@ public class NotificationDaoImpl implements NotificationDao {
 
     private static final String MARK_ALL_AS_READ_SQL
             = "UPDATE notifications SET is_read = TRUE WHERE user_id = ? AND is_read = FALSE";
+
+    private static final String SELECT_ACCOUNT_SQL
+            = "SELECT id, name, role FROM users WHERE id = ?";
 
     private final DatabaseConnection databaseConnection;
 
@@ -127,6 +131,28 @@ public class NotificationDaoImpl implements NotificationDao {
         }
     }
 
+    @Override
+    public NotificationAccount findAccount(int userId) throws SQLException {
+        try (Connection connection = getConnection();
+             PreparedStatement statement
+                     = connection.prepareStatement(SELECT_ACCOUNT_SQL)) {
+
+            statement.setInt(1, userId);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (!resultSet.next()) {
+                    return null;
+                }
+
+                NotificationAccount account = new NotificationAccount();
+                account.setUserId(resultSet.getInt("id"));
+                account.setName(resultSet.getString("name"));
+                account.setRole(resultSet.getString("role"));
+                return account;
+            }
+        }
+    }
+
     private Connection getConnection() throws SQLException {
         Connection connection = databaseConnection.openConnection();
         if (connection == null) {
@@ -134,4 +160,4 @@ public class NotificationDaoImpl implements NotificationDao {
         }
         return connection;
     }
-}   
+}
