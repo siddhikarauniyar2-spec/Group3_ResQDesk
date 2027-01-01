@@ -8,9 +8,13 @@ CREATE TABLE IF NOT EXISTS `volunteers` (
   `user_id` int NOT NULL,
   `phone` varchar(20) NOT NULL,
   `location` varchar(255) NOT NULL,
+  `registration_status` enum('PENDING','APPROVED') NOT NULL DEFAULT 'PENDING',
+  `approved_by` int DEFAULT NULL,
+  `approved_at` datetime DEFAULT NULL,
   PRIMARY KEY (`volunteer_id`),
   UNIQUE KEY `uq_volunteers_user_id` (`user_id`),
-  CONSTRAINT `fk_volunteers_users` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+  CONSTRAINT `fk_volunteers_users` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `fk_volunteers_approved_by` FOREIGN KEY (`approved_by`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE IF NOT EXISTS `skills` (

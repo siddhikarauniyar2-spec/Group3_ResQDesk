@@ -1,10 +1,14 @@
 package controller;
 
+import com.formdev.flatlaf.extras.FlatSVGIcon;
+import com.formdev.flatlaf.util.HiDPIUtils;
 import dao.SkillsAvailabilityDao;
 import dao.VolunteerDao;
 import java.awt.AlphaComposite;
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.Container;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -25,9 +29,10 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.geom.AffineTransform;
-import java.awt.geom.Area;
+import java.awt.geom.Ellipse2D;
+import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
+import java.awt.image.BaseMultiResolutionImage;
 import java.awt.image.BufferedImage;
 import java.net.URL;
 import java.sql.SQLException;
@@ -78,6 +83,7 @@ import javax.swing.plaf.basic.BasicLabelUI;
 import javax.swing.plaf.basic.BasicPopupMenuUI;
 import javax.swing.plaf.basic.BasicRadioButtonMenuItemUI;
 import javax.swing.plaf.basic.BasicScrollBarUI;
+import javax.swing.plaf.basic.BasicScrollPaneUI;
 import javax.swing.plaf.basic.BasicSeparatorUI;
 import javax.swing.plaf.basic.BasicTextFieldUI;
 import javax.swing.text.JTextComponent;
@@ -100,6 +106,8 @@ public class SkillsAvailabilityController {
             = Logger.getLogger(SkillsAvailabilityController.class.getName());
 
     private static final String CONTROLLER_PROPERTY = "resqdesk.controller";
+    private static final String WINDOW_TITLE
+            = "ResQDesk - Disaster Relief Resource Management";
     private static final String OTHER_SKILL_HINT = "Type another skill and press Enter";
     private static final String SEARCH_HINT = "Search...";
     private static final int MAX_SKILL_LENGTH = 100;
@@ -115,33 +123,54 @@ public class SkillsAvailabilityController {
     private static final int SKILL_BUTTON_MIN_WIDTH = 95;
     private static final int SKILL_BUTTON_PADDING = 50;
 
+    private static final String IMAGE_FOLDER = "/images/";
+    private static final String SVG_FOLDER = "/images/svg/";
+    /** The logo of the Design View with two and three times as many pixels. */
+    private static final String[] LARGER_LOGOS
+            = {"ResQDesk_White_320x294.png", "ResQDesk_White_480x441.png"};
+
     private static final Color TEXT_COLOR = new Color(33, 33, 33);
     private static final Color FILTERS_COLOR = new Color(50, 60, 55);
     private static final Color HINT_COLOR = new Color(130, 140, 135);
     private static final Color INFO_COLOR = new Color(110, 120, 115);
+    /** The grey of the icons in the design, also for the small descriptions on the cards. */
+    private static final Color MUTED_COLOR = new Color(0x647069);
     private static final Color SUCCESS_COLOR = new Color(27, 99, 56);
     private static final Color ERROR_COLOR = new Color(185, 28, 28);
 
     private static final Color PRIMARY_COLOR = new Color(0x195B40);
-    private static final Color LIGHT_GREEN = new Color(0xDEF0D8);
+    private static final Color LIGHT_GREEN = new Color(0xDEF3D6);
+    /** The text of a selected skill, day or time. The tick in the design has this color. */
+    private static final Color SELECTED_TEXT_COLOR = new Color(0x1E692D);
     private static final Color GREEN_LINE = new Color(0x6D9E72);
     private static final Color LINE_COLOR = new Color(0xD1D5DB);
-    private static final Color CARD_LINE_COLOR = new Color(0xDDE4DB);
+    private static final Color CARD_LINE_COLOR = new Color(0xD2DCD4);
     private static final Color FIELD_COLOR = new Color(0xFAFCF9);
     private static final Color HOVER_COLOR = new Color(0xEDF4EC);
     private static final Color DISABLED_COLOR = new Color(0xEEF1EE);
     private static final Color DISABLED_TEXT_COLOR = new Color(0x7A857E);
-    private static final Color SIDEBAR_TEXT_COLOR = new Color(0x414B46);
+    private static final Color DISABLED_ICON_COLOR = new Color(0xA9B2AC);
+    private static final Color SCROLL_COLOR = new Color(0xC9D2CB);
+    private static final Color SCROLL_HOVER_COLOR = new Color(0x9FACA3);
+    private static final Color AVATAR_COLOR = new Color(0xE8F4DE);
+    private static final Color AVATAR_LINE_COLOR = new Color(0x5CAE42);
     private static final Color BADGE_COLOR = new Color(0xEA2E2E);
     private static final String FONT_NAME = "Segoe UI";
-    private static final int CARD_ARC = 18;
-    private static final int CONTROL_ARC = 12;
-    private static final int SIDEBAR_ICON_SIZE = 24;
-    private static final int BADGE_HEIGHT = 18;
-    /** The badge grows to the left from here, so it never reaches the avatar. */
-    private static final int BADGE_RIGHT_LIMIT = 882;
-    private static final int BADGE_LEFT = 856;
-    private static final int BADGE_TOP = 11;
+    private static final int CARD_ARC = 24;
+    private static final int CONTROL_ARC = 16;
+    private static final int SCROLL_BAR_WIDTH = 10;
+    /** For the sidebar, the search field and the Filters button. */
+    private static final int SMALL_ICON_SIZE = 18;
+    private static final int BELL_ICON_SIZE = 22;
+    private static final int CONTROL_ICON_INSET = 11;
+    private static final int ICON_TEXT_GAP = 5;
+    private static final int SIDEBAR_ICON_INSET = 12;
+    private static final int SIDEBAR_TEXT_INSET = 42;
+    private static final int AVATAR_SIZE = 34;
+    private static final int BADGE_HEIGHT = 16;
+    /** From the middle of the bell to the middle of the badge, to the right and up. */
+    private static final int BADGE_OFFSET = 11;
+    private static final int BADGE_AVATAR_GAP = 2;
     private static final int MAX_SHOWN_COUNT = 99;
     /**
      * DEMONSTRATION VALUE ONLY, not a real number of unread notifications. It is shown only
@@ -149,13 +178,14 @@ public class SkillsAvailabilityController {
      * not even when reading the real count fails.
      */
     private static final int DEMONSTRATION_COUNT = 3;
-    private static final String TICK_PATH = "/images/Tick-Vector.png";
+    private static final String TICK_SVG = "tickicon.svg";
+    private static final String TICK_PNG = "Tick-Vector.png";
     private static final int TICK_WIDTH = 10;
     private static final int PILL_ARC = 30;
 
-    private static final String NOT_REGISTERED_MESSAGE
-            = "You do not have a volunteer profile yet. Ask a coordinator to register "
-            + "you, then open this page again.";
+    private static final String INCOMPLETE_PROFILE_MESSAGE
+            = "Please save a valid Nepal mobile number and your location in Profile & Settings "
+            + "before saving your skills and availability.";
     private static final String LOAD_FAILED_MESSAGE
             = "Your skills and availability could not be loaded. "
             + "Close this page and open it again.";
@@ -184,8 +214,10 @@ public class SkillsAvailabilityController {
     /** The connection to the other modules, or null while they are not merged. */
     private final ScreenLinks screenLinks;
 
-    /** Loaded once for all toggles. It is null when the image is missing. */
-    private final Icon tickIcon = loadTickIcon();
+    /** Loaded once for all toggles and for the Filters popup, never while they are painted. */
+    private final BoxIcon tickIcon = createTickIcon();
+    private final BoxIcon disabledTickIcon = tickIcon.inColor(DISABLED_TEXT_COLOR);
+    private final List<SidebarEntry> sidebarEntries = new ArrayList<>();
 
     /** The buttons designed in NetBeans, by toKey() of the name each has in the database. */
     private final Map<String, JToggleButton> skillButtons = new LinkedHashMap<>();
@@ -219,15 +251,21 @@ public class SkillsAvailabilityController {
     private int badgeRequest;
 
     private boolean opening;
+    /** False while the options are locked: nothing is loaded, or the profile is incomplete. */
     private boolean profileReady;
+    /** The account is valid, but not its phone or location. Only saving is locked. */
+    private boolean profileIncomplete;
     private boolean saving;
-    /** Why the page is locked for the signed-in user, or null. */
+    /** Why this account may not use the page at all, or null. */
     private String pageRefusal;
     /** The result of a save that finished after its screen was closed, or null. */
     private String lateMessage;
     private Color lateColor;
 
-    /** For use without the other modules: hidden badge, no navigation. */
+    /**
+     * For use without the other modules: a demonstration badge, and a warning instead of every
+     * other screen.
+     */
     public SkillsAvailabilityController(int volunteerUserId, SkillsNAvaibality view,
                                         VolunteerDao volunteerDAO,
                                         SkillsAvailabilityDao skillsDAO) {
@@ -259,6 +297,9 @@ public class SkillsAvailabilityController {
         claimView();
 
         // Step 2: create and prepare everything the listeners use.
+        view.setTitle(WINDOW_TITLE);
+        styleFonts(view.getContentPane());
+        styleLogo();
         collectDesignedButtons();
         lblSkillsEmpty = createSkillsEmptyLabel();
         pnlSkillsFlow = createSkillsArea();
@@ -268,7 +309,7 @@ public class SkillsAvailabilityController {
         // The window's X button goes through close(), like every other way of closing.
         view.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
         styleTopBar();
-        styleSidebar(view.getSkillsNavigationButton());
+        styleSidebar();
         styleCards();
         view.getUserNameLabel().putClientProperty("html.disable", Boolean.TRUE);
         applySkillFilter();
@@ -397,125 +438,142 @@ public class SkillsAvailabilityController {
         JOptionPane.showMessageDialog(null, message, "ResQDesk", JOptionPane.ERROR_MESSAGE);
     }
 
-    // ----- Styling: top bar, sidebar and cards -----
+    // ----- Styling: fonts, top bar, sidebar and cards -----
+
+    /** The texts of the GUI Builder keep their style and size. All get the same font. */
+    private void styleFonts(Container container) {
+        for (Component component : container.getComponents()) {
+            Font font = component.getFont();
+            component.setFont(createFont(font.getStyle(), font.getSize()));
+            if (component instanceof Container) {
+                styleFonts((Container) component);
+            }
+        }
+    }
+
+    /**
+     * On Windows, Java draws letters only in whole pixel sizes, but it keeps the exact
+     * distance between them. With 125 percent scaling, size 13 is 16.25 pixels: the letters
+     * would be drawn with 16 and stand too far apart. The nearest whole size prevents that.
+     * Without scaling, nothing changes.
+     */
+    private Font createFont(int style, int size) {
+        Font font = new Font(FONT_NAME, style, size);
+        double scale = view.getGraphicsConfiguration()
+                .getDefaultTransform().getScaleY();
+        long pixels = Math.round(size * scale);
+        // A very small addition, because Java cuts off the decimals.
+        return pixels == size * scale
+                ? font : font.deriveFont((float) ((pixels + 0.01) / scale));
+    }
 
     private void styleTopBar() {
         JPanel topBar = view.getTopBarPanel();
-        styleField(view.getSearchField(), new Insets(6, 36, 6, 10));
+        JTextField searchField = view.getSearchField();
+        styleField(searchField, new Insets(6, 36, 6, 10));
+        styleControlIcon(view.getSearchIconLabel(), "searchicon.svg", searchField);
 
         JButton filtersButton = view.getFiltersButton();
         place(topBar, filtersButton, 374, 14, 94, 36);
-        styleButton(filtersButton, Color.WHITE, LINE_COLOR, new Insets(0, 34, 0, 8));
-        for (Component component : topBar.getComponents()) {
-            // The icon has no name of its own here: it is the label inside the button.
-            if (component instanceof JLabel
-                    && filtersButton.getBounds().contains(component.getBounds())) {
-                place(topBar, component, 386, 23, 18, 18);
-            }
-        }
+        styleButton(filtersButton, Color.WHITE, LINE_COLOR, new Insets(0, 32, 0, 6));
+        styleControlIcon(view.getFiltersIconLabel(), "filters.svg", filtersButton);
 
         JButton bell = view.getNotificationsButton();
+        bell.setIcon(createIcon("iconamoon_notification.svg", bell.getIcon(), BELL_ICON_SIZE));
         styleButton(bell, Color.WHITE, null, new Insets(0, 0, 0, 0));
         bell.setToolTipText("Notifications");
 
         JLabel avatar = view.getAvatarLabel();
-        avatar.setUI(new RoundedLabelUI(GREEN_LINE));
+        avatar.setUI(new RoundedLabelUI(AVATAR_LINE_COLOR));
         avatar.setOpaque(false);
-        avatar.setBackground(LIGHT_GREEN);
+        avatar.setBackground(AVATAR_COLOR);
         avatar.setForeground(PRIMARY_COLOR);
+        placeInMiddle(topBar, avatar, avatar.getBounds(), AVATAR_SIZE);
 
         JLabel badge = view.getBadgeCountLabel();
         badge.setUI(new RoundedLabelUI(null));
         badge.setOpaque(false);
-        badge.setHorizontalAlignment(SwingConstants.CENTER);
         badge.setVisible(false);
 
+        view.getUserNameLabel().setUI(new FittedLabelUI());
         place(topBar, view.getUserNameLabel(), 930, 14, 124, 18);
         place(topBar, view.getUserRoleLabel(), 930, 32, 124, 16);
     }
 
-    /** The active item belongs to this screen. It does not depend on the last click. */
-    private void styleSidebar(JToggleButton activeItem) {
-        JPanel sidebar = view.getSidebarPanel();
-        for (Component component : sidebar.getComponents()) {
-            if (component instanceof JToggleButton) {
-                JToggleButton item = (JToggleButton) component;
-                boolean active = item == activeItem;
-                item.setFont(new Font(FONT_NAME, active ? Font.BOLD : Font.PLAIN, 13));
-                item.setForeground(active ? Color.WHITE : SIDEBAR_TEXT_COLOR);
-                item.setHorizontalAlignment(SwingConstants.LEFT);
-                styleButton(item, active ? PRIMARY_COLOR : Color.WHITE, null,
-                        new Insets(0, 46, 0, 6));
-                item.setSelected(active);
-                styleSidebarIcon(sidebar, item, active);
-            } else if (component instanceof JSeparator) {
-                ((JSeparator) component).setUI(new BasicSeparatorUI());
+    /** Puts an icon into the left end of a control, in the middle of its height. */
+    private void styleControlIcon(JLabel iconLabel, String svgFile, JComponent control) {
+        styleIconLabel(iconLabel, createIcon(svgFile, iconLabel.getIcon(), SMALL_ICON_SIZE));
+        placeInMiddle(view.getTopBarPanel(), iconLabel, new Rectangle(
+                control.getX() + CONTROL_ICON_INSET, control.getY(),
+                SMALL_ICON_SIZE, control.getHeight()), SMALL_ICON_SIZE);
+    }
+
+    private static void styleIconLabel(JLabel iconLabel, BoxIcon icon) {
+        iconLabel.setText(null);
+        iconLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        iconLabel.setIcon(icon);
+        iconLabel.setDisabledIcon(icon.inColor(DISABLED_ICON_COLOR));
+    }
+
+    private void styleSidebar() {
+        for (Component component : view.getSidebarPanel().getComponents()) {
+            if (component instanceof JSeparator) {
+                ((JSeparator) component).setUI(new LineUI());
                 component.setForeground(CARD_LINE_COLOR);
-                component.setBackground(Color.WHITE);
             }
         }
+
+        addSidebarEntry(view.getHomeNavigationButton(), "home.svg");
+        addSidebarEntry(view.getSkillsNavigationButton(), "skills-availability.svg");
+        addSidebarEntry(view.getNotificationsNavigationButton(), "iconamoon_notification.svg");
+        addSidebarEntry(view.getProfileSettingsNavigationButton(), "profilensettings.svg");
+        addSidebarEntry(view.getLogOutNavigationButton(), "logout.svg");
+        showActiveEntry();
     }
 
-    /** Puts the icon of an item in the same column as all other icons, white when active. */
-    private void styleSidebarIcon(JPanel sidebar, JToggleButton item, boolean active) {
-        for (Component component : sidebar.getComponents()) {
-            int middle = component.getY() + component.getHeight() / 2;
-            if (component instanceof JLabel && middle > item.getY()
-                    && middle < item.getY() + item.getHeight()) {
-                JLabel iconLabel = (JLabel) component;
-                iconLabel.setText(null);
-                iconLabel.setHorizontalAlignment(SwingConstants.CENTER);
-                iconLabel.setIcon(fitIcon(iconLabel.getIcon(), active));
-                place(sidebar, iconLabel, item.getX() + 13,
-                        item.getY() + (item.getHeight() - SIDEBAR_ICON_SIZE) / 2,
-                        SIDEBAR_ICON_SIZE, SIDEBAR_ICON_SIZE);
+    /** The button keeps its designed place. Its icon goes into the same column as all others. */
+    private void addSidebarEntry(JToggleButton button, String svgFile) {
+        button.setHorizontalAlignment(SwingConstants.LEFT);
+        styleButton(button, Color.WHITE, null, new Insets(0, SIDEBAR_TEXT_INSET, 0, 6));
+
+        JLabel iconLabel = findSidebarIcon(button);
+        BoxIcon icon = createIcon(
+                svgFile, iconLabel == null ? null : iconLabel.getIcon(), SMALL_ICON_SIZE);
+        if (iconLabel != null) {
+            styleIconLabel(iconLabel, icon);
+            placeInMiddle(view.getSidebarPanel(), iconLabel, new Rectangle(
+                    button.getX() + SIDEBAR_ICON_INSET, button.getY(),
+                    SMALL_ICON_SIZE, button.getHeight()), SMALL_ICON_SIZE);
+        }
+        sidebarEntries.add(new SidebarEntry(button, iconLabel,
+                icon.inColor(MUTED_COLOR), icon.inColor(Color.WHITE)));
+    }
+
+    /** The icon of a button is the label that lies on it. The logo is never an icon. */
+    private JLabel findSidebarIcon(JToggleButton button) {
+        for (Component component : view.getSidebarPanel().getComponents()) {
+            Rectangle bounds = component.getBounds();
+            if (component instanceof JLabel && component != view.getLogoLabel()
+                    && button.getBounds().contains(bounds.getCenterX(), bounds.getCenterY())) {
+                return (JLabel) component;
             }
         }
+        return null;
     }
 
-    /** The original icon, made smaller if it is too big, and white for the active item. */
-    private static Icon fitIcon(Icon original, boolean white) {
-        if (original == null || original.getIconWidth() <= 0 || original.getIconHeight() <= 0) {
-            return original;
-        }
-        double scale = Math.min(1.0, (double) SIDEBAR_ICON_SIZE
-                / Math.max(original.getIconWidth(), original.getIconHeight()));
-        if (!white && scale == 1.0) {
-            return original;
-        }
-
-        int width = Math.max(1, (int) Math.round(original.getIconWidth() * scale));
-        int height = Math.max(1, (int) Math.round(original.getIconHeight() * scale));
-        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
-        Graphics2D graphics = image.createGraphics();
-        graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
-                RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-        AffineTransform normal = graphics.getTransform();
-        graphics.scale(scale, scale);
-        original.paintIcon(null, graphics, 0, 0);
-        if (white) {
-            // SrcAtop changes only the pixels of the icon and keeps their transparency.
-            graphics.setTransform(normal);
-            graphics.setComposite(AlphaComposite.SrcAtop);
-            graphics.setColor(Color.WHITE);
-            graphics.fillRect(0, 0, width, height);
-        }
-        graphics.dispose();
-        return new ImageIcon(image);
-    }
-
-    private void styleCard(JPanel card) {
+    /** The card itself is not opaque, so its corners show the page behind it. */
+    private static void styleCard(JPanel card) {
+        card.setOpaque(false);
         card.setBackground(Color.WHITE);
-        card.setBorder(new RoundedBorder(CARD_LINE_COLOR, CARD_ARC, new Insets(0, 0, 0, 0)));
+        card.setBorder(new RoundedBorder(
+                true, CARD_LINE_COLOR, CARD_ARC, new Insets(0, 0, 0, 0)));
     }
 
     /** Without its own UI, Nimbus would paint a grey edge around the white popup. */
     private static void stylePopup(JPopupMenu popup) {
         popup.setUI(new BasicPopupMenuUI());
         popup.setBackground(Color.WHITE);
-        popup.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(LINE_COLOR),
-                BorderFactory.createEmptyBorder(6, 6, 6, 6)));
+        popup.setBorder(new RoundedBorder(false, LINE_COLOR, 0, new Insets(7, 7, 7, 7)));
     }
 
     /** No button should look chosen before the user has done anything. */
@@ -547,7 +605,7 @@ public class SkillsAvailabilityController {
         field.setDisabledTextColor(DISABLED_TEXT_COLOR);
         field.setSelectionColor(LIGHT_GREEN);
         field.setSelectedTextColor(TEXT_COLOR);
-        field.setBorder(new RoundedBorder(LINE_COLOR, CONTROL_ARC, padding));
+        field.setBorder(new RoundedBorder(false, LINE_COLOR, CONTROL_ARC, padding));
     }
 
     /** Nimbus keeps the keyboard actions in its own UI, so they are copied to the new one. */
@@ -572,7 +630,87 @@ public class SkillsAvailabilityController {
         panel.revalidate();
     }
 
-    // ----- Notification badge and navigation -----
+    /** Places a square component in the middle of the area. */
+    private static void placeInMiddle(JPanel panel, Component component, Rectangle area,
+                                      int size) {
+        place(panel, component, area.x + (area.width - size) / 2,
+                area.y + (area.height - size) / 2, size, size);
+    }
+
+    // ----- Icons and logo -----
+
+    /**
+     * Loads the SVG. When it is missing or damaged, the PNG of the Design View is shown
+     * instead, and without a PNG a neutral symbol. pngIcon can be null.
+     */
+    private static BoxIcon createIcon(String svgFile, Icon pngIcon, int size) {
+        Icon source = loadSvg(svgFile);
+        if (source == null) {
+            LOGGER.log(Level.WARNING, "SVG icon missing or damaged: {0}{1}",
+                    new Object[]{SVG_FOLDER, svgFile});
+            source = isUsable(pngIcon) ? pngIcon : new NeutralIcon();
+        }
+        return new BoxIcon(source, size, null);
+    }
+
+    /** Null when the file cannot be used. FlatLaf itself would paint a red box then. */
+    private static FlatSVGIcon loadSvg(String fileName) {
+        URL url = SkillsAvailabilityController.class.getResource(SVG_FOLDER + fileName);
+        if (url == null) {
+            return null;
+        }
+        try {
+            FlatSVGIcon icon = new FlatSVGIcon(url);
+            return icon.hasFound() && isUsable(icon) ? icon : null;
+        } catch (RuntimeException | LinkageError e) {
+            // A LinkageError means that a library is missing in the folder lib.
+            LOGGER.log(Level.WARNING, "Could not read the SVG icon " + fileName, e);
+            return null;
+        }
+    }
+
+    /** Null when the file does not exist. */
+    private static ImageIcon loadPng(String fileName) {
+        URL url = SkillsAvailabilityController.class.getResource(IMAGE_FOLDER + fileName);
+        return url == null ? null : new ImageIcon(url);
+    }
+
+    private static boolean isUsable(Icon icon) {
+        return icon != null && icon.getIconWidth() > 0 && icon.getIconHeight() > 0;
+    }
+
+    /** The label keeps its place and size. The small logo stays in use without larger ones. */
+    private void styleLogo() {
+        JLabel logo = view.getLogoLabel();
+        List<Image> pictures = new ArrayList<>();
+        if (logo.getIcon() instanceof ImageIcon && isUsable(logo.getIcon())) {
+            pictures.add(((ImageIcon) logo.getIcon()).getImage());
+        }
+        for (String fileName : LARGER_LOGOS) {
+            ImageIcon larger = loadPng(fileName);
+            if (isUsable(larger)) {
+                pictures.add(larger.getImage());
+            } else {
+                LOGGER.log(Level.WARNING, "Logo missing or damaged: {0}{1}",
+                        new Object[]{IMAGE_FOLDER, fileName});
+            }
+        }
+        if (!pictures.isEmpty()) {
+            logo.setIcon(new LogoIcon(
+                    new BaseMultiResolutionImage(pictures.toArray(new Image[0])),
+                    logo.getWidth(), logo.getHeight()));
+        }
+    }
+
+    /** The tick is smaller than the space it has on a button, so its vector is enlarged. */
+    private static BoxIcon createTickIcon() {
+        FlatSVGIcon tick = loadSvg(TICK_SVG);
+        return tick == null ? createIcon(TICK_SVG, loadPng(TICK_PNG), TICK_WIDTH)
+                : new BoxIcon(tick.derive((float) TICK_WIDTH / tick.getIconWidth()),
+                        TICK_WIDTH, null);
+    }
+
+    // ----- Notification badge -----
 
     /**
      * A locked screen shows no count and never asks for it. Opening it again checks the role
@@ -602,18 +740,20 @@ public class SkillsAvailabilityController {
         String text = count == null ? "?"
                 : count > MAX_SHOWN_COUNT ? MAX_SHOWN_COUNT + "+" : String.valueOf(count);
         int textWidth = badge.getFontMetrics(badge.getFont()).stringWidth(text);
-        int width = Math.max(BADGE_HEIGHT, textWidth + 10);
-        if (text.length() == 1) {
-            width = BADGE_HEIGHT;
-        }
+        // One digit gives a circle. A wider badge grows to the left, never into the avatar.
+        int width = text.length() == 1 ? BADGE_HEIGHT : Math.max(BADGE_HEIGHT, textWidth + 8);
+        Rectangle bell = view.getNotificationsButton().getBounds();
+        int left = bell.x + bell.width / 2 + BADGE_OFFSET - BADGE_HEIGHT / 2;
+        int top = bell.y + bell.height / 2 - BADGE_OFFSET - BADGE_HEIGHT / 2;
+        int rightLimit = view.getAvatarLabel().getX() - BADGE_AVATAR_GAP;
 
         badge.setText(text);
         badge.setBackground(count == null ? DISABLED_TEXT_COLOR : BADGE_COLOR);
         view.getNotificationsButton().setToolTipText(count == null
                 ? "The number of unread notifications could not be read."
                 : "Notifications: " + count + " unread");
-        place(view.getTopBarPanel(), badge, Math.min(BADGE_LEFT, BADGE_RIGHT_LIMIT - width),
-                BADGE_TOP, width, BADGE_HEIGHT);
+        place(view.getTopBarPanel(), badge,
+                Math.min(left, rightLimit - width), top, width, BADGE_HEIGHT);
         badge.setVisible(count == null || count > 0);
     }
 
@@ -624,22 +764,120 @@ public class SkillsAvailabilityController {
         view.getNotificationsButton().setToolTipText("Notifications");
     }
 
-    /** A destination that is not available yet does nothing. This screen simply stays open. */
-    private void openScreen(ScreenLinks.Screen screen) {
-        styleSidebarSelection();
-        if (screenLinks != null) {
-            screenLinks.openScreen(
-                    screen, volunteerUserId, new ReturnCallback(screenSession));
+    // ----- Navigation -----
+
+    /**
+     * Makes exactly one entry of the sidebar dark green with white text and a white icon, and
+     * gives all others their normal look.
+     */
+    private void selectEntry(JToggleButton active) {
+        for (SidebarEntry entry : sidebarEntries) {
+            boolean selected = entry.button == active;
+            entry.button.setSelected(selected);
+            entry.button.setBackground(selected ? PRIMARY_COLOR : Color.WHITE);
+            entry.button.setForeground(selected ? Color.WHITE : TEXT_COLOR);
+            entry.button.setFont(createFont(selected ? Font.BOLD : Font.PLAIN, 13));
+            if (entry.iconLabel != null) {
+                entry.iconLabel.setIcon(selected ? entry.activeIcon : entry.icon);
+            }
         }
     }
 
-    /** A click on a sidebar item selects it. Only the item of this screen stays selected. */
-    private void styleSidebarSelection() {
-        for (Component component : view.getSidebarPanel().getComponents()) {
-            if (component instanceof JToggleButton) {
-                ((JToggleButton) component).setSelected(
-                        component == view.getSkillsNavigationButton());
+    /** The active entry belongs to this screen. It does not depend on the last click. */
+    private void showActiveEntry() {
+        selectEntry(view.getSkillsNavigationButton());
+    }
+
+    /** clicked is null for the bell, because the bell is not an entry of the sidebar. */
+    private void openScreen(ScreenLinks.Screen screen, JToggleButton clicked) {
+        int session = screenSession;
+        if (clicked != null) {
+            selectEntry(clicked);
+        }
+        NavigationProblem problem = requestScreen(screen);
+
+        // The clicked entry stays green while the warning is open. After OK, or when the
+        // other screen is open, the entry of this screen is the active one again.
+        if (problem != null && session == screenSession && view.isVisible()) {
+            showNavigationProblem(problem, getScreenName(screen, clicked));
+        }
+        showActiveEntry();
+    }
+
+    /** Returns null when the screen was opened, otherwise the reason why it was not. */
+    private NavigationProblem requestScreen(ScreenLinks.Screen screen) {
+        if (screenLinks == null) {
+            return NavigationProblem.NOT_CONFIGURED;
+        }
+
+        showRequest();
+        try {
+            if (screenLinks.openScreen(
+                    screen, volunteerUserId, new ReturnCallback(screenSession))) {
+                return null;
             }
+            // When this account has lost its role, a missing connection is not the known
+            // reason. Logging out needs no role.
+            return pageRefusal != null && screen != ScreenLinks.Screen.LOG_OUT
+                    ? NavigationProblem.ACCESS_DENIED : NavigationProblem.NOT_CONNECTED;
+        } catch (SecurityException e) {
+            LOGGER.log(Level.WARNING, "The navigation service refused " + screen, e);
+            return NavigationProblem.ACCESS_DENIED;
+        } catch (RuntimeException | LinkageError e) {
+            LOGGER.log(Level.SEVERE, "Could not open " + screen, e);
+            return NavigationProblem.FAILED;
+        } finally {
+            view.getRootPane().setCursor(null);
+        }
+    }
+
+    /**
+     * The request runs in this click event, so the sidebar is painted at once. Otherwise the
+     * change would only be painted when the request is already finished.
+     */
+    private void showRequest() {
+        view.getRootPane().setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        JPanel sidebar = view.getSidebarPanel();
+        sidebar.paintImmediately(0, 0, sidebar.getWidth(), sidebar.getHeight());
+    }
+
+    private static String getScreenName(ScreenLinks.Screen screen, JToggleButton clicked) {
+        if (screen == ScreenLinks.Screen.LOG_OUT) {
+            return "Log Out";
+        }
+        return "The " + (clicked == null ? "Notifications" : clicked.getText().trim())
+                + " screen";
+    }
+
+    private void showNavigationProblem(NavigationProblem problem, String screenName) {
+        LOGGER.log(Level.INFO, "{0} was not opened: {1}", new Object[]{screenName, problem});
+        // The spaces keep the last letter of a line complete, also with Windows scaling.
+        String text = String.format(problem.message, screenName).replace("\n", " \n") + " ";
+        JOptionPane.showMessageDialog(view, text, problem.title, JOptionPane.WARNING_MESSAGE);
+    }
+
+    /** Why another screen was not opened. %s is for example "The Home screen". */
+    private enum NavigationProblem {
+
+        NOT_CONFIGURED("Integration Required",
+                "%s cannot be opened, because Skills & Availability\n"
+                + "is running without the application navigation service."),
+        NOT_CONNECTED("Integration Required",
+                "%s is not connected to Skills & Availability yet.\n"
+                + "Connect its Controller through the application navigation service."),
+        ACCESS_DENIED("Access Denied",
+                "%s was not opened, because your account does not have\n"
+                + "permission or your session has ended. Please log in again."),
+        FAILED("Navigation Failed",
+                "%s could not be opened because of an unexpected error.\n"
+                + "Please try again.");
+
+        private final String title;
+        private final String message;
+
+        NavigationProblem(String title, String message) {
+            this.title = title;
+            this.message = message;
         }
     }
 
@@ -660,7 +898,12 @@ public class SkillsAvailabilityController {
             if (!SwingUtilities.isEventDispatchThread()) {
                 SwingUtilities.invokeLater(this);
             } else if (session == screenSession && view.isVisible()) {
+                showActiveEntry();
                 refreshUnreadCount();
+                if (profileIncomplete) {
+                    // The user may have completed it in Profile & Settings just now.
+                    loadSelections();
+                }
             }
         }
     }
@@ -688,37 +931,31 @@ public class SkillsAvailabilityController {
         stylePrimaryButton(view.getSaveChangesButton());
     }
 
-    /** Some designed texts start with a tab, which would move them to the right. */
+    /**
+     * Some designed texts start with a tab, which would move them to the right. The texts that
+     * are not bold are descriptions. As in the design, all of them look the same.
+     */
     private void styleCardLabels(JPanel card) {
         for (Component component : card.getComponents()) {
             if (component instanceof JLabel) {
                 JLabel label = (JLabel) component;
-                label.setFont(new Font(
-                        FONT_NAME, label.getFont().getStyle(), label.getFont().getSize()));
                 label.setText(label.getText() == null ? "" : label.getText().trim());
+                if (!label.getFont().isBold()) {
+                    label.setFont(createFont(Font.PLAIN, 12));
+                    label.setForeground(MUTED_COLOR);
+                }
             }
         }
     }
 
     /** The look follows the selection of the button, so it can never be out of date. */
     private void styleToggle(JToggleButton button) {
-        button.setFont(new Font(FONT_NAME, Font.PLAIN, 13));
-        changeUI(button, new ToggleUI(tickIcon));
+        button.setFont(createFont(Font.PLAIN, 13));
+        changeUI(button, new ToggleUI(tickIcon, disabledTickIcon));
         button.setBackground(Color.WHITE);
         button.setForeground(TEXT_COLOR);
         button.setBorder(BorderFactory.createEmptyBorder(0, 6, 0, 6));
         button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-    }
-
-    /** Without the image the selected colors still show the selection. */
-    private static Icon loadTickIcon() {
-        URL url = SkillsAvailabilityController.class.getResource(TICK_PATH);
-        ImageIcon image = url == null ? null : new ImageIcon(url);
-        if (image == null || image.getIconWidth() <= 0) {
-            LOGGER.log(Level.WARNING, "Image not found: {0}", TICK_PATH);
-            return null;
-        }
-        return new TickIcon(image.getImage(), image.getIconWidth(), image.getIconHeight());
     }
 
     // ----- Runtime components -----
@@ -773,10 +1010,8 @@ public class SkillsAvailabilityController {
         JScrollPane scrollPane = new JScrollPane(flowPanel,
                 ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
                 ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        scrollPane.setBorder(BorderFactory.createEmptyBorder());
-        scrollPane.getViewport().setBackground(Color.WHITE);
         scrollPane.getVerticalScrollBar().setUnitIncrement(SKILLS_ROW_HEIGHT);
-        styleScrollBar(scrollPane);
+        styleScrollPane(scrollPane);
 
         JPanel skillsCard = view.getMySkillsPanel();
         skillsCard.add(scrollPane, new AbsoluteConstraints(20, 100, 448, 218));
@@ -788,7 +1023,7 @@ public class SkillsAvailabilityController {
     /** Lies above the empty skills area, so the Other Skills field below stays usable. */
     private JLabel createSkillsEmptyLabel() {
         JLabel label = new JLabel();
-        label.setFont(new Font(FONT_NAME, Font.PLAIN, 13));
+        label.setFont(createFont(Font.PLAIN, 13));
         label.setForeground(INFO_COLOR);
         label.setVisible(false);
 
@@ -799,7 +1034,7 @@ public class SkillsAvailabilityController {
 
     private JLabel createStatusMessageLabel() {
         JLabel label = new JLabel();
-        label.setFont(new Font(FONT_NAME, Font.PLAIN, 12));
+        label.setFont(createFont(Font.PLAIN, 12));
         label.setVerticalAlignment(SwingConstants.BOTTOM);
 
         JPanel availabilityCard = view.getMyAvailabilityPanel();
@@ -817,8 +1052,12 @@ public class SkillsAvailabilityController {
         button.setText(name);
         button.setToolTipText(DisplayText.wrapped(name, TOOLTIP_WIDTH));
         styleToggle(button);
+        // A long name must not reach the round ends.
+        button.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
 
-        int textWidth = button.getFontMetrics(button.getFont()).stringWidth(name);
+        // Measured on the card, because the new button does not know the screen scaling yet.
+        int textWidth = view.getMySkillsPanel().getFontMetrics(button.getFont())
+                .stringWidth(name);
         int width = Math.max(SKILL_BUTTON_MIN_WIDTH, textWidth + SKILL_BUTTON_PADDING);
         button.setPreferredSize(new Dimension(width, SKILL_BUTTON_HEIGHT));
 
@@ -874,6 +1113,7 @@ public class SkillsAvailabilityController {
     /** Empties and locks the page, so nothing from an earlier opening stays on it. */
     private void clearPage() {
         profileReady = false;
+        profileIncomplete = false;
         removeSkillOptions(false);
         dayOptions.clear();
         timeOptions.clear();
@@ -901,6 +1141,20 @@ public class SkillsAvailabilityController {
         showMessage(message, ERROR_COLOR);
     }
 
+    /**
+     * Locks only the skills and the availability. The account is valid, so the bell, the unread
+     * count and every navigation entry keep working, above all Profile & Settings.
+     */
+    private void askForProfile() {
+        loadRequest++;
+        clearPage();
+        profileIncomplete = true;
+        showMessage(lateMessage == null || lateMessage.contains(INCOMPLETE_PROFILE_MESSAGE)
+                ? INCOMPLETE_PROFILE_MESSAGE
+                : lateMessage + " " + INCOMPLETE_PROFILE_MESSAGE, ERROR_COLOR);
+        lateMessage = null;
+    }
+
     /** Keeps the result of a save that finished while the screen was closed. */
     private void refuseAccessAfterSave(String refusal) {
         refuseAccess(lateMessage == null || lateMessage.contains(refusal)
@@ -919,6 +1173,14 @@ public class SkillsAvailabilityController {
             refuseAccessAfterSave(data.refusal);
             return;
         }
+        if (pageRefusal != null) {
+            pageRefusal = null;
+            refreshUnreadCount();
+        }
+        if (data.profileIncomplete) {
+            askForProfile();
+            return;
+        }
 
         for (Skill skill : data.predefinedSkills) {
             addSkillOption(skill);
@@ -927,10 +1189,6 @@ public class SkillsAvailabilityController {
         matchOptions(data.times, timeButtons, timeOptions);
 
         profileReady = true;
-        if (pageRefusal != null) {
-            pageRefusal = null;
-            refreshUnreadCount();
-        }
         showSelections(data.selections);
         showLoadedMessage();
     }
@@ -1215,7 +1473,7 @@ public class SkillsAvailabilityController {
             JRadioButtonMenuItem item
                     = new JRadioButtonMenuItem(filter.label, filter == skillFilter);
             item.setUI(new FilterItemUI(tickIcon));
-            item.setFont(new Font(FONT_NAME, Font.PLAIN, 13));
+            item.setFont(createFont(Font.PLAIN, 13));
             item.addActionListener(new SkillFilterListener(filter));
             group.add(item);
             popup.add(item);
@@ -1319,9 +1577,12 @@ public class SkillsAvailabilityController {
         } else if (result.refusal != null) {
             refuseAccess(result.saved
                     ? SAVED_MESSAGE + " " + result.refusal : result.refusal);
+        } else if (result.profileIncomplete && pageRefusal == null) {
+            askForProfile();
         } else if (pageRefusal != null) {
             // The page was locked while the changes were being saved, so nothing is shown.
-            showMessage(SAVED_MESSAGE + " " + pageRefusal, ERROR_COLOR);
+            showMessage(result.saved
+                    ? SAVED_MESSAGE + " " + pageRefusal : pageRefusal, ERROR_COLOR);
         } else if (result.reloaded == null) {
             savedSelections = sentSelections;
             updateControls();
@@ -1338,7 +1599,8 @@ public class SkillsAvailabilityController {
             lateMessage = LATE_SAVE_FAILED_MESSAGE;
             lateColor = ERROR_COLOR;
         } else if (!result.saved) {
-            lateMessage = result.refusal;
+            lateMessage = result.profileIncomplete
+                    ? INCOMPLETE_PROFILE_MESSAGE : result.refusal;
             lateColor = ERROR_COLOR;
         } else {
             lateMessage = SAVED_MESSAGE;
@@ -1415,6 +1677,8 @@ public class SkillsAvailabilityController {
         view.getSaveChangesButton().setEnabled(enabled);
         view.getSearchField().setEnabled(profileReady);
         view.getFiltersButton().setEnabled(profileReady);
+        view.getSearchIconLabel().setEnabled(profileReady);
+        view.getFiltersIconLabel().setEnabled(profileReady);
     }
 
     /** An option that the database does not have cannot be saved, so it cannot be chosen. */
@@ -1445,35 +1709,39 @@ public class SkillsAvailabilityController {
     private class BellListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent event) {
-            openScreen(ScreenLinks.Screen.NOTIFICATIONS);
+            openScreen(ScreenLinks.Screen.NOTIFICATIONS, null);
         }
     }
 
     private class HomeListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent event) {
-            openScreen(ScreenLinks.Screen.HOME);
+            openScreen(ScreenLinks.Screen.HOME,
+                    view.getHomeNavigationButton());
         }
     }
 
     private class NotificationsListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent event) {
-            openScreen(ScreenLinks.Screen.NOTIFICATIONS);
+            openScreen(ScreenLinks.Screen.NOTIFICATIONS,
+                    view.getNotificationsNavigationButton());
         }
     }
 
     private class ProfileSettingsListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent event) {
-            openScreen(ScreenLinks.Screen.PROFILE_SETTINGS);
+            openScreen(ScreenLinks.Screen.PROFILE_SETTINGS,
+                    view.getProfileSettingsNavigationButton());
         }
     }
 
     private class LogOutListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent event) {
-            openScreen(ScreenLinks.Screen.LOG_OUT);
+            openScreen(ScreenLinks.Screen.LOG_OUT,
+                    view.getLogOutNavigationButton());
         }
     }
 
@@ -1481,7 +1749,7 @@ public class SkillsAvailabilityController {
     private class SkillsNavigationListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent event) {
-            styleSidebarSelection();
+            showActiveEntry();
         }
     }
 
@@ -1801,9 +2069,12 @@ public class SkillsAvailabilityController {
                 return data;
             }
 
+            // Pending and approved volunteers can both save. Only the contact profile counts.
             data.selections = skillsDAO.findByUserId(volunteerUserId);
-            if (data.selections == null) {
-                data.refusal = NOT_REGISTERED_MESSAGE;
+            data.profileIncomplete = data.selections == null || RegistrationState.of(
+                    volunteerDAO.findVolunteerDetailsByUserId(volunteerUserId))
+                    == RegistrationState.INCOMPLETE_PROFILE;
+            if (data.profileIncomplete) {
                 return data;
             }
 
@@ -1844,8 +2115,8 @@ public class SkillsAvailabilityController {
             result.saved = skillsDAO.saveForUser(
                     volunteerUserId, AccessControl.VOLUNTEER_ROLE, selections);
             if (!result.saved) {
-                String roleRefusal = findRoleRefusal();
-                result.refusal = roleRefusal == null ? NOT_REGISTERED_MESSAGE : roleRefusal;
+                result.refusal = findRoleRefusal();
+                result.profileIncomplete = result.refusal == null;
                 return result;
             }
 
@@ -1943,7 +2214,71 @@ public class SkillsAvailabilityController {
                 RenderingHints.VALUE_ANTIALIAS_ON);
         smooth.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL,
                 RenderingHints.VALUE_STROKE_PURE);
+        smooth.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                RenderingHints.VALUE_INTERPOLATION_BICUBIC);
         return smooth;
+    }
+
+    /** A line has a whole number of pixels: 1 up to 199 percent scaling, then 2. */
+    private static int getLineThickness(double scale) {
+        return Math.max(1, (int) scale);
+    }
+
+    /**
+     * Paints a rounded area and its line in the real pixels of the screen. With a Windows
+     * scaling of 125 or 150 percent, one unit of Swing is not a whole number of pixels, and
+     * lines would look thick in one place and thin in another. fill and line can be null.
+     */
+    private static void paintShape(Graphics graphics, Rectangle area, int arc, Color fill,
+                                   Color line) {
+        Graphics2D smooth = createSmoothGraphics(graphics);
+        HiDPIUtils.paintAtScale1x(smooth, area.x, area.y, area.width, area.height,
+                (g, x, y, width, height, scale) -> {
+            // The middle of the line is half a line inside the area.
+            int thickness = line == null ? 0 : getLineThickness(scale);
+            double edge = thickness / 2.0;
+            double pixelArc = Math.max(0, arc * scale - thickness);
+            // A square can be one pixel wider than high. A circle must stay round.
+            int pixelWidth = area.width == area.height ? Math.min(width, height) : width;
+            int pixelHeight = area.width == area.height ? pixelWidth : height;
+            RoundRectangle2D shape = new RoundRectangle2D.Double(x + edge, y + edge,
+                    pixelWidth - thickness, pixelHeight - thickness, pixelArc, pixelArc);
+            if (fill != null) {
+                g.setColor(fill);
+                g.fill(shape);
+            }
+            if (line != null) {
+                g.setColor(line);
+                g.setStroke(new BasicStroke(thickness));
+                g.draw(shape);
+            }
+        });
+        smooth.dispose();
+    }
+
+    /**
+     * The height at which the letters of the sample lie exactly in the middle. Swing centers
+     * the whole line instead, and then capital letters and numbers lie a little too low.
+     */
+    private static float getCenteredBaseline(Graphics2D g, String sample, int height) {
+        Rectangle2D letters = g.getFont()
+                .createGlyphVector(g.getFontRenderContext(), sample).getVisualBounds();
+        return (float) ((height - letters.getHeight()) / 2 - letters.getY());
+    }
+
+    /**
+     * Cuts a text that is too long and ends it with "...". Swing would add up rounded letter
+     * widths for that. With Windows scaling, its result can be wider than the space.
+     */
+    private static String fitText(FontMetrics metrics, String text, int width) {
+        if (metrics.stringWidth(text) <= width) {
+            return text;
+        }
+        int end = text.length();
+        while (end > 0 && metrics.stringWidth(text.substring(0, end) + "...") > width) {
+            end = text.offsetByCodePoints(end, -1);
+        }
+        return text.substring(0, end) + "...";
     }
 
     /** share is the part of the second color, from 0 to 1. */
@@ -1991,35 +2326,35 @@ public class SkillsAvailabilityController {
         @Override
         public void paint(Graphics graphics, JComponent component) {
             AbstractButton button = (AbstractButton) component;
-            Graphics2D g = createSmoothGraphics(graphics);
             Color fill = getFill(button);
             Color edge = getLine(button);
             Color textColor = getTextColor(button);
+            boolean primary = fill.equals(PRIMARY_COLOR);
+            // The active entry of the sidebar always has the same green, also under the mouse.
+            boolean activeEntry = primary && button.isSelected();
 
             if (!button.isEnabled()) {
-                fill = fill.equals(LIGHT_GREEN) ? mix(fill, Color.WHITE, 0.5) : DISABLED_COLOR;
+                // A white button without a line only gets grey text.
+                fill = fill.equals(LIGHT_GREEN) ? mix(fill, Color.WHITE, 0.5)
+                        : edge == null && fill.equals(Color.WHITE) ? fill : DISABLED_COLOR;
                 edge = edge == null ? null : mix(edge, Color.WHITE, 0.4);
                 textColor = DISABLED_TEXT_COLOR;
-            } else if (button.getModel().isArmed() && button.getModel().isPressed()) {
+            } else if (!activeEntry && button.getModel().isArmed()
+                    && button.getModel().isPressed()) {
                 fill = mix(fill, PRIMARY_COLOR, 0.2);
-            } else if (button.getModel().isRollover()) {
-                fill = fill.equals(PRIMARY_COLOR)
-                        ? mix(fill, Color.WHITE, 0.12) : mix(fill, PRIMARY_COLOR, 0.07);
+            } else if (!activeEntry && button.getModel().isRollover()) {
+                fill = primary ? mix(fill, Color.WHITE, 0.12) : mix(fill, PRIMARY_COLOR, 0.07);
             }
 
-            RoundRectangle2D shape = new RoundRectangle2D.Double(0.5, 0.5,
-                    button.getWidth() - 1.0, button.getHeight() - 1.0, arc, arc);
-            g.setColor(fill);
-            g.fill(shape);
-            if (edge != null) {
-                g.setColor(edge);
-                g.draw(shape);
-            }
+            Rectangle area = new Rectangle(button.getSize());
+            paintShape(graphics, area, arc, fill, edge);
             if (button.isFocusOwner()) {
-                g.setColor(fill.equals(Color.WHITE) || edge != null ? GREEN_LINE : LIGHT_GREEN);
-                g.draw(new RoundRectangle2D.Double(2.5, 2.5, button.getWidth() - 5.0,
-                        button.getHeight() - 5.0, arc - 4.0, arc - 4.0));
+                // The usual line would be hard to see on the dark green button Save Changes.
+                area.grow(-2, -2);
+                paintShape(graphics, area, arc - 4, null,
+                        primary && !activeEntry ? LIGHT_GREEN : GREEN_LINE);
             }
+            Graphics2D g = createSmoothGraphics(graphics);
             paintContent(g, button, textColor);
             g.dispose();
         }
@@ -2036,16 +2371,19 @@ public class SkillsAvailabilityController {
             String text = button.getText() == null ? "" : button.getText().trim();
             g.setFont(button.getFont());
             FontMetrics metrics = g.getFontMetrics();
-            String shown = SwingUtilities.layoutCompoundLabel(button, metrics, text, icon,
+            int gap = icon == null || text.isEmpty() ? 0 : ICON_TEXT_GAP;
+            int iconWidth = icon == null ? 0 : icon.getIconWidth();
+            String shown = fitText(metrics, text, area.width - iconWidth - gap);
+            SwingUtilities.layoutCompoundLabel(button, metrics, shown, icon,
                     SwingConstants.CENTER, button.getHorizontalAlignment(),
                     SwingConstants.CENTER, SwingConstants.TRAILING,
-                    area, iconArea, textArea, text.isEmpty() ? 0 : 5);
+                    area, iconArea, textArea, gap);
 
             if (icon != null) {
                 icon.paintIcon(button, g, iconArea.x, iconArea.y);
             }
             g.setColor(textColor);
-            g.drawString(shown, textArea.x, textArea.y + metrics.getAscent());
+            g.drawString(shown, textArea.x, getCenteredBaseline(g, "H", button.getHeight()));
         }
     }
 
@@ -2060,18 +2398,38 @@ public class SkillsAvailabilityController {
 
         @Override
         public void paint(Graphics graphics, JComponent component) {
-            Graphics2D g = createSmoothGraphics(graphics);
-            double arc = component.getHeight() - 1.0;
-            RoundRectangle2D shape = new RoundRectangle2D.Double(0.5, 0.5,
-                    component.getWidth() - 1.0, component.getHeight() - 1.0, arc, arc);
-            g.setColor(component.getBackground());
-            g.fill(shape);
-            if (line != null) {
-                g.setColor(line);
-                g.draw(shape);
+            paintShape(graphics, new Rectangle(component.getSize()), component.getHeight(),
+                    component.getBackground(), line);
+            super.paint(graphics, component);
+        }
+
+        /** Centers what is visible of the letters, not their line. */
+        @Override
+        protected void paintEnabledText(JLabel label, Graphics graphics, String text,
+                                        int x, int y) {
+            if (text.isEmpty()) {
+                return;
             }
-            super.paint(g, component);
+            Graphics2D g = createSmoothGraphics(graphics);
+            g.setFont(label.getFont());
+            g.setColor(label.getForeground());
+            Rectangle2D letters = g.getFont()
+                    .createGlyphVector(g.getFontRenderContext(), text).getVisualBounds();
+            g.drawString(text,
+                    (float) ((label.getWidth() - letters.getWidth()) / 2 - letters.getX()),
+                    getCenteredBaseline(g, text, label.getHeight()));
             g.dispose();
+        }
+    }
+
+    /** A label that never draws a long text over its own edge. */
+    private static class FittedLabelUI extends BasicLabelUI {
+
+        @Override
+        protected String layoutCL(JLabel label, FontMetrics metrics, String text, Icon icon,
+                                  Rectangle area, Rectangle iconArea, Rectangle textArea) {
+            return super.layoutCL(label, metrics, fitText(metrics, text, area.width), icon,
+                    area, iconArea, textArea);
         }
     }
 
@@ -2081,25 +2439,27 @@ public class SkillsAvailabilityController {
         @Override
         protected void paintSafely(Graphics graphics) {
             JTextComponent field = getComponent();
-            Graphics2D g = createSmoothGraphics(graphics);
-            g.setColor(field.getBackground());
-            g.fill(new RoundRectangle2D.Double(0.5, 0.5, field.getWidth() - 1.0,
-                    field.getHeight() - 1.0, CONTROL_ARC, CONTROL_ARC));
-            g.dispose();
+            paintShape(graphics, new Rectangle(field.getSize()), CONTROL_ARC,
+                    field.getBackground(), null);
             super.paintSafely(graphics);
         }
     }
 
-    /** Draws a rounded line and gives the four corners the color of the panel behind. */
+    /**
+     * A rounded line. A filled border also paints the background of the component inside the
+     * line. The component must not be opaque, so its corners show the panel behind it.
+     */
     private static class RoundedBorder extends AbstractBorder {
 
         private static final long serialVersionUID = 1L;
 
+        private final boolean filled;
         private final Color line;
         private final int arc;
         private final Insets padding;
 
-        RoundedBorder(Color line, int arc, Insets padding) {
+        RoundedBorder(boolean filled, Color line, int arc, Insets padding) {
+            this.filled = filled;
             this.line = line;
             this.arc = arc;
             this.padding = padding;
@@ -2114,23 +2474,35 @@ public class SkillsAvailabilityController {
         @Override
         public void paintBorder(Component component, Graphics graphics, int x, int y,
                                 int width, int height) {
-            Graphics2D g = createSmoothGraphics(graphics);
-            RoundRectangle2D shape = new RoundRectangle2D.Double(
-                    x + 0.5, y + 0.5, width - 1.0, height - 1.0, arc, arc);
-            Area corners = new Area(new Rectangle(x, y, width, height));
-            corners.subtract(new Area(shape));
-            if (component.getParent() != null) {
-                g.setColor(component.getParent().getBackground());
-                g.fill(corners);
-            }
-            g.setColor(component.isFocusOwner() ? GREEN_LINE : line);
-            g.draw(shape);
-            g.dispose();
+            paintShape(graphics, new Rectangle(x, y, width, height), arc,
+                    filled ? component.getBackground() : null,
+                    component.isFocusOwner() ? GREEN_LINE : line);
         }
     }
 
-    /** A thin scroll bar without arrow buttons. */
+    /** A line that has the same thickness everywhere, also with Windows scaling. */
+    private static class LineUI extends BasicSeparatorUI {
+
+        @Override
+        public void paint(Graphics graphics, JComponent component) {
+            HiDPIUtils.paintAtScale1x((Graphics2D) graphics, component,
+                    (g, x, y, width, height, scale) -> {
+                g.setColor(component.getForeground());
+                g.fillRect(x, y, width, getLineThickness(scale));
+            });
+        }
+    }
+
+    /** A thin scroll bar without arrow buttons. Mouse wheel and dragging work as usual. */
     private static class ThinScrollBarUI extends BasicScrollBarUI {
+
+        @Override
+        protected void installDefaults() {
+            super.installDefaults();
+            // Nimbus lets the thumb overlap its arrows. Here there are none.
+            decrGap = 0;
+            incrGap = 0;
+        }
 
         @Override
         protected JButton createDecreaseButton(int orientation) {
@@ -2151,72 +2523,163 @@ public class SkillsAvailabilityController {
         }
 
         @Override
+        protected Dimension getMinimumThumbSize() {
+            return new Dimension(SCROLL_BAR_WIDTH, 24);
+        }
+
+        /** Nothing. What lies behind the scroll bar stays visible. */
+        @Override
         protected void paintTrack(Graphics graphics, JComponent component, Rectangle area) {
-            graphics.setColor(Color.WHITE);
-            graphics.fillRect(area.x, area.y, area.width, area.height);
         }
 
         @Override
         protected void paintThumb(Graphics graphics, JComponent component, Rectangle area) {
-            Graphics2D g = createSmoothGraphics(graphics);
-            g.setColor(isDragging || isThumbRollover() ? GREEN_LINE : LINE_COLOR);
-            g.fillRoundRect(area.x + 2, area.y + 1, area.width - 4, area.height - 2, 8, 8);
-            g.dispose();
+            Rectangle thumb = new Rectangle(
+                    area.x + 2, area.y + 2, area.width - 4, area.height - 4);
+            paintShape(graphics, thumb, thumb.width,
+                    isDragging || isThumbRollover() ? SCROLL_HOVER_COLOR : SCROLL_COLOR, null);
         }
     }
 
-    private static void styleScrollBar(JScrollPane scrollPane) {
+    /** Without the simple UI, Nimbus would draw a frame of its own around the content. */
+    private static void styleScrollPane(JScrollPane scrollPane) {
+        scrollPane.setUI(new BasicScrollPaneUI());
+        scrollPane.setBorder(BorderFactory.createEmptyBorder());
+        scrollPane.setOpaque(false);
+        scrollPane.getViewport().setBackground(Color.WHITE);
         JScrollBar bar = scrollPane.getVerticalScrollBar();
         bar.setUI(new ThinScrollBarUI());
-        bar.setPreferredSize(new Dimension(10, 0));
-        scrollPane.getViewport().setBackground(Color.WHITE);
+        bar.setOpaque(false);
+        bar.setPreferredSize(new Dimension(SCROLL_BAR_WIDTH, 0));
     }
 
-    /** Selected: light green with a tick before the text. Not selected: white, no tick. */
-    private static class ToggleUI extends RoundedButtonUI {
+    /**
+     * An icon in the middle of a square box, with its own proportions and never enlarged. An
+     * SVG stays a vector graphic: it is drawn in the real pixels of the screen.
+     */
+    private static class BoxIcon implements Icon {
 
-        private final Icon tick;
+        private final Icon source;
+        private final int size;
+        /** One color for everything that is visible. Null keeps the colors of the file. */
+        private final Color color;
+        /** The icon in that color. It is drawn again only when another size is needed. */
+        private BufferedImage coloredImage;
 
-        ToggleUI(Icon tick) {
-            super(LINE_COLOR, PILL_ARC);
-            this.tick = tick;
+        BoxIcon(Icon source, int size, Color color) {
+            this.source = source;
+            this.size = size;
+            this.color = color;
         }
 
-        @Override
-        Color getFill(AbstractButton button) {
-            return button.isSelected() ? LIGHT_GREEN : button.getBackground();
-        }
-
-        @Override
-        Color getLine(AbstractButton button) {
-            return button.isSelected() ? GREEN_LINE : LINE_COLOR;
-        }
-
-        @Override
-        Color getTextColor(AbstractButton button) {
-            return button.isSelected() ? PRIMARY_COLOR : button.getForeground();
-        }
-
-        @Override
-        Icon getShownIcon(AbstractButton button) {
-            return button.isSelected() ? tick : null;
-        }
-    }
-
-    /** The tick image in the size of the button text. It keeps its proportions. */
-    private static class TickIcon implements Icon {
-
-        private final Image image;
-        private final int height;
-
-        TickIcon(Image image, int imageWidth, int imageHeight) {
-            this.image = image;
-            this.height = Math.max(1, Math.round((float) TICK_WIDTH * imageHeight / imageWidth));
+        BoxIcon inColor(Color newColor) {
+            return new BoxIcon(source, size, newColor);
         }
 
         @Override
         public int getIconWidth() {
-            return TICK_WIDTH;
+            return size;
+        }
+
+        @Override
+        public int getIconHeight() {
+            return size;
+        }
+
+        @Override
+        public void paintIcon(Component component, Graphics graphics, int x, int y) {
+            HiDPIUtils.paintAtScale1x(
+                    (Graphics2D) graphics, x, y, size, size, this::paintPixels);
+        }
+
+        private void paintPixels(Graphics2D g, int x, int y, int width, int height,
+                                 double scale) {
+            if (color == null) {
+                paintSource(g, x, y, width, height, scale);
+                return;
+            }
+            if (coloredImage == null || coloredImage.getWidth() != width
+                    || coloredImage.getHeight() != height) {
+                coloredImage = createColoredImage(width, height, scale);
+            }
+            g.drawImage(coloredImage, x, y, null);
+        }
+
+        /**
+         * The finished drawing gets the color, not the SVG, because FlatLaf cannot change the
+         * color of parts that lie behind a mask. SrcIn keeps the transparency of every pixel.
+         */
+        private BufferedImage createColoredImage(int width, int height, double scale) {
+            BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+            Graphics2D g = image.createGraphics();
+            paintSource(g, 0, 0, width, height, scale);
+            g.setComposite(AlphaComposite.SrcIn);
+            g.setColor(color);
+            g.fillRect(0, 0, width, height);
+            g.dispose();
+            return image;
+        }
+
+        private void paintSource(Graphics2D graphics, int x, int y, int width, int height,
+                                 double scale) {
+            double factor = Math.min(scale, Math.min(
+                    (double) width / source.getIconWidth(),
+                    (double) height / source.getIconHeight()));
+            Graphics2D g = createSmoothGraphics(graphics);
+            g.translate(x + Math.round((width - source.getIconWidth() * factor) / 2),
+                    y + Math.round((height - source.getIconHeight() * factor) / 2));
+            g.scale(factor, factor);
+            source.paintIcon(null, g, 0, 0);
+            g.dispose();
+        }
+    }
+
+    /** A circle with a dot, for an icon that has neither an SVG nor a PNG. */
+    private static class NeutralIcon implements Icon {
+
+        @Override
+        public int getIconWidth() {
+            return SMALL_ICON_SIZE;
+        }
+
+        @Override
+        public int getIconHeight() {
+            return SMALL_ICON_SIZE;
+        }
+
+        @Override
+        public void paintIcon(Component component, Graphics graphics, int x, int y) {
+            Graphics2D g = createSmoothGraphics(graphics);
+            g.setColor(MUTED_COLOR);
+            g.setStroke(new BasicStroke(1.5f));
+            g.draw(new Ellipse2D.Double(x + 3, y + 3, 12, 12));
+            g.fill(new Ellipse2D.Double(x + 6.5, y + 6.5, 5, 5));
+            g.dispose();
+        }
+    }
+
+    /**
+     * The logo in the resolution of the screen. When one of the pictures has exactly the right
+     * size, for example with 200 percent, its pixels are not changed. Otherwise the largest
+     * one is reduced once. That is smoother than what Swing does by itself.
+     */
+    private static class LogoIcon implements Icon {
+
+        private final BaseMultiResolutionImage pictures;
+        private final int width;
+        private final int height;
+        /** The picture that was used last. It is calculated again only for another size. */
+        private Image fitted;
+
+        LogoIcon(BaseMultiResolutionImage pictures, int width, int height) {
+            this.pictures = pictures;
+            this.width = width;
+            this.height = height;
+        }
+
+        @Override
+        public int getIconWidth() {
+            return width;
         }
 
         @Override
@@ -2226,11 +2689,72 @@ public class SkillsAvailabilityController {
 
         @Override
         public void paintIcon(Component component, Graphics graphics, int x, int y) {
-            Graphics2D g = (Graphics2D) graphics.create();
-            g.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
-                    RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-            g.drawImage(image, x, y, TICK_WIDTH, height, null);
+            Graphics2D g = createSmoothGraphics(graphics);
+            HiDPIUtils.paintAtScale1x(g, x, y, width, height, this::paintPixels);
             g.dispose();
+        }
+
+        private void paintPixels(Graphics2D g, int x, int y, int pixelWidth, int pixelHeight,
+                                 double scale) {
+            if (fitted == null || !hasSize(fitted, pixelWidth, pixelHeight)) {
+                fitted = getFittedPicture(pixelWidth, pixelHeight);
+            }
+            g.drawImage(fitted, x, y, pixelWidth, pixelHeight, null);
+        }
+
+        private Image getFittedPicture(int pixelWidth, int pixelHeight) {
+            Image next = pictures.getResolutionVariant(pixelWidth, pixelHeight);
+            if (hasSize(next, pixelWidth, pixelHeight)) {
+                return next;
+            }
+            List<Image> all = pictures.getResolutionVariants();
+            Image largest = all.get(all.size() - 1);
+            if (largest.getWidth(null) <= pixelWidth) {
+                return largest; // Nothing to reduce. It is enlarged while painting.
+            }
+            Image reduced = largest.getScaledInstance(
+                    pixelWidth, pixelHeight, Image.SCALE_SMOOTH);
+            return new ImageIcon(reduced).getImage(); // Waits until it is calculated.
+        }
+
+        private static boolean hasSize(Image image, int width, int height) {
+            return image.getWidth(null) == width && image.getHeight(null) == height;
+        }
+    }
+
+    /** Selected: light green with a tick before the text. Not selected: white, no tick. */
+    private static class ToggleUI extends RoundedButtonUI {
+
+        private final Icon tick;
+        private final Icon disabledTick;
+
+        ToggleUI(Icon tick, Icon disabledTick) {
+            super(LINE_COLOR, PILL_ARC);
+            this.tick = tick;
+            this.disabledTick = disabledTick;
+        }
+
+        @Override
+        Color getFill(AbstractButton button) {
+            return button.isSelected() ? LIGHT_GREEN : button.getBackground();
+        }
+
+        @Override
+        Color getLine(AbstractButton button) {
+            return button.isSelected() ? PRIMARY_COLOR : LINE_COLOR;
+        }
+
+        @Override
+        Color getTextColor(AbstractButton button) {
+            return button.isSelected() ? SELECTED_TEXT_COLOR : button.getForeground();
+        }
+
+        @Override
+        Icon getShownIcon(AbstractButton button) {
+            if (!button.isSelected()) {
+                return null;
+            }
+            return button.isEnabled() ? tick : disabledTick;
         }
     }
 
@@ -2257,17 +2781,15 @@ public class SkillsAvailabilityController {
             g.setColor(Color.WHITE);
             g.fillRect(0, 0, item.getWidth(), item.getHeight());
             if (item.isSelected() || item.getModel().isArmed()) {
-                g.setColor(item.isSelected() ? LIGHT_GREEN : HOVER_COLOR);
-                g.fillRoundRect(0, 1, item.getWidth(), item.getHeight() - 2, 10, 10);
+                paintShape(g, new Rectangle(0, 1, item.getWidth(), item.getHeight() - 2), 10,
+                        item.isSelected() ? LIGHT_GREEN : HOVER_COLOR, null);
             }
-            if (item.isSelected() && tick != null) {
+            if (item.isSelected()) {
                 tick.paintIcon(item, g, 10, (item.getHeight() - tick.getIconHeight()) / 2);
             }
             g.setFont(item.getFont());
-            g.setColor(item.isSelected() ? PRIMARY_COLOR : TEXT_COLOR);
-            FontMetrics metrics = g.getFontMetrics();
-            g.drawString(item.getText(), 28,
-                    (item.getHeight() - metrics.getHeight()) / 2 + metrics.getAscent());
+            g.setColor(item.isSelected() ? SELECTED_TEXT_COLOR : TEXT_COLOR);
+            g.drawString(item.getText(), 28, getCenteredBaseline(g, "H", item.getHeight()));
             g.dispose();
         }
     }
@@ -2342,6 +2864,23 @@ public class SkillsAvailabilityController {
 
     // ----- Small data holders -----
 
+    /** One button of the sidebar and its icon in both colors, so that neither gets lost. */
+    private static class SidebarEntry {
+
+        private final JToggleButton button;
+        /** Null when no icon lies on the button. */
+        private final JLabel iconLabel;
+        private final Icon icon;
+        private final Icon activeIcon;
+
+        SidebarEntry(JToggleButton button, JLabel iconLabel, Icon icon, Icon activeIcon) {
+            this.button = button;
+            this.iconLabel = iconLabel;
+            this.icon = icon;
+            this.activeIcon = activeIcon;
+        }
+    }
+
     private enum SkillFilter {
         ALL("All skills"),
         SELECTED("Selected"),
@@ -2368,8 +2907,10 @@ public class SkillsAvailabilityController {
     }
 
     private static class PageData {
-        /** Why nothing was read, or null. */
+        /** Why this account may not use the page, or null. */
         private String refusal;
+        /** True when phone or location is missing or not valid. Then the rest is empty. */
+        private boolean profileIncomplete;
         private SkillsAvailability selections;
         private List<Skill> predefinedSkills = new ArrayList<>();
         private List<AvailabilityOption> days = new ArrayList<>();
@@ -2387,6 +2928,8 @@ public class SkillsAvailabilityController {
         private boolean saved;
         /** Why the page must be locked, or null. The changes can still have been saved. */
         private String refusal;
+        /** True when nothing was saved, because there is no contact profile. */
+        private boolean profileIncomplete;
         private SkillsAvailability reloaded;
     }
 }

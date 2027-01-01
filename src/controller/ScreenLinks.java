@@ -11,18 +11,29 @@ import java.sql.SQLException;
  */
 public interface ScreenLinks {
 
-    /** Every destination of the two sidebars and of the bell. */
+    /**
+     * Every destination of the whole application. Two of them lead to a different screen for
+     * each role. The implementation chooses it with the role of the signed-in account:
+     *
+     * HOME: Volunteer Home for a Volunteer, Citizen Home for a Citizen.
+     * AID_REQUEST: Aid Request for a Coordinator, Request Aid for a Citizen.
+     *
+     * MY_REQUEST exists only for a Citizen. NotificationNavigation.Destination has the same
+     * names, except NOTIFICATIONS.
+     */
     enum Screen {
         DASHBOARD, INCIDENT, AID_REQUEST, INVENTORY, ALLOCATION, SHELTERS, VOLUNTEERS,
-        DONATIONS, REPORTS, HOME, SKILLS_AVAILABILITY, NOTIFICATIONS, PROFILE_SETTINGS, LOG_OUT
+        DONATIONS, REPORTS, HOME, SKILLS_AVAILABILITY, MY_REQUEST, NOTIFICATIONS,
+        PROFILE_SETTINGS, LOG_OUT
     }
 
     /** Runs in the background. Returns the number of unread notifications of the account. */
     int getUnreadCount(int userId) throws SQLException;
 
     /**
-     * Runs in the background, after the assignment was saved. Creates one unread notification
-     * of the type VOLUNTEER.
+     * Runs in the background, after the change was saved. Creates one unread notification of
+     * the type VOLUNTEER. userId is the recipient: a volunteer, or for news from a volunteer
+     * the Coordinator.
      *
      * @return true when the notification was saved
      */

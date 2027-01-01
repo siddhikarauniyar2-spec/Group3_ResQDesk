@@ -32,7 +32,8 @@ public interface SkillsAvailabilityDao {
     /**
      * Replaces the skills, days and times of the account's own profile in one
      * transaction. It saves only if, at that moment, the account still has requiredRole
-     * and a volunteer profile. Skills without an ID are created as custom skills.
+     * and a volunteer profile with a valid phone number and location. The registration can
+     * be pending or approved. Skills without an ID are created as custom skills.
      *
      * @return true when saved, false when one of those conditions was not met
      */

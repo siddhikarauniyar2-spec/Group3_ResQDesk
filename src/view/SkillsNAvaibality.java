@@ -109,54 +109,56 @@ public class SkillsNAvaibality extends javax.swing.JFrame {
         pnlSidebar.setBackground(new java.awt.Color(255, 255, 255));
         pnlSidebar.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblSidebarLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo Transparent (1).png"))); // NOI18N
-        pnlSidebar.add(lblSidebarLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 8, 92, 90));
+        lblSidebarLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/ResQDesk_White_160x147 fin.png"))); // NOI18N
+        pnlSidebar.add(lblSidebarLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 5, 160, 147));
 
         jSeparator1.setBackground(new java.awt.Color(225, 230, 226));
-        pnlSidebar.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 104, 220, 2));
+        pnlSidebar.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 160, 220, 2));
 
         lblHomeIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Home.png"))); // NOI18N
-        pnlSidebar.add(lblHomeIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(58, 124, 18, 18));
+        pnlSidebar.add(lblHomeIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(58, 180, 18, 18));
 
         tglHome.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         tglHome.setText("Home");
         tglHome.setBorderPainted(false);
-        pnlSidebar.add(tglHome, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 116, 192, 34));
+        tglHome.setName(""); // NOI18N
+        pnlSidebar.add(tglHome, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 172, 192, 34));
 
         lblSkillsNAvailabilityIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/skills n 24 24.png"))); // NOI18N
         lblSkillsNAvailabilityIcon.setText("jLabel1");
-        pnlSidebar.add(lblSkillsNAvailabilityIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 164, 24, 24));
+        pnlSidebar.add(lblSkillsNAvailabilityIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 220, 24, 24));
 
-        tglSkillsNAvailabilityIcon.setBackground(new java.awt.Color(0, 102, 0));
+        tglSkillsNAvailabilityIcon.setBackground(new java.awt.Color(25, 91, 64));
         tglSkillsNAvailabilityIcon.setForeground(new java.awt.Color(255, 255, 255));
         tglSkillsNAvailabilityIcon.setText("Skills & Availability");
         tglSkillsNAvailabilityIcon.setBorderPainted(false);
-        pnlSidebar.add(tglSkillsNAvailabilityIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 156, 192, 34));
+        tglSkillsNAvailabilityIcon.addActionListener(this::tglSkillsNAvailabilityIconActionPerformed);
+        pnlSidebar.add(tglSkillsNAvailabilityIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 212, 192, 34));
 
         lblNotificationss.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/notifications.png"))); // NOI18N
-        pnlSidebar.add(lblNotificationss, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 204, 18, 18));
+        pnlSidebar.add(lblNotificationss, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 260, 18, 18));
 
         tglNotificationss.setText("Notifications");
         tglNotificationss.setBorderPainted(false);
-        pnlSidebar.add(tglNotificationss, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 196, 192, 34));
-        pnlSidebar.add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 231, 192, 2));
+        pnlSidebar.add(tglNotificationss, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 252, 192, 34));
+        pnlSidebar.add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 300, 192, 2));
 
         lblProfileNSettings.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Profile & Settings.png"))); // NOI18N
-        pnlSidebar.add(lblProfileNSettings, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 244, 18, 18));
+        pnlSidebar.add(lblProfileNSettings, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 326, 18, 18));
 
         tglProfileNSettings.setText("Profile & Settings");
         tglProfileNSettings.setBorderPainted(false);
-        pnlSidebar.add(tglProfileNSettings, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 236, 192, 34));
-        pnlSidebar.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 653, 192, 2));
+        pnlSidebar.add(tglProfileNSettings, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 318, 192, 34));
+        pnlSidebar.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 690, 192, 2));
 
         lblLogOut.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Logout.png"))); // NOI18N
-        pnlSidebar.add(lblLogOut, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 673, 18, 18));
+        pnlSidebar.add(lblLogOut, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 716, 18, 18));
 
         tglLogOut.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         tglLogOut.setForeground(new java.awt.Color(75, 85, 80));
         tglLogOut.setText("Log Out");
         tglLogOut.setBorderPainted(false);
-        pnlSidebar.add(tglLogOut, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 665, 192, 34));
+        pnlSidebar.add(tglLogOut, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 708, 192, 34));
 
         pnlMain.add(pnlSidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 220, 800));
 
@@ -344,6 +346,10 @@ public class SkillsNAvaibality extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void tglSkillsNAvailabilityIconActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tglSkillsNAvailabilityIconActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tglSkillsNAvailabilityIconActionPerformed
 
     /**
      * @param args the command line arguments
@@ -738,4 +744,32 @@ public class SkillsNAvaibality extends javax.swing.JFrame {
     public void addNightListener(java.awt.event.ActionListener listener) {
         tglNight.addActionListener(listener);
     }
+        public javax.swing.JLabel getLogoLabel() {
+        return lblSidebarLogo;
+    }
+
+    public javax.swing.JLabel getSearchIconLabel() {
+        return lblSearchIcon;
+    }
+
+    public javax.swing.JLabel getFiltersIconLabel() {
+        return lblFiltersIcon;
+    }
+
+    public javax.swing.JToggleButton getHomeNavigationButton() {
+        return tglHome;
+    }
+
+    public javax.swing.JToggleButton getNotificationsNavigationButton() {
+        return tglNotificationss;
+    }
+
+    public javax.swing.JToggleButton getProfileSettingsNavigationButton() {
+        return tglProfileNSettings;
+    }
+
+    public javax.swing.JToggleButton getLogOutNavigationButton() {
+        return tglLogOut;
+    }
+
 }

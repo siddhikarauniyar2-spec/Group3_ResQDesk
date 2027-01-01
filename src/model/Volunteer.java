@@ -1,5 +1,12 @@
 package model;
 
+import java.time.LocalDateTime;
+
+/**
+ * A Volunteer account together with its volunteer profile. An account without a profile has
+ * the volunteerId 0. That is not an ID in the database: phone, location and the three
+ * registration fields are null then.
+ */
 public class Volunteer {
 
     private int volunteerId;
@@ -11,6 +18,9 @@ public class Volunteer {
     private String skills;
     private String availableDays;
     private String availableTimes;
+    private String registrationStatus;
+    private Integer approvedBy;
+    private LocalDateTime approvedAt;
 
     public Volunteer() {
     }
@@ -110,4 +120,30 @@ public class Volunteer {
         this.availableTimes = availableTimes;
     }
 
+    /** The value of volunteers.registration_status, or null without a profile. */
+    public String getRegistrationStatus() {
+        return registrationStatus;
+    }
+
+    public void setRegistrationStatus(String registrationStatus) {
+        this.registrationStatus = registrationStatus;
+    }
+
+    /** The users.id of the Coordinator, or null. Old approvals have no Coordinator. */
+    public Integer getApprovedBy() {
+        return approvedBy;
+    }
+
+    public void setApprovedBy(Integer approvedBy) {
+        this.approvedBy = approvedBy;
+    }
+
+    /** Null while the registration is not approved, and for old approvals. */
+    public LocalDateTime getApprovedAt() {
+        return approvedAt;
+    }
+
+    public void setApprovedAt(LocalDateTime approvedAt) {
+        this.approvedAt = approvedAt;
+    }
 }

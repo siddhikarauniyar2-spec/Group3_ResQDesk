@@ -33,7 +33,7 @@ public class SkillsAvailabilityDaoImpl implements SkillsAvailabilityDao {
     // FOR UPDATE: the account and the profile stay unchanged until this transaction ends,
     // and a second save for the same volunteer waits for its turn.
     private static final String LOCK_PROFILE_SQL
-            = "SELECT v.volunteer_id FROM users u "
+            = "SELECT v.volunteer_id, v.phone, v.location FROM users u "
             + "INNER JOIN volunteers v ON v.user_id = u.id "
             + "WHERE u.id = ? AND LOWER(TRIM(u.role)) = LOWER(?) FOR UPDATE";
 
@@ -239,22 +239,28 @@ public class SkillsAvailabilityDaoImpl implements SkillsAvailabilityDao {
         try (PreparedStatement statement
                      = connection.prepareStatement(SELECT_VOLUNTEER_ID_SQL)) {
             statement.setInt(1, userId);
-            return readVolunteerId(statement);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next() ? resultSet.getInt("volunteer_id") : null;
+            }
         }
     }
 
+    /**
+     * Returns the volunteer_id, or null when this account may not save. The contact details
+     * must be valid. Whether the registration is pending or approved does not matter.
+     */
     private Integer lockProfile(Connection connection, int userId, String requiredRole)
             throws SQLException {
         try (PreparedStatement statement = connection.prepareStatement(LOCK_PROFILE_SQL)) {
             statement.setInt(1, userId);
             statement.setString(2, requiredRole);
-            return readVolunteerId(statement);
-        }
-    }
 
-    private Integer readVolunteerId(PreparedStatement statement) throws SQLException {
-        try (ResultSet resultSet = statement.executeQuery()) {
-            return resultSet.next() ? resultSet.getInt("volunteer_id") : null;
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next() && ContactPolicy.isComplete(
+                        resultSet.getString("phone"), resultSet.getString("location"))
+                        ? resultSet.getInt("volunteer_id") : null;
+            }
         }
     }
 

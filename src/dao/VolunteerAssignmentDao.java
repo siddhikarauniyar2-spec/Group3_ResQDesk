@@ -3,6 +3,7 @@ package dao;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
+import model.UserAccount;
 import model.VolunteerAssignment;
 
 /**
@@ -23,10 +24,10 @@ public interface VolunteerAssignmentDao {
 
     /**
      * Saves a new assignment in one transaction. It saves only if, at that moment,
-     * assignment.getAssignedBy() still has coordinatorRole, the volunteer is still
-     * registered with volunteerRole, the date is not in the past, the volunteer has saved
-     * that day and that time, and no active assignment has the same date and time. After
-     * saving, the object holds the assignment_id that MySQL created.
+     * assignment.getAssignedBy() still has coordinatorRole, the volunteer still has
+     * volunteerRole, a complete profile and an approved registration, the date is not in the
+     * past, the volunteer has saved that day and that time, and no active assignment has the
+     * same date and time. After saving, the object holds the assignment_id of MySQL.
      *
      * @return true when saved, false when one of those conditions was not met
      */
@@ -47,6 +48,20 @@ public interface VolunteerAssignmentDao {
      */
     List<VolunteerAssignment> findCurrentForAllVolunteers(String volunteerRole)
             throws SQLException;
+
+    // ----- For emails and notifications about one assignment that is already saved. -----
+
+    /**
+     * Returns the assignment as it is now, or null. getAssignedBy() is the users.id of the
+     * responsible Coordinator.
+     */
+    VolunteerAssignment findById(int assignmentId) throws SQLException;
+
+    /**
+     * Returns the account of the volunteer who has this assignment, with the email address
+     * that is registered now, or null when the assignment does not exist.
+     */
+    UserAccount findAssignedVolunteer(int assignmentId) throws SQLException;
 
     // ----- For the signed-in Volunteer. Without volunteerRole the results are empty. -----
 
@@ -75,8 +90,9 @@ public interface VolunteerAssignmentDao {
     /**
      * Changes an own assignment from ASSIGNED to IN_PROGRESS and sets started_at.
      *
-     * @return true when changed, false when the account does not have volunteerRole, the
-     *         assignment belongs to somebody else, or its status is not ASSIGNED
+     * @return true when changed, false when the account does not have volunteerRole or an
+     *         approved registration, the assignment belongs to somebody else, or its status
+     *         is not ASSIGNED
      */
     boolean startAssignment(int userId, String volunteerRole, int assignmentId)
             throws SQLException;
@@ -84,8 +100,9 @@ public interface VolunteerAssignmentDao {
     /**
      * Changes an own assignment from IN_PROGRESS to COMPLETED and sets completed_at.
      *
-     * @return true when changed, false when the account does not have volunteerRole, the
-     *         assignment belongs to somebody else, or its status is not IN_PROGRESS
+     * @return true when changed, false when the account does not have volunteerRole or an
+     *         approved registration, the assignment belongs to somebody else, or its status
+     *         is not IN_PROGRESS
      */
     boolean completeAssignment(int userId, String volunteerRole, int assignmentId)
             throws SQLException;

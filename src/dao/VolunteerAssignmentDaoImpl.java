@@ -11,6 +11,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import model.UserAccount;
 import model.VolunteerAssignment;
 
 public class VolunteerAssignmentDaoImpl implements VolunteerAssignmentDao {
@@ -23,13 +24,15 @@ public class VolunteerAssignmentDaoImpl implements VolunteerAssignmentDao {
     private static final String SELECT_USER_ID_SQL
             = "SELECT user_id FROM volunteers WHERE volunteer_id = ?";
 
-    // The same statement as in SkillsAvailabilityDaoImpl. Saving availability, assigning a
-    // task and changing a status lock the same two rows in the same order, so for one
-    // volunteer they run one after the other and cannot block each other for ever.
-    private static final String LOCK_PROFILE_SQL
-            = "SELECT v.volunteer_id FROM users u "
+    // Saving the contact details or the availability, approving, assigning a task and
+    // changing a status lock the same two rows in the same order. For one volunteer they run
+    // one after the other and cannot block each other for ever. Only an approved volunteer is
+    // found here. ContactPolicy then checks the phone and the location of the locked row.
+    private static final String LOCK_APPROVED_PROFILE_SQL
+            = "SELECT v.volunteer_id, v.phone, v.location FROM users u "
             + "INNER JOIN volunteers v ON v.user_id = u.id "
-            + "WHERE u.id = ? AND LOWER(TRIM(u.role)) = LOWER(?) FOR UPDATE";
+            + "WHERE u.id = ? AND LOWER(TRIM(u.role)) = LOWER(?) "
+            + "AND v.registration_status = ? FOR UPDATE";
 
     // day_id 1 is Monday and 7 is Sunday, the same numbers as java.time.DayOfWeek.
     private static final String SELECT_AVAILABILITY_SQL
@@ -68,6 +71,14 @@ public class VolunteerAssignmentDaoImpl implements VolunteerAssignmentDao {
 
     private static final String ORDER_BY_TASK_DATE
             = " ORDER BY a.task_date, a.time_id, a.assignment_id";
+
+    private static final String SELECT_BY_ID_SQL
+            = SELECT_ASSIGNMENTS_SQL + "WHERE a.assignment_id = ?";
+
+    private static final String SELECT_ASSIGNED_ACCOUNT_SQL
+            = "SELECT u.id, u.name, u.email, u.role FROM volunteer_assignments a "
+            + "INNER JOIN volunteers v ON a.volunteer_id = v.volunteer_id "
+            + "INNER JOIN users u ON v.user_id = u.id WHERE a.assignment_id = ?";
 
     private static final String SELECT_BY_VOLUNTEER_SQL
             = SELECT_ASSIGNMENTS_SQL + "WHERE a.volunteer_id = ?" + ORDER_BY_TASK_DATE;
@@ -174,6 +185,31 @@ public class VolunteerAssignmentDaoImpl implements VolunteerAssignmentDao {
     }
 
     @Override
+    public VolunteerAssignment findById(int assignmentId) throws SQLException {
+        List<VolunteerAssignment> assignments
+                = findAssignments(SELECT_BY_ID_SQL, assignmentId);
+        return assignments.isEmpty() ? null : assignments.get(0);
+    }
+
+    @Override
+    public UserAccount findAssignedVolunteer(int assignmentId) throws SQLException {
+        try (Connection connection = getConnection();
+             PreparedStatement statement
+                     = connection.prepareStatement(SELECT_ASSIGNED_ACCOUNT_SQL)) {
+
+            statement.setInt(1, assignmentId);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return !resultSet.next() ? null : new UserAccount(
+                        resultSet.getInt("id"),
+                        resultSet.getString("name"),
+                        resultSet.getString("email"),
+                        resultSet.getString("role"));
+            }
+        }
+    }
+
+    @Override
     public List<VolunteerAssignment> findByUserId(int userId, String volunteerRole)
             throws SQLException {
         return findAssignments(SELECT_OWN_SQL, userId, volunteerRole);
@@ -234,7 +270,8 @@ public class VolunteerAssignmentDaoImpl implements VolunteerAssignmentDao {
             connection.setAutoCommit(false);
 
             try {
-                Integer volunteerId = lockProfile(connection, userId, volunteerRole);
+                Integer volunteerId
+                        = lockApprovedProfile(connection, userId, volunteerRole);
                 boolean changed = false;
 
                 if (volunteerId != null) {
@@ -266,13 +303,23 @@ public class VolunteerAssignmentDaoImpl implements VolunteerAssignmentDao {
         if (userId == null) {
             return false;
         }
-        Integer lockedId = lockProfile(connection, userId, role);
+        Integer lockedId = lockApprovedProfile(connection, userId, role);
         return lockedId != null && lockedId == volunteerId;
     }
 
-    private Integer lockProfile(Connection connection, int userId, String role)
+    /** Returns the volunteer_id, or null when this person may not have or change tasks. */
+    private Integer lockApprovedProfile(Connection connection, int userId, String role)
             throws SQLException {
-        return readFirstNumber(connection, LOCK_PROFILE_SQL, userId, role);
+        try (PreparedStatement statement
+                     = connection.prepareStatement(LOCK_APPROVED_PROFILE_SQL)) {
+            setValues(statement, userId, role, VolunteerDao.REGISTRATION_APPROVED);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next() && ContactPolicy.isComplete(
+                        resultSet.getString("phone"), resultSet.getString("location"))
+                        ? resultSet.getInt("volunteer_id") : null;
+            }
+        }
     }
 
     /** No saved days or no saved times means not available, never "always available". */
