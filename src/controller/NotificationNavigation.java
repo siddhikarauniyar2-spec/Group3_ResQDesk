@@ -4,12 +4,22 @@ package controller;
  * Optional connection from the Notifications screen to the other screens. The team's
  * integration code implements it after the merge. The names of the destinations are the
  * same as in controller.ScreenLinks.Screen, so the implementation can simply forward them.
+ * Only MY_REQUEST is new here. Add it to ScreenLinks.Screen as well during the merge.
  */
 public interface NotificationNavigation {
 
+    /**
+     * Two destinations lead to a different screen for each role. The implementation knows the
+     * role of the login and must choose the right Controller, or answer NOT_CONNECTED:
+     *
+     * HOME: Volunteer Home for a Volunteer, Citizen Home for a Citizen.
+     * AID_REQUEST: Aid Request for a Coordinator, Request Aid for a Citizen.
+     *
+     * MY_REQUEST exists only for a Citizen and shows the requests of this account.
+     */
     enum Destination {
         DASHBOARD, INCIDENT, AID_REQUEST, INVENTORY, ALLOCATION, SHELTERS, VOLUNTEERS,
-        DONATIONS, REPORTS, HOME, SKILLS_AVAILABILITY, PROFILE_SETTINGS, LOG_OUT
+        DONATIONS, REPORTS, HOME, SKILLS_AVAILABILITY, MY_REQUEST, PROFILE_SETTINGS, LOG_OUT
     }
 
     /** The answer to a request. Everything except OPENED is explained to the user. */

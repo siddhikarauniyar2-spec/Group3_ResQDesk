@@ -175,6 +175,7 @@ public class NotificationController {
     // The values of users.role. Upper and lower case do not matter.
     private static final String COORDINATOR_ROLE = "Coordinator";
     private static final String VOLUNTEER_ROLE = "Volunteer";
+    private static final String CITIZEN_ROLE = "Citizen";
 
     private static final String IMAGE_FOLDER = "/images/";
     private static final String SVG_FOLDER = "/images/svg/";
@@ -320,7 +321,7 @@ public class NotificationController {
         private final String text;
 
         /** The same icon in three versions. All of them are kept, so no color gets lost. */
-        private final Icon icon;
+        private final BoxIcon icon;
         private final Icon activeIcon;
         private final Icon disabledIcon;
 
@@ -463,6 +464,10 @@ public class NotificationController {
 
     /** The pages that only a Volunteer has. */
     private final Map<JToggleButton, SidebarEntry> volunteerEntries =
+            new HashMap<>();
+
+    /** The pages that only a Citizen has. */
+    private final Map<JToggleButton, SidebarEntry> citizenEntries =
             new HashMap<>();
 
     /** The entries that the role of this account may use. */
@@ -1196,11 +1201,14 @@ public class NotificationController {
         // The two PNG files belong to the Volunteer branch and exist after the merge.
         // Figma shows Home as a white icon. In the normal color it is always visible.
 
-        volunteerEntries.put(view.getDashboardButton(), new SidebarEntry(
-                "Home",
+        BoxIcon homeIcon =
                 createIcon("home.svg", loadPng("Home.png"), SMALL_ICON_SIZE)
-                        .inColor(SIDEBAR_ICON_COLOR),
-                NotificationNavigation.Destination.HOME));
+                        .inColor(SIDEBAR_ICON_COLOR);
+        BoxIcon bellIcon =
+                createIcon(BELL_SVG, view.getBellIcon().getIcon(), SMALL_ICON_SIZE);
+
+        volunteerEntries.put(view.getDashboardButton(), new SidebarEntry(
+                "Home", homeIcon, NotificationNavigation.Destination.HOME));
 
         volunteerEntries.put(view.getIncidentButton(), new SidebarEntry(
                 "Skills & Availability",
@@ -1209,9 +1217,26 @@ public class NotificationController {
                 NotificationNavigation.Destination.SKILLS_AVAILABILITY));
 
         volunteerEntries.put(view.getAidRequestButton(), new SidebarEntry(
-                "Notifications",
-                createIcon(BELL_SVG, view.getBellIcon().getIcon(), SMALL_ICON_SIZE),
-                null));
+                "Notifications", bellIcon, null));
+
+        citizenEntries.put(view.getDashboardButton(), new SidebarEntry(
+                "Home", homeIcon, NotificationNavigation.Destination.HOME));
+
+        // The same icon as Aid Request of the Coordinator, also when it is the PNG.
+
+        citizenEntries.put(view.getIncidentButton(), new SidebarEntry(
+                "Request Aid",
+                designedEntries.get(view.getAidRequestButton()).icon,
+                NotificationNavigation.Destination.AID_REQUEST));
+
+        citizenEntries.put(view.getAidRequestButton(), new SidebarEntry(
+                "My Request",
+                createIcon("keyline-icons_list-todo.svg",
+                        loadPng("keyline-icons_list-todo.png"), SMALL_ICON_SIZE),
+                NotificationNavigation.Destination.MY_REQUEST));
+
+        citizenEntries.put(view.getInventoryButton(), new SidebarEntry(
+                "Notifications", bellIcon, null));
 
         rememberProfileBounds(view.getProfileSeparator());
         rememberProfileBounds(view.getProfileSettingsButton());
@@ -1279,21 +1304,30 @@ public class NotificationController {
     /**
      * Shows only the destinations of the role. role is null while the account is unknown.
      * The designed sidebar belongs to the Coordinator. For a Volunteer, its first three
-     * buttons get the text and icon of the Volunteer pages, and the others are hidden.
+     * buttons get the text and icon of the Volunteer pages, for a Citizen its first four
+     * those of the Citizen pages. The others are hidden.
      */
     private void showSidebar(String role) {
 
         shownEntries.clear();
 
-        boolean volunteer = VOLUNTEER_ROLE.equalsIgnoreCase(role);
+        // The button that the last page of this role lies on.
+
+        JToggleButton lastButton = view.getReportsButton();
 
         if (COORDINATOR_ROLE.equalsIgnoreCase(role)) {
 
             shownEntries.putAll(designedEntries);
 
-        } else if (volunteer) {
+        } else if (VOLUNTEER_ROLE.equalsIgnoreCase(role)) {
 
             shownEntries.putAll(volunteerEntries);
+            lastButton = view.getAidRequestButton();
+
+        } else if (CITIZEN_ROLE.equalsIgnoreCase(role)) {
+
+            shownEntries.putAll(citizenEntries);
+            lastButton = view.getInventoryButton();
         }
 
         // Every known account has a profile. Logging out is always possible.
@@ -1314,12 +1348,10 @@ public class NotificationController {
 
         showActiveEntry();
 
-        // The list of a Volunteer ends where Aid Request was designed and not at Reports.
-        // So the profile entry, its icon and its line move up by exactly this distance.
+        // The designed list ends at Reports. When the list of a role ends earlier, the
+        // profile entry, its icon and its line move up by exactly this distance.
 
-        int distance = volunteer
-                ? view.getReportsButton().getY() - view.getAidRequestButton().getY()
-                : 0;
+        int distance = view.getReportsButton().getY() - lastButton.getY();
 
         for (Map.Entry<Component, Rectangle> designed
                 : designedProfileBounds.entrySet()) {
