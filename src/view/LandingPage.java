@@ -72,8 +72,8 @@ public class LandingPage extends javax.swing.JFrame {
         btnSignIn = new javax.swing.JToggleButton();
         btnRegister = new javax.swing.JToggleButton();
         lblLogo = new javax.swing.JLabel();
-        btnGetHelp = new javax.swing.JToggleButton();
-        btnVolunteerWithUs = new javax.swing.JToggleButton();
+        txtGetHelp = new javax.swing.JTextField();
+        txtVolunteerWithUs = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("ResQDesk - Disaster Relief Resource Management");
@@ -302,21 +302,19 @@ public class LandingPage extends javax.swing.JFrame {
 
         pnlMain.add(pnlHeader, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1280, 76));
 
-        btnGetHelp.setBackground(new java.awt.Color(17, 94, 59));
-        btnGetHelp.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnGetHelp.setForeground(new java.awt.Color(255, 255, 255));
-        btnGetHelp.setText("Get Help");
-        btnGetHelp.setFocusPainted(false);
-        btnGetHelp.setOpaque(true);
-        pnlMain.add(btnGetHelp, new org.netbeans.lib.awtextra.AbsoluteConstraints(56, 344, 156, 46));
+        txtGetHelp.setBackground(new java.awt.Color(17, 94, 59));
+        txtGetHelp.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        txtGetHelp.setForeground(new java.awt.Color(255, 255, 255));
+        txtGetHelp.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtGetHelp.setText("Get Help");
+        pnlMain.add(txtGetHelp, new org.netbeans.lib.awtextra.AbsoluteConstraints(56, 344, 156, 46));
 
-        btnVolunteerWithUs.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnVolunteerWithUs.setForeground(new java.awt.Color(17, 94, 59));
-        btnVolunteerWithUs.setText("Volunteer with us");
-        btnVolunteerWithUs.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(17, 94, 59)));
-        btnVolunteerWithUs.setFocusPainted(false);
-        btnVolunteerWithUs.setOpaque(true);
-        pnlMain.add(btnVolunteerWithUs, new org.netbeans.lib.awtextra.AbsoluteConstraints(232, 344, 176, 46));
+        txtVolunteerWithUs.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtVolunteerWithUs.setForeground(new java.awt.Color(17, 94, 59));
+        txtVolunteerWithUs.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtVolunteerWithUs.setText("Volunteer with us");
+        txtVolunteerWithUs.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(17, 94, 59)));
+        pnlMain.add(txtVolunteerWithUs, new org.netbeans.lib.awtextra.AbsoluteConstraints(232, 344, 176, 46));
 
         getContentPane().add(pnlMain, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1280, 800));
 
@@ -349,10 +347,8 @@ public class LandingPage extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JToggleButton btnGetHelp;
     private javax.swing.JToggleButton btnRegister;
     private javax.swing.JToggleButton btnSignIn;
-    private javax.swing.JToggleButton btnVolunteerWithUs;
     private javax.swing.JLabel lblAdminsDesc;
     private javax.swing.JLabel lblAdminsIcon;
     private javax.swing.JLabel lblAdminsTitle;
@@ -396,5 +392,202 @@ public class LandingPage extends javax.swing.JFrame {
     private javax.swing.JPanel pnlManageResources;
     private javax.swing.JPanel pnlRequestAid;
     private javax.swing.JPanel pnlVolunteers;
+    private javax.swing.JTextField txtGetHelp;
+    private javax.swing.JTextField txtVolunteerWithUs;
     // End of variables declaration//GEN-END:variables
+    public javax.swing.JPanel getMainPanel() {
+        return pnlMain;
+    }
+
+    public javax.swing.JPanel getHeaderPanel() {
+        return pnlHeader;
+    }
+
+    public javax.swing.JLabel getLogoLabel() {
+        return lblLogo;
+    }
+
+    public javax.swing.JToggleButton getSignInButton() {
+        return btnSignIn;
+    }
+
+    public javax.swing.JToggleButton getRegisterButton() {
+        return btnRegister;
+    }
+
+    public javax.swing.JLabel getHeroImageLabel() {
+        return lblHeroImage;
+    }
+
+    public javax.swing.JLabel getBadgeLabel() {
+        return lblBadge;
+    }
+
+    public javax.swing.JLabel getBadgeIconLabel() {
+        return lblBadgeIcon;
+    }
+
+    public javax.swing.JLabel getHeroTitleLabel() {
+        return lblHeroTitle;
+    }
+
+    public javax.swing.JLabel getHeroSubtitleLabel() {
+        return lblHeroSubtitle;
+    }
+
+    public javax.swing.JTextField getGetHelpField() {
+        return txtGetHelp;
+    }
+
+    public javax.swing.JTextField getVolunteerWithUsField() {
+        return txtVolunteerWithUs;
+    }
+
+    public javax.swing.JLabel getFeaturesTitleLabel() {
+        return lblFeaturesTitle;
+    }
+
+    public javax.swing.JLabel getFeaturesSubtitleLabel() {
+        return lblFeaturesSubtitle;
+    }
+
+    public javax.swing.JLabel getRolesTitleLabel() {
+        return lblRolesTitle;
+    }
+
+    public javax.swing.JPanel getFindSheltersPanel() {
+        return pnlFindShelters;
+    }
+
+    public javax.swing.JLabel getFindSheltersTitleLabel() {
+        return lblFindSheltersTitle;
+    }
+
+    public javax.swing.JLabel getFindSheltersDescriptionLabel() {
+        return lblFindSheltersDesc;
+    }
+
+    public javax.swing.JLabel getFindSheltersIconLabel() {
+        return lblFindSheltersIcon;
+    }
+
+    public javax.swing.JPanel getRequestAidPanel() {
+        return pnlRequestAid;
+    }
+
+    public javax.swing.JLabel getRequestAidTitleLabel() {
+        return lblRequestAidTitle;
+    }
+
+    public javax.swing.JLabel getRequestAidDescriptionLabel() {
+        return lblRequestAidDesc;
+    }
+
+    public javax.swing.JLabel getRequestAidIconLabel() {
+        return lblRequestAidIcon;
+    }
+
+    public javax.swing.JPanel getManageResourcesPanel() {
+        return pnlManageResources;
+    }
+
+    public javax.swing.JLabel getManageResourcesTitleLabel() {
+        return lblManageResourcesTitle;
+    }
+
+    public javax.swing.JLabel getManageResourcesDescriptionLabel() {
+        return lblManageResourcesDesc;
+    }
+
+    public javax.swing.JLabel getManageResourcesIconLabel() {
+        return lblManageResourcesIcon;
+    }
+
+    public javax.swing.JPanel getCoordinateVolunteersPanel() {
+        return pnlCoordinateVolunteers;
+    }
+
+    public javax.swing.JLabel getCoordinateVolunteersTitleLabel() {
+        return lblCoordinateVolunteersTitle;
+    }
+
+    public javax.swing.JLabel getCoordinateVolunteersDescriptionLabel() {
+        return lblCoordinateVolunteersDesc;
+    }
+
+    public javax.swing.JLabel getCoordinateVolunteersIconLabel() {
+        return lblCoordinateVolunteersIcon;
+    }
+
+    public javax.swing.JPanel getCitizensPanel() {
+        return pnlCitizens;
+    }
+
+    public javax.swing.JLabel getCitizensTitleLabel() {
+        return lblCitizensTitle;
+    }
+
+    public javax.swing.JLabel getCitizensDescriptionLabel() {
+        return lblCitizensDesc;
+    }
+
+    public javax.swing.JLabel getCitizensIconLabel() {
+        return lblCitizensIcon;
+    }
+
+    public javax.swing.JPanel getVolunteersPanel() {
+        return pnlVolunteers;
+    }
+
+    public javax.swing.JLabel getVolunteersTitleLabel() {
+        return lblVolunteersTitle;
+    }
+
+    public javax.swing.JLabel getVolunteersDescriptionLabel() {
+        return lblVolunteersDesc;
+    }
+
+    public javax.swing.JLabel getVolunteersIconLabel() {
+        return lblVolunteersIcon;
+    }
+
+    public javax.swing.JPanel getCoordinatorsPanel() {
+        return pnlCoordinators;
+    }
+
+    public javax.swing.JLabel getCoordinatorsTitleLabel() {
+        return lblCoordinatorsTitle;
+    }
+
+    public javax.swing.JLabel getCoordinatorsDescriptionLabel() {
+        return lblCoordinatorsDesc;
+    }
+
+    public javax.swing.JLabel getCoordinatorsIconLabel() {
+        return lblCoordinatorsIcon;
+    }
+
+    public javax.swing.JPanel getAdminsPanel() {
+        return pnlAdmins;
+    }
+
+    public javax.swing.JLabel getAdminsTitleLabel() {
+        return lblAdminsTitle;
+    }
+
+    public javax.swing.JLabel getAdminsDescriptionLabel() {
+        return lblAdminsDesc;
+    }
+
+    public javax.swing.JLabel getAdminsIconLabel() {
+        return lblAdminsIcon;
+    }
+
+    public void addSignInListener(java.awt.event.ActionListener listener) {
+        btnSignIn.addActionListener(listener);
+    }
+
+    public void addRegisterListener(java.awt.event.ActionListener listener) {
+        btnRegister.addActionListener(listener);
+    }
 }
