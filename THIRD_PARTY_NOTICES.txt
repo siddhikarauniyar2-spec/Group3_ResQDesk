@@ -1,0 +1,131 @@
+ResQDesk — Notifications module
+THIRD-PARTY NOTICES AND ATTRIBUTION REGISTER
+31 December 2026
+
+This register covers the Notifications module and its known dependencies.
+It does not grant a new license to third-party assets or the ResQDesk code.
+Keep original copyright, LICENSE and NOTICE files when redistributing.
+
+1. JAVA LIBRARIES
+
+FlatLaf 3.7 and FlatLaf Extras 3.7
+Files: lib/flatlaf-3.7.jar, lib/flatlaf-extras-3.7.jar
+Author: FormDev Software GmbH and contributors.
+License: Apache License 2.0.
+Purpose: SVG icon support; the application retains Nimbus Look and Feel.
+Source: https://github.com/JFormDesigner/FlatLaf
+Release metadata:
+https://central.sonatype.com/artifact/com.formdev/flatlaf/3.7
+https://central.sonatype.com/artifact/com.formdev/flatlaf-extras/3.7
+License: https://www.apache.org/licenses/LICENSE-2.0
+
+JSVG 2.0.0
+File: lib/jsvg-2.0.0.jar
+Author: weisJ and contributors.
+License: MIT.
+Purpose: Java2D SVG rendering.
+Source: https://github.com/weisj/jsvg
+Release metadata: https://central.sonatype.com/artifact/com.github.weisj/jsvg/2.0.0
+License: https://github.com/weisj/jsvg/blob/master/LICENSE
+
+MySQL Connector/J 26.10.0
+File: lib/mysql-connector-j-26.10.0.jar
+Author: Oracle and/or its affiliates and contributors.
+License: GNU GPL version 2 with Universal FOSS Exception version 1.0,
+subject to the exact distribution's license terms and component notices.
+Purpose: JDBC access to MySQL.
+Source: https://github.com/mysql/mysql-connector-j
+Release metadata: https://central.sonatype.com/artifact/com.mysql/mysql-connector-j/26.10.0
+Exception: https://oss.oracle.com/licenses/universal-foss-exception/
+Do not assume the exception automatically covers every project license.
+Before distributing the driver, review the applicable GPL source provision,
+exception conditions and third-party component notices. If necessary,
+use a separately installed official driver instead of redistributing it.
+
+Apache NetBeans AbsoluteLayout
+File: AbsoluteLayout.jar, supplied by the NetBeans library configuration.
+Author: Apache Software Foundation and contributors.
+License: Apache License 2.0 for the Apache NetBeans implementation.
+Source: https://github.com/apache/netbeans
+License: https://github.com/apache/netbeans/blob/master/LICENSE
+Retain the applicable release's notices; exact local JAR version is unverified.
+
+2. ICON ATTRIBUTIONS
+
+The original icons were exported from Figma, using Iconify collections.
+Changes include sizing, color changes, SVG export and runtime recoloring.
+PNG design-time equivalents retain their original attribution obligations.
+Collection metadata reference:
+https://github.com/iconify/icon-sets/blob/master/collections.md
+
+Material Design Icons (mdi) — Pictogrammers — Apache-2.0
+Known assets: dashboard.svg, incident.svg, mdi_alert-outline.svg,
+mdi_account-group-outline.svg, mdi_check-circle-outline.svg.
+Source/license: https://github.com/Templarian/MaterialDesign/blob/master/LICENSE
+
+Material Symbols Light — Google — Apache-2.0
+Asset: material-symbols-light_volunteer-activism-outline-rounded.svg
+Source/license: https://github.com/google/material-design-icons/blob/master/LICENSE
+Aid-request.svg appears related; confirm original Figma icon ID.
+
+IconaMoon — Dariush Habibpour — CC BY 4.0
+Asset: iconamoon_notification.svg (notification bell).
+Source: https://github.com/dariushhpg1/IconaMoon
+License: https://creativecommons.org/licenses/by/4.0/
+Modified by export, resizing and color adaptation for ResQDesk.
+No endorsement by the original creator is implied.
+
+andrsrxn/icons — Andrés Raxón — MIT
+Asset: andrsrxn_tent.svg; confirm shelter.svg original icon ID.
+Source/license: https://github.com/andrsrxn/icons/blob/main/LICENSE
+
+Lsicon — Wis Design — MIT
+Asset: lsicon_report-outline.svg (collection inferred from filename).
+Source/license: https://github.com/wisdesignsystem/lsicon/blob/main/LICENSE
+Confirm exact original icon ID before distribution.
+
+Akar Icons — Arturo Wibawa — MIT
+Asset: searchicon.svg / akar-icons_search.png (inferred from PNG name).
+Source/license: https://github.com/artcoholic/akar-icons/blob/master/LICENSE
+Confirm the SVG matches the original icon.
+
+Ant Design Icons — HeskeyBaozi and contributors — MIT
+Asset: donation.svg (Figma layer ant-design:gift-outlined).
+Source/license: https://github.com/ant-design/ant-design-icons/blob/master/LICENSE
+
+Health Icons — Resolve to Save Lives — MIT (current collection metadata).
+Asset: reports.svg (Figma layer healthicons:chart-bar).
+Source/license: https://github.com/resolvetosavelives/healthicons/blob/main/LICENSE
+Confirm the applicable original icon release; older releases may differ.
+
+Unresolved exact provenance (do not infer a license from visual similarity):
+allocation.svg, inventory.svg, volunteer.svg, profilensettings.svg,
+logout.svg, filters.svg, home.svg, skills-availability.svg.
+Also confirm the related/inferred assets above and corresponding PNGs.
+Record the original Figma/Iconify collection and icon ID, author, release,
+license and changes for each before public redistribution. If provenance
+cannot be established, obtain permission or use a verified licensed replacement.
+
+3. PROJECT ASSETS AND FONTS
+
+ResQDesk logo: project-supplied artwork and resized variants. Ownership and
+permission for any underlying artwork must be confirmed by the team.
+Avatar circles, badge backgrounds and status pills are rendered in Java2D.
+System fonts are used via installed fonts; no font files are to be bundled.
+
+4. DISTRIBUTION AND MERGE CHECKLIST
+
+- Preserve dependency versions, original JAR contents, SVG/PNG resources and
+  this register during integration.
+- Include the complete applicable upstream license texts and copyright notices
+  with redistributed libraries and icons (including Apache NOTICE files where
+  supplied). License links in this register are not a substitute for those texts.
+- Verify the exact installed JAR license and notice contents before publishing.
+- Review MySQL Connector/J redistribution obligations and source availability.
+- Complete the unresolved icon attribution items before public redistribution.
+- Do not assign a new overall project license without team authorization.
+- Do not commit generated build/dist artifacts or private IDE configuration.
+
+Status: attribution register prepared using published dependency metadata and
+known Figma layer names / filenames. Exact binary notices and all icon origins
+have not been independently verified. This is not a full license clearance.
