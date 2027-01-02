@@ -1,25 +1,18 @@
-HEAD
-
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-Rinzin_resource-Management
 package dao;
 
 import database.DatabaseConnection;
 import database.MySqlConnection;
-<<<<<<< HEAD
-
- HEAD
+import model.User;
 import model.UserData;
+import model.Role;
+import model.PasswordUtil;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-
-import org.mindrot.jbcrypt.BCrypt;
+import java.sql.SQLIntegrityConstraintViolationException;
 
 public class UserDAO {
 
@@ -30,121 +23,87 @@ public class UserDAO {
     }
 
     public enum RegistrationResult {
-        SUCCESS,
-        DUPLICATE_EMAIL,
-        FAILED
+        SUCCESS, DUPLICATE_EMAIL, FAILED
     }
 
     public RegistrationResult registerUser(UserData user) {
-
-        String sql = "INSERT INTO users "
-                   + "(name, email, password, role) "
-                   + "VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)";
 
         try (Connection con = dbConnection.openConnection()) {
+            if (con == null) return RegistrationResult.FAILED;
 
-            if (con == null) {
-                return RegistrationResult.FAILED;
-            }
-
-            try (PreparedStatement pst = con.prepareStatement(
-                    sql, Statement.RETURN_GENERATED_KEYS)) {
-
-                String hashedPassword = BCrypt.hashpw(
-                        user.getPassword(),
-                        BCrypt.gensalt(12)
-                );
-
+            try (PreparedStatement pst = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
                 pst.setString(1, user.getName());
-                pst.setString(2, user.getEmail());
-                pst.setString(3, hashedPassword);
-                pst.setString(4, user.getRole());
+                pst.setString(2, user.getEmail().trim().toLowerCase());
+                pst.setString(3, PasswordUtil.hash(user.getPassword().toCharArray()));
+                pst.setString(4, user.getRole().trim().toUpperCase());
 
-                int affectedRows = pst.executeUpdate();
+                if (pst.executeUpdate() == 0) return RegistrationResult.FAILED;
 
-                if (affectedRows == 0) {
-                    return RegistrationResult.FAILED;
-                }
-
-                try (java.sql.ResultSet keys = pst.getGeneratedKeys()) {
+                try (ResultSet keys = pst.getGeneratedKeys()) {
                     if (keys.next()) {
                         user.setId(keys.getInt(1));
-                    } else {
-                        return RegistrationResult.FAILED;
+                        return RegistrationResult.SUCCESS;
                     }
                 }
-
-                return RegistrationResult.SUCCESS;
             }
-
+        } catch (SQLIntegrityConstraintViolationException e) {
+            return RegistrationResult.DUPLICATE_EMAIL;
         } catch (SQLException e) {
-
-            if ("23000".equals(e.getSQLState())
-                    && e.getErrorCode() == 1062) {
+            if ("23000".equals(e.getSQLState())) {
                 return RegistrationResult.DUPLICATE_EMAIL;
             }
-
             e.printStackTrace();
-            return RegistrationResult.FAILED;
         }
-    }
-}
-=======
->>>>>>> da123ba5459fc020a74fa3e36a4140d028dbc320
-import java.sql.*;
-import model.Role;
-import model.User;
-
-public class UserDAO {
-    private final DatabaseConnection db = new MySqlConnection();
-
-    private Connection connect() {
-        Connection c = db.openConnection();
-        if (c == null) throw new RuntimeException("Could not connect to the database.");
-        return c;
+        return RegistrationResult.FAILED;
     }
 
     public User findByEmail(String email) {
-HEAD
         String sql = "SELECT id, name, email, password, role FROM users WHERE email = ?";
 
-        String sql = "SELECT id, full_name, email, password_hash, role FROM users WHERE email = ?";
- da123ba5459fc020a74fa3e36a4140d028dbc320
-        try (Connection c = connect(); PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setString(1, email.trim().toLowerCase());
-            try (ResultSet rs = ps.executeQuery()) {
-                if (!rs.next()) return null;
-                return new User(rs.getInt("id"), rs.getString("name"), rs.getString("email"),
+        try (Connection con = dbConnection.openConnection()) {
+            if (con == null) throw new RuntimeException("Could not connect to database.");
+
+            try (PreparedStatement pst = con.prepareStatement(sql)) {
+                pst.setString(1, email.trim().toLowerCase());
+
+                try (ResultSet rs = pst.executeQuery()) {
+                    if (!rs.next()) return null;
+
+                    return new User(
+                        rs.getInt("id"),
+                        rs.getString("name"),
+                        rs.getString("email"),
                         rs.getString("password"),
-                        Role.valueOf(rs.getString("role").trim().toUpperCase()));
+                        Role.valueOf(rs.getString("role").trim().toUpperCase())
+                    );
+                }
             }
         } catch (SQLException e) {
             throw new RuntimeException("Database error while looking up user.", e);
         }
     }
 
-    public User add(User u) {
- HEAD
-        String sql = "INSERT INTO users (name, email, password, role) VALUES (?,?,?,?)";
+    public User add(User user) {
+        String sql = "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)";
 
-        String sql = "INSERT INTO users (full_name, email, password_hash, role) VALUES (?,?,?,?)";
- da123ba5459fc020a74fa3e36a4140d028dbc320
-        try (Connection c = connect();
-             PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            ps.setString(1, u.getFullName());
-            ps.setString(2, u.getEmail());
-            ps.setString(3, u.getPasswordHash());
-            ps.setString(4, u.getRole().name());
-            ps.executeUpdate();
-            try (ResultSet keys = ps.getGeneratedKeys()) {
-                if (keys.next()) u.setId(keys.getInt(1));
+        try (Connection con = dbConnection.openConnection()) {
+            if (con == null) throw new RuntimeException("Could not connect to database.");
+
+            try (PreparedStatement pst = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                pst.setString(1, user.getFullName());
+                pst.setString(2, user.getEmail());
+                pst.setString(3, user.getPasswordHash());
+                pst.setString(4, user.getRole().name());
+                pst.executeUpdate();
+
+                try (ResultSet keys = pst.getGeneratedKeys()) {
+                    if (keys.next()) user.setId(keys.getInt(1));
+                }
+                return user;
             }
-            return u;
-        } catch (SQLIntegrityConstraintViolationException e) {
-            throw new IllegalArgumentException("An account with this email already exists.");
         } catch (SQLException e) {
             throw new RuntimeException("Database error while creating user.", e);
         }
     }
 }
- Rinzin_resource-Management
