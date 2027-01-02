@@ -91,6 +91,7 @@ public class SkillsNAvaibality extends javax.swing.JFrame {
         btnSaveChanges = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("ResQDesk - Disaster Relief Resource Management");
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         pnlMain.setBackground(new java.awt.Color(230, 236, 230));
