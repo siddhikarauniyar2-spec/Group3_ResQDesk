@@ -80,6 +80,7 @@ public class Notifications extends javax.swing.JFrame {
         pnlNotificationList = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("ResQDesk - Disaster Relief Resource Management");
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         pnlMain.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
