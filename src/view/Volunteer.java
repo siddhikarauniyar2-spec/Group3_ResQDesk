@@ -192,7 +192,7 @@ public class Volunteer extends javax.swing.JFrame {
         pnlSidebar.add(tglProfileSettings, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 558, 192, 34));
         pnlSidebar.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 690, 192, 2));
 
-        lblLogOut.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Logout.png"))); // NOI18N
+        lblLogOut.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Volunteer_Logout.png"))); // NOI18N
         pnlSidebar.add(lblLogOut, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 716, 18, 18));
 
         tglLogOut.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N

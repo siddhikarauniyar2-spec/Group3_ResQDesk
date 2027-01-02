@@ -154,7 +154,7 @@ public class Notifications extends javax.swing.JFrame {
         pnlSideBar.add(tglProfileSettings, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 558, 200, 34));
         pnlSideBar.add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 690, 188, 10));
 
-        lblLogOutIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Logout.png"))); // NOI18N
+        lblLogOutIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Volunteer_Logout.png"))); // NOI18N
         pnlSideBar.add(lblLogOutIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 716, 18, 18));
 
         tglLogOut.setText("Log Out");
