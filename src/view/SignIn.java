@@ -54,8 +54,8 @@ public class SignIn extends javax.swing.JFrame {
         jPanel2.setBackground(new java.awt.Color(253, 240, 205));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Illustration.png"))); // NOI18N
-        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/illustration.png"))); // NOI18N
+        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 510, 650));
 
         jLabel2.setFont(new java.awt.Font("Helvetica Neue", 1, 30)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(24, 94, 60));
